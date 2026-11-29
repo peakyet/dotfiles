@@ -55,9 +55,10 @@
         "exec": "$HOME/.config/waybar/scripts/control-center.sh",
         "return-type": "json",
         "interval": 5,
-        "tooltip": true,
+        "exec-on-event": false,
+        "tooltip": false,
         "format": "{}",
-        "on-click": "$HOME/.config/waybar/scripts/control-center.sh notify"
+        "on-click": "\"$HOME/.config/waybar/build/control-center\""
     },
     "hyprland/workspaces": {
         "disable-scroll": true,

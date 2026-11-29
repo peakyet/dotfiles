@@ -1,0 +1,45 @@
+@import "macos-light.css";
+
+#control-center-popup { background: transparent; }
+
+#control-center-panel {
+    margin: 6px 14px 20px;
+    padding: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 16px;
+    background: rgba(249, 249, 252, 0.98);
+    box-shadow: 0 7px 17px rgba(0, 0, 0, 0.20), inset 0 1px white;
+    color: @mac_text;
+    font-family: Cantarell, sans-serif;
+    font-size: 13px;
+}
+
+#control-center-panel .title { font-weight: 800; font-size: 20px; }
+#control-center-panel .value { color: @mac_secondary; font-feature-settings: "tnum"; }
+
+#control-center-panel button {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#control-center-panel .metric {
+    min-height: 24px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.035);
+    color: @mac_text;
+    font-weight: 700;
+}
+
+#control-center-panel .close {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-radius: 14px;
+    background: @mac_hover;
+    color: @mac_secondary;
+}
+
+#control-center-panel button:hover, #control-center-panel button:focus-visible { background: @mac_selected; }

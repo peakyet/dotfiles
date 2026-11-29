@@ -33,6 +33,7 @@ waybar/
 ├── style.css                    # Layout, typography and state styling
 ├── build.sh                     # Build the CFFI modules and popup helpers
 ├── bluetooth.cpp                # Standalone GTK Bluetooth popup
+├── control-center.cpp           # Standalone GTK System Status popup
 ├── wifi.cpp                     # Standalone GTK Wi-Fi popup
 ├── README.md
 ├── modules/
@@ -41,7 +42,7 @@ waybar/
 │   └── workspace-pips.cpp       # Workspace size and opacity falloff
 ├── scripts/
 │   ├── trello.py                # Shanghai clock and cached Trello Doing cards
-│   └── control-center.sh        # System stats for tooltip and notification
+│   └── control-center.sh        # Bar icon and on-demand system stats
 ├── themes/
 │   ├── macos-light.css          # Active palette, imported by style.css
 │   └── {frappe,latte,macchiato,mocha}.css  # Saved Catppuccin palettes
@@ -51,6 +52,7 @@ waybar/
 │   └── waybar-default/          # Unmodified stock config and stylesheet
 └── build/                      # Generated libraries and helpers, ignored by Git
     ├── bluetooth
+    ├── control-center
     ├── grouped-taskbar.so
     ├── pomodoro.so
     ├── workspace-pips.so
@@ -201,18 +203,15 @@ per-output filtering is not implemented.
 
 ## Control Center
 
-`scripts/control-center.sh` supplies CPU, memory, swap, root disk usage, and CPU
-temperature. Hover the sliders icon to see the stats. Left-click it to show the
-same stats in a Mako notification, which disappears after five seconds or when
-clicked.
+Left-click the sliders icon to open the **System Status** popup. Home disk shows
+used space, capacity, and percent used for the filesystem containing Home. Click
+the close button or anywhere else on the same output to dismiss without
+activating the bar or app underneath. This icon has no hover tooltip or Mako
+notification.
 
-The sliders icon and its tooltip are tinted by CPU load: green below 50%, orange
-from 50%, red from 80%. GTK shares one tooltip widget across the whole bar and
-styles it from the single `tooltip` node in `style.css`, so the module cannot be
-given its own tooltip CSS; the colour therefore rides in the Pango markup the
-script emits, for the tooltip and for the icon alike. It uses Apple's accessible
-system colours (`#248A3D`, `#C93400`, `#D70015`) rather than the bar's brighter
-icon colours, which are too low-contrast as 12px text on the near-white tooltip.
+`scripts/control-center.sh` samples only CPU for the bar every five seconds. The
+icon stays green below 50%, orange from 50%, and red from 80%. The native GTK
+helper takes one snapshot each time it opens and exits when dismissed.
 
 ## Pomodoro Timer
 

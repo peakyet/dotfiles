@@ -22,3 +22,8 @@ temporary=$(mktemp "$directory/build/bluetooth.XXXXXX")
 c++ -std=c++17 -O2 -Wall -Wextra "$directory/bluetooth.cpp" -o "$temporary" $flags
 chmod +x "$temporary"
 mv "$temporary" "$directory/build/bluetooth"
+
+temporary=$(mktemp "$directory/build/control-center.XXXXXX")
+c++ -std=c++17 -O2 -Wall -Wextra "$directory/control-center.cpp" -o "$temporary" $flags
+chmod +x "$temporary"
+mv "$temporary" "$directory/build/control-center"
