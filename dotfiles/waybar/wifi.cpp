@@ -70,7 +70,7 @@ GtkWidget* network_row(NMAccessPoint* ap, bool connected = false) {
         auto badge = gtk_label_new("Connected");
         style(row, "current");
         style(badge, "badge");
-        gtk_box_pack_end(GTK_BOX(row), badge, false, false, 0);
+        pack(row, badge);
     } else if (security(ap) != Security::Open) {
         gtk_box_pack_end(GTK_BOX(row), icon("changes-prevent-symbolic"), false, false, 0);
     }
@@ -82,8 +82,11 @@ struct Panel {
     GtkWidget* current;
     GtkWidget* networks;
     GtkWidget* rescan;
+    GtkWidget* power;
     GtkWidget* prompt;
     GtkWidget* status;
+    bool changing = false;
+    bool joining = false;
     NMClient* client = nullptr;
     NMDeviceWifi* device = nullptr;
     NMActiveConnection* pending = nullptr;
@@ -178,6 +181,10 @@ struct Panel {
         auto title = label("Wi-Fi");
         gtk_widget_set_name(title, "wifi-title");
         pack(header, title, true);
+        power = gtk_button_new_with_label("Turn on");
+        style(power, "radio-action");
+        g_signal_connect(power, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) { self->toggle_radio(); }), this);
+        pack(header, power);
         rescan = gtk_button_new_with_label("Rescan");
         gtk_button_set_image(GTK_BUTTON(rescan), icon("view-refresh-symbolic"));
         gtk_button_set_always_show_image(GTK_BUTTON(rescan), true);
@@ -209,6 +216,7 @@ struct Panel {
         pack(panel, prompt);
         status = label(nullptr);
         gtk_label_set_line_wrap(GTK_LABEL(status), true);
+        gtk_label_set_line_wrap_mode(GTK_LABEL(status), PANGO_WRAP_WORD_CHAR);
         gtk_label_set_max_width_chars(GTK_LABEL(status), 37);
         gtk_widget_set_name(status, "wifi-status");
         gtk_widget_set_no_show_all(status, true);
@@ -216,23 +224,10 @@ struct Panel {
 
         client = nm_client_new(nullptr, nullptr);
         if (client) {
-            auto devices = nm_client_get_devices(client);
-            for (guint i = 0; i < devices->len; ++i) {
-                auto candidate = g_ptr_array_index(devices, i);
-                if (!NM_IS_DEVICE_WIFI(candidate)) continue;
-                auto wifi = NM_DEVICE_WIFI(candidate);
-                if (!device || nm_device_wifi_get_active_access_point(wifi)) g_set_object(&device, wifi);
-                if (nm_device_wifi_get_active_access_point(wifi)) break;
+            for (auto signal : {"notify::wireless-enabled", "notify::wireless-hardware-enabled",
+                                "notify::nm-running", "notify::devices", "notify::active-connections"}) {
+                g_signal_connect(client, signal, G_CALLBACK(refresh_signal), this);
             }
-            g_signal_connect(client, "notify::wireless-enabled", G_CALLBACK(refresh_signal), this);
-        }
-        if (device) {
-            g_signal_connect(device, "notify::active-access-point", G_CALLBACK(refresh_signal), this);
-            g_signal_connect(device, "notify::last-scan", G_CALLBACK(+[](GObject*, GParamSpec*, Panel* self) {
-                if (!self->window) return;
-                if (g_str_equal(gtk_label_get_text(GTK_LABEL(self->status)), scanning_text)) self->message("");
-                self->refresh();
-            }), this);
         }
         refresh();
         show_dismiss_layer();
@@ -248,13 +243,66 @@ struct Panel {
         gtk_widget_set_visible(status, *text != '\0');
     }
 
+    void select_device() {
+        NMDeviceWifi* selected = nullptr;
+        if (client && nm_client_get_nm_running(client)) {
+            auto devices = nm_client_get_devices(client);
+            for (guint i = 0; i < devices->len; ++i) {
+                auto candidate = g_ptr_array_index(devices, i);
+                if (!NM_IS_DEVICE_WIFI(candidate)) continue;
+                auto wifi = NM_DEVICE_WIFI(candidate);
+                if (!selected) selected = wifi;
+                if (nm_device_wifi_get_active_access_point(wifi)) {
+                    selected = wifi;
+                    break;
+                }
+            }
+        }
+        if (selected == device) return;
+        if (device) g_signal_handlers_disconnect_by_data(device, this);
+        g_set_object(&device, selected);
+        if (!device) return;
+        g_signal_connect(device, "notify::active-access-point", G_CALLBACK(refresh_signal), this);
+        g_signal_connect(device, "notify::last-scan", G_CALLBACK(+[](GObject*, GParamSpec*, Panel* self) {
+            if (!self->window) return;
+            if (self->scanning()) self->message("");
+            self->refresh();
+        }), this);
+    }
+
+    bool scanning() const {
+        return g_str_equal(gtk_label_get_text(GTK_LABEL(status)), scanning_text);
+    }
+
     void refresh() {
+        auto previous_device = device;
+        select_device();
         clear(current);
         clear(networks);
-        bool available = device && nm_client_wireless_get_enabled(client);
-        gtk_widget_set_sensitive(rescan, available);
-        if (!available) {
-            gtk_container_add(GTK_CONTAINER(networks), label("Wi-Fi is off or unavailable."));
+        bool running = client && nm_client_get_nm_running(client);
+        bool enabled = running && nm_client_wireless_get_enabled(client);
+        bool hardware = running && nm_client_wireless_hardware_get_enabled(client);
+        bool available = enabled && hardware && device;
+        bool busy = changing || joining;
+        if (!available || device != previous_device) {
+            if (scanning() || gtk_widget_get_visible(prompt)) message("");
+            gtk_widget_hide(prompt);
+            clear(prompt);
+        }
+        gtk_button_set_label(GTK_BUTTON(power), enabled ? "Turn off" : "Turn on");
+        gtk_widget_set_tooltip_text(power, enabled ? "Turn off Wi-Fi on this computer" : "Turn on Wi-Fi on this computer");
+        gtk_widget_set_sensitive(power, hardware && !busy);
+        gtk_widget_set_sensitive(rescan, available && !busy && !scanning());
+        gtk_widget_set_sensitive(current, !busy);
+        gtk_widget_set_sensitive(networks, !busy);
+        if (!running) {
+            pack(networks, label("NetworkManager is unavailable."));
+        } else if (!hardware) {
+            pack(networks, label("Wi-Fi is blocked by the hardware switch."));
+        } else if (!enabled) {
+            pack(networks, label("Wi-Fi is off."));
+        } else if (!device) {
+            pack(networks, label("No Wi-Fi adapter found."));
         } else {
             std::set<std::pair<std::string, Security>> seen;
             auto remember = [&seen](NMAccessPoint* ap) {
@@ -264,7 +312,15 @@ struct Panel {
             };
             auto active = nm_device_wifi_get_active_access_point(device);
             if (active && nm_access_point_get_ssid(active)) {
-                gtk_container_add(GTK_CONTAINER(current), network_row(active, true));
+                auto row = network_row(active, true);
+                auto disconnect = gtk_button_new_with_label("Disconnect");
+                style(disconnect, "disconnect-action");
+                gtk_widget_set_tooltip_text(disconnect, "Disconnect this network without turning off Wi-Fi");
+                g_signal_connect(disconnect, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) {
+                    self->disconnect();
+                }), this);
+                gtk_box_pack_end(GTK_BOX(row), disconnect, false, false, 0);
+                pack(current, row);
                 remember(active);
             }
             auto access_points = nm_device_wifi_get_access_points(device);
@@ -291,15 +347,56 @@ struct Panel {
         gtk_widget_show_all(networks);
     }
 
+    void start_change(const char* text) {
+        changing = true;
+        gtk_widget_hide(prompt);
+        clear(prompt);
+        message(text);
+        refresh();
+    }
+
+    void finish_change(const GError* error) {
+        if (!window) return;
+        changing = false;
+        message(error ? error->message : "");
+        refresh();
+    }
+
+    void toggle_radio() {
+        bool on = !nm_client_wireless_get_enabled(client);
+        start_change(on ? "Turning Wi-Fi on…" : "Turning Wi-Fi off…");
+        nm_client_dbus_set_property(client, NM_DBUS_PATH, NM_DBUS_INTERFACE, "WirelessEnabled",
+            g_variant_new_boolean(on), 10000, cancellable,
+            [](GObject* source, GAsyncResult* result, gpointer data) {
+                g_autoptr(GError) error = nullptr;
+                nm_client_dbus_set_property_finish(NM_CLIENT(source), result, &error);
+                static_cast<Panel*>(data)->finish_change(error);
+            }, this);
+    }
+
+    void disconnect() {
+        // Device.Disconnect leaves the radio and saved profiles alone and stops
+        // this adapter from auto-reconnecting until the user chooses a network.
+        g_autoptr(NMDevice) target = NM_DEVICE(g_object_ref(device));
+        start_change("Disconnecting…");
+        nm_device_disconnect_async(target, cancellable,
+            [](GObject* source, GAsyncResult* result, gpointer data) {
+                g_autoptr(GError) error = nullptr;
+                nm_device_disconnect_finish(NM_DEVICE(source), result, &error);
+                static_cast<Panel*>(data)->finish_change(error);
+            }, this);
+    }
+
     void scan() {
         gtk_widget_set_sensitive(rescan, false);
         message(scanning_text);
         nm_device_wifi_request_scan_async(device, cancellable, [](GObject* source, GAsyncResult* result, gpointer data) {
             auto self = static_cast<Panel*>(data);
             g_autoptr(GError) error = nullptr;
-            if (!nm_device_wifi_request_scan_finish(NM_DEVICE_WIFI(source), result, &error) && self->window) {
-                gtk_widget_set_sensitive(self->rescan, true);
+            if (!nm_device_wifi_request_scan_finish(NM_DEVICE_WIFI(source), result, &error) &&
+                self->window && source == G_OBJECT(self->device) && self->scanning()) {
                 self->message(error->message);
+                self->refresh();
             }
         }, this);
     }
@@ -356,7 +453,11 @@ struct Panel {
     }
 
     void join(NMAccessPoint* ap, NMConnection* profile, const char* password) {
+        joining = true;
+        gtk_widget_set_sensitive(current, false);
         gtk_widget_set_sensitive(networks, false);
+        gtk_widget_set_sensitive(power, false);
+        gtk_widget_set_sensitive(rescan, false);
         message("Joining network…");
         auto path = nm_object_get_path(NM_OBJECT(ap));
         if (profile) {
@@ -393,8 +494,9 @@ struct Panel {
         g_autoptr(NMActiveConnection) result = active;
         if (!window) return;
         if (!active) {
-            gtk_widget_set_sensitive(networks, true);
+            joining = false;
             message(error->message);
+            refresh();
             return;
         }
         if (pending) g_signal_handlers_disconnect_by_data(pending, this);
@@ -409,8 +511,11 @@ struct Panel {
         if (state == NM_ACTIVE_CONNECTION_STATE_ACTIVATED) {
             gtk_widget_destroy(self->window);
         } else if (state >= NM_ACTIVE_CONNECTION_STATE_DEACTIVATING) {
-            gtk_widget_set_sensitive(self->networks, true);
+            g_signal_handlers_disconnect_by_data(active, self);
+            g_clear_object(&self->pending);
+            self->joining = false;
             self->message("Couldn’t join the network. Check the password or saved profile.");
+            self->refresh();
         }
     }
 };

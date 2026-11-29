@@ -77,8 +77,11 @@ The track is styled in `#pulseaudio-slider` in `style.css`.
 ## Wi-Fi
 
 Left-click the network icon for a Wi-Fi-only popup with the current network,
-nearby networks, and a Rescan button. Click outside to dismiss it. Right-click
-requests a scan without opening the popup. Hover still shows the connection
+nearby networks, and a Rescan button. **Disconnect** drops the current connection
+without forgetting it or switching off Wi-Fi; choose a network to reconnect that
+adapter. **Turn off** switches off Wi-Fi on this computer, and **Turn on** restores
+it from the same popup. Click outside to dismiss it. Right-click requests a scan
+without opening the popup. Hover still shows the connection
 stats. The standalone C++ helper uses GTK 3, gtk-layer-shell, and NetworkManager
 via libnm. It can join open and personal WPA networks directly; enterprise Wi-Fi
 needs an existing NetworkManager profile. The popup shares the bar's palette through
