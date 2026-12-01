@@ -620,7 +620,7 @@ create that file in Part G before you rely on this shell.
 
 Fonts: `ttf-maplemono-nf-cn` (kitty's `font_family Maple Mono NF CN`, size 12)
 plus `otf-font-awesome` and `noto-fonts-cjk`/`noto-fonts-emoji` (waybar, CJK,
-emoji). `dotfiles/mako/config` asks for `font=Cantarell 13`, so install
+emoji). `dotfiles/mako/config` asks for `font=Cantarell 12`, so install
 `cantarell-fonts` as well — on this machine it is only an orphaned leftover
 dependency, and without it mako silently falls back to the default font.
 
