@@ -281,7 +281,7 @@
     	"max-length": 20
     },
     "tray": {
-        "spacing": 10
+        "spacing": 8
     },
     "custom/calendar": {
         "exec": "python $HOME/.config/waybar/scripts/trello.py",
