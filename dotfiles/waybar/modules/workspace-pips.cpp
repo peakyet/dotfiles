@@ -34,7 +34,7 @@ namespace {
 constexpr double kActiveWidth = 24;
 constexpr double kActiveHeight = 18;
 constexpr double kInactiveWidth = 12;
-constexpr double kInactiveHeight = 9;
+constexpr double kInactiveHeight = 7;
 constexpr double kGap = 4;
 constexpr double kTrackPadding = 3;
 constexpr double kTrackHeight = 22;
@@ -325,33 +325,34 @@ struct Pips {
         const double y = (gtk_widget_get_allocated_height(widget) - kTrackHeight) / 2;
         const double width = tiles.back().x + tiles.back().width + kTrackPadding - x;
         cairo_set_line_width(cr, 1);
-        rounded_pip(cr, x + 0.5, y + 0.5, width - 1, kTrackHeight - 1, 7);
+        rounded_pip(cr, x, y, width, kTrackHeight, std::min(width, kTrackHeight) / 2);
         gdk_cairo_set_source_rgba(cr, &track);
-        cairo_fill_preserve(cr);
-        cairo_set_source_rgba(cr, 1, 1, 1, 0.45);
-        cairo_stroke(cr);
+        cairo_fill(cr);
 
         for (const auto& pip : tiles) {
             if (pip.labelled) {
-                // A one-pixel shadow lifts the selected tile off the glass track.
-                rounded_pip(cr, pip.x, pip.y + 1, pip.width, pip.height, 5);
-                cairo_set_source_rgba(cr, 0, 0, 0, 0.15);
-                cairo_fill(cr);
-                rounded_pip(cr, pip.x + 0.5, pip.y + 0.5, pip.width - 1, pip.height - 1, 5);
+                rounded_pip(cr, pip.x, pip.y, pip.width, pip.height, pip.height / 2);
                 gdk_cairo_set_source_rgba(cr, &selection);
-                cairo_fill_preserve(cr);
-                if (pip.urgent) gdk_cairo_set_source_rgba(cr, &urgent);
-                else cairo_set_source_rgba(cr, 1, 1, 1, 0.75);
-                cairo_stroke(cr);
+                cairo_fill(cr);
                 pips->draw_numeral(cr, pip, text);
-                continue;
+            } else {
+                GdkRGBA colour = base;
+                colour.alpha *= pip.opacity;
+                gdk_cairo_set_source_rgba(cr, &colour);
+                // The numeral leaves a current point that an arc would join.
+                cairo_new_sub_path(cr);
+                cairo_arc(cr, pip.x + pip.width / 2, pip.y + pip.height / 2,
+                          (pip.height - (pip.occupied ? 0 : 1)) / 2, 0, 2 * G_PI);
+                if (pip.occupied) cairo_fill(cr);
+                else cairo_stroke(cr);
             }
-            GdkRGBA colour = pip.urgent ? urgent : base;
-            if (!pip.urgent) colour.alpha *= pip.opacity;
-            gdk_cairo_set_source_rgba(cr, &colour);
-            rounded_pip(cr, pip.x + 0.5, pip.y + 0.5, pip.width - 1, pip.height - 1, 2);
-            if (pip.occupied) cairo_fill(cr);
-            else cairo_stroke(cr);
+            if (pip.urgent) {
+                // Keep the attention badge separate from the occupancy mark.
+                gdk_cairo_set_source_rgba(cr, &urgent);
+                cairo_new_sub_path(cr);
+                cairo_arc(cr, pip.x + pip.width - 1, y + 3, 2, 0, 2 * G_PI);
+                cairo_fill(cr);
+            }
         }
     }
 

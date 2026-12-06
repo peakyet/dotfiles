@@ -186,14 +186,15 @@ rm /tmp/test-grouped-taskbar
 
 ## Workspace Indicator
 
-`modules/workspace-pips.cpp` draws one tile per niri workspace on a translucent
-track. The focused tile is raised and widens to fit its Roman numeral (`I`,
-`II`, `IV`, …). Other tiles are filled when occupied and outlined when empty,
-with a slight fade at a distance. Red still marks urgent workspaces.
+`modules/workspace-pips.cpp` draws a Tonal Rail for the niri workspaces. The
+focused workspace is a pale blue pill that widens to fit its Roman numeral
+(`I`, `II`, `IV`, …). Inactive workspaces use filled dots when occupied and
+hollow dots when empty, with a slight fade at a distance. A small red badge
+marks urgency without hiding occupancy.
 
-Geometry lives in the C++ module and the palette in `themes/macos-light.css`.
-`#workspaces` in `style.css` positions the band. Left-clicking a tile focuses
-its workspace; Mod+wheel workspace switching is handled separately by niri.
+Geometry lives in the C++ module. `style.css` sets the rail colours and
+positions the band. Left-clicking an indicator focuses its workspace;
+Mod+wheel workspace switching is handled separately by niri.
 
 The module follows niri's workspace, focus, urgency, and active-window events
 rather than polling. Workspaces from every output appear in one band;

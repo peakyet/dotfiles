@@ -1,8 +1,9 @@
 @import "themes/macos-light.css";
 
 /* The workspace module reads these named colors from the bar stylesheet. */
-@define-color mac_ws_track transparent;
+@define-color mac_ws_track #edf1f8;
 @define-color mac_ws_selection #d8e6fd;
+@define-color mac_ws_urgent #b3261e;
 
 * {
     font-family: Cantarell, FontAwesome, Maple Mono NF CN;
