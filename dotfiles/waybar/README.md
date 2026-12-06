@@ -1,15 +1,13 @@
 # Waybar
 
-Two bars for niri: a macOS-style light menu bar at the top and a glass dock at
-the bottom. `install.sh` links this whole directory to `~/.config/waybar` and
-builds the custom CFFI modules.
+Two bars for niri in the light Pixel Shelf style. `install.sh` links this whole
+directory to `~/.config/waybar` and builds the custom CFFI modules.
 
-Glass Islands uses 32px translucent pills inset from the top and sides. The
-Apple menu and workspace pips share a pill beside the Pomodoro on the left.
-The active title sits in the centre when a window is present. On the right,
-the system tray and music each have their own pill, and system status shares
-one with the Shanghai clock. The space between pills is transparent. The
-bottom Dock tray shares the top bar’s Clear lens finish with a more opaque backing.
+The top bar uses one pale strip inset from the screen edges. The Google menu,
+workspace pips, and Pomodoro sit on the left; the active window title stays
+centred. On the right, the system tray and music sit beside a soft status
+capsule that includes the Shanghai clock. The Dock uses an opaque, rounded
+shelf with a pale blue tile and a blue indicator on the focused app.
 
 The status group keeps Bluetooth, network, volume, battery, and system stats.
 The separate keyboard-state and idle/lock
@@ -158,9 +156,9 @@ workspace. Colour and size are in `#taskbar .dock-separator` in `style.css`.
 - The menu closes after selection, on Escape, or an outside click.
 - Hover does not expand the group. Middle/right click does not close windows.
 
-The Aqua Lens Dock contains running apps only. Icons rest at 32px. The icon
-under the pointer grows to 42px and rises above the glass rim; its immediate
-visible neighbours grow to 35px, even across a workspace divider. The glass
+The Dock contains running apps only. Icons rest at 32px. The icon
+under the pointer grows to 42px and rises above the shelf; its immediate
+visible neighbours grow to 35px, even across a workspace divider. The shelf
 is inset within the layer so resting icons are centered without losing the
 space needed for the lift. The buttons and window-count badges stay put
 within the 64px bar. A dot shows a running app; a pale tile and a longer blue
