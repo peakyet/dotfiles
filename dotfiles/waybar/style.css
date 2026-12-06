@@ -79,7 +79,12 @@ tooltip label {
     padding: 0 3px;
     font-family: FontAwesome;
     font-size: 16px;
-    color: @mac_text;
+    /* Keep the glyph's layout; draw the full-color mark in its place. */
+    color: transparent;
+    background-image: url("icons/google.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
 }
 
 /* The CFFI module draws the workspace track and tiles using the theme palette. */

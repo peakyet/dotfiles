@@ -33,7 +33,7 @@
     },
     // Modules configuration
     "custom/apple": {
-        "format": "",
+        "format": "",
         "tooltip": false,
         "menu": "on-click",
         "menu-file": "~/.config/waybar/menus/apple-menu.xml",
