@@ -9,7 +9,7 @@ Apple menu and workspace pips share a pill beside the Pomodoro on the left.
 The active title sits in the centre when a window is present. On the right,
 the system tray and music each have their own pill, and system status shares
 one with the Shanghai clock. The space between pills is transparent. The
-bottom Dock keeps its brighter Aqua rim.
+bottom Dock tray shares the top bar’s Clear lens finish with a more opaque backing.
 
 The status group keeps Bluetooth, network, volume, battery, and system stats.
 The separate keyboard-state and idle/lock
