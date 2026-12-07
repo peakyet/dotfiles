@@ -1,6 +1,6 @@
 # Mako notification daemon configuration (managed by dotfiles)
 #
-# Appearance: light macOS-inspired cards with translucent surfaces.
+# Appearance: light Pixel Shelf cards with opaque surfaces.
 #
 # Sounds: mako has no audio engine of its own -- sound is played by an
 # `on-notify=exec` hook. The chimes live in sounds/ (next to this file, so
@@ -20,10 +20,10 @@
 
 # ── appearance ──────────────────────────────────────────────────────
 
-# Sonoma Frost: translucent white with a light rim and rounded corners.
-background-color=#F6F8FDDA
-text-color=#1D1D1F
-border-color=#FFFFFFA0
+# Match the Pixel Shelf Dock's matte surface and cool hairline.
+background-color=#F8FAFD
+text-color=#202124
+border-color=#C8D2DE
 border-size=1
 border-radius=18
 font=Cantarell 12
@@ -41,6 +41,10 @@ max-icon-size=30
 #
 # Auto-dismiss such notifications after 5 seconds (value in milliseconds).
 default-timeout=5000
+
+# Match the workspace rail's red attention cue without changing timing.
+[urgency=critical]
+border-color=#B3261E
 
 # ── kitty notifications play the same completion chime ───────────────
 # Claude Code and codex both surface here: mako reports Claude Code's
