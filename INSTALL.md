@@ -651,6 +651,47 @@ cloned from this repo:
    Integration plugins), `picgo-appimage`, `baidunetdisk-bin`, the QQ/WeChat
    builds, `zen-browser-bin`/`google-chrome` (sign-in).
 
+### Navidrome over Tailscale (optional)
+
+After Part C, put the music files in `~/Music`. Use the repo's **user** unit
+so Navidrome can read the same library as MPD. Leave the packaged system
+unit disabled. The user unit starts at login and listens only on localhost.
+
+```bash
+sudo pacman -S --needed navidrome ffmpeg tailscale
+systemctl --user enable --now "$HOME/dotfiles/dotfiles/navidrome/navidrome.service"
+```
+
+Open `http://127.0.0.1:4533` on the computer and create the first admin
+account **before** sharing the server. If restoring a backup, follow the
+recovery steps below instead of creating a new account.
+
+```bash
+sudo systemctl enable --now tailscaled
+sudo tailscale up
+sudo tailscale serve --bg http://127.0.0.1:4533
+tailscale serve status
+```
+
+Follow the sign-in and Serve approval links if prompted. On Android, connect
+Tailscale to the same tailnet. Open the HTTPS URL printed by `tailscale serve
+status` in a browser, then use that URL in a Subsonic client with your
+Navidrome credentials. Play a track to check the connection.
+
+**Recovery.** Back up `~/Music` separately. With the user service stopped,
+copy `~/.local/state/navidrome/` to a private backup outside Git. This holds
+accounts, playlists, favorites and play history. To restore:
+
+1. Restore `~/Music` and install the packages and user unit as above.
+2. Run `systemctl --user stop navidrome`. Move the current state directory
+   aside, then restore the saved directory at `~/.local/state/navidrome/`
+   as your login user. Avoid mixing files from different database snapshots.
+3. Run `systemctl --user start navidrome`. Sign in locally with the restored
+   account and check your playlists. If startup fails, inspect
+   `journalctl --user -u navidrome -b`.
+4. On a replacement machine, repeat the Tailscale steps and update the
+   phone's server URL if the hostname changed.
+
 ## Part H — Verify
 
 ### H.1 Install phase

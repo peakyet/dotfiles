@@ -1,0 +1,14 @@
+[Unit]
+Description=Navidrome music server
+
+[Service]
+StateDirectory=navidrome
+WorkingDirectory=%S/navidrome
+Environment=ND_ADDRESS=127.0.0.1
+Environment=ND_MUSICFOLDER=%h/Music
+Environment=ND_DATAFOLDER=%S/navidrome
+ExecStart=/usr/bin/navidrome
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
