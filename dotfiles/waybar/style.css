@@ -143,10 +143,26 @@ tooltip label {
    Equal 5px side padding then leaves 10px between neighbouring indicators. */
 #bluetooth,
 #network,
+#custom-voxtype,
 #wireplumber,
 #battery,
 #custom-control-center {
     font-family: Symbols Nerd Font;
+}
+
+#custom-voxtype {
+    min-width: 22px;
+    color: @mac_secondary;
+}
+
+#custom-voxtype.recording {
+    color: #d20f39;
+    background: rgba(210, 15, 57, 0.12);
+    border-radius: 11px;
+}
+
+#custom-voxtype.transcribing {
+    color: #1e66f5;
 }
 
 #custom-calendar {

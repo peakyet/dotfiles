@@ -20,7 +20,23 @@
     },
     "group/status": {
         "orientation": "horizontal",
-        "modules": ["bluetooth", "network", "group/volume", "battery", "custom/control-center", "custom/calendar"]
+        "modules": ["bluetooth", "network", "custom/voxtype", "group/volume", "battery", "custom/control-center", "custom/calendar"]
+    },
+    "custom/voxtype": {
+        "exec": "voxtype status --follow --format json --icon-theme nerd-font",
+        "exec-on-event": false,
+        "on-click": "voxtype record toggle",
+        "return-type": "json",
+        "restart-interval": 3,
+        "format": "{icon}",
+        "format-icons": {
+            "idle": "",
+            "recording": "",
+            "transcribing": "",
+            "stopped": "",
+            "default": ""
+        },
+        "tooltip-format": "Voxtype: {alt} · Click or press Super+S to toggle recording"
     },
     "group/volume": {
         "orientation": "horizontal",

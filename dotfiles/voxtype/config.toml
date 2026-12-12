@@ -19,3 +19,9 @@ on_transcription = false
 
 [osd]
 enabled = false
+
+[tray]
+enabled = false
+
+[history]
+enabled = false
