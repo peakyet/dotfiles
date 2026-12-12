@@ -62,3 +62,4 @@ AGENTS.md
 /dotfiles/mpd/log
 /dotfiles/mpd/sticker.sql
 /dotfiles/ncmpcpp/error.log
+*.bak
