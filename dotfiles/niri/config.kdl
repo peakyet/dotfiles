@@ -813,6 +813,8 @@ binds {
     Mod+V       { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
+    Mod+S hotkey-overlay-title="Toggle dictation" repeat=false { spawn "voxtype" "record" "toggle"; }
+
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
     // rather than stacked on top of each other.
