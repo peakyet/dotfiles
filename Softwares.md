@@ -12,6 +12,7 @@
 - [x] bowel-bin: Bowel proxy client
 - [x] zip, unzip
 - [x] fcitx5
+- [x] voxtype, wtype
 - [x] zen-browser-bin: zen browser, a modern browser.
 - [x] google-chrome: google browser
 - [x] fastfetch
