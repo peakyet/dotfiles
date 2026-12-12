@@ -76,6 +76,9 @@
   - [x] mpd, ncmpcpp
   - [x] splayer: a online music player
   - [ ] electron-netease-cloud-music
+  - [x] navidrome
+- VPN
+  - [x] tailscale
 - work
   - [x] wps-office, ttf-wps-fonts, libtiff5
   - [x] zotero
