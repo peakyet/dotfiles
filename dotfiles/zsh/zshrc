@@ -93,3 +93,9 @@ function awake() {
 		--why="awake: ${*:-interactive hold}" \
 		python3 "$HOME/.config/niri/awake.py" "$@"
 }
+
+function codex() {
+	local proxy="http://127.0.0.1:7899"
+	HTTP_PROXY="$proxy" HTTPS_PROXY="$proxy" \
+		http_proxy="$proxy" https_proxy="$proxy" command codex "$@"
+}
