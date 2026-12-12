@@ -68,13 +68,13 @@
 	#     Radius of background box corners in pixels
 
 	# Prompt text theme
-	prompt-color = #6E6E73
+	prompt-color = #48596E
 	prompt-background = #00000000
 	prompt-background-padding = 0
 	prompt-background-corner-radius = 0
 
 	# Placeholder text theme
-	placeholder-color = #6E6E73
+	placeholder-color = #48596E
 	placeholder-background = #00000000
 	placeholder-background-padding = 0
 	placeholder-background-corner-radius = 0
@@ -102,13 +102,13 @@
 	alternate-result-background-corner-radius = 10
 
 	# Selection text
-	selection-color = #FFFFFF
-	selection-background = #0A84FF
+	selection-color = #0B57D0
+	selection-background = #D8E6FD
 	selection-background-padding = 4, 8
 	selection-background-corner-radius = 10
 
 	# Matching portion of selection text
-	selection-match-color = #FFFFFF
+	selection-match-color = #0B57D0
 
 
 #
@@ -145,7 +145,7 @@
 	prompt-text = "⌕"
 
 	# Extra horizontal padding between prompt and input.
-	prompt-padding = 0
+	prompt-padding = 8
 
 	# Placeholder input text.
 	placeholder-text = "Search"
@@ -172,7 +172,7 @@
 
 	# Window background color
 	# background-color = #1B1D1E
-	background-color = #F5F5F7F7
+	background-color = #F8FAFD
 
 	# Width of the border outlines in pixels.
 	outline-width = 0
@@ -185,10 +185,10 @@
 	border-width = 1
 
 	# Border color
-	border-color = #00000014
+	border-color = #C8D2DE
 
 	# Radius of window corners in pixels.
-	corner-radius = 12
+	corner-radius = 18
 
 	# Padding between borders and text. Can be pixels or a percentage.
 	padding-top = 16
