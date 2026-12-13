@@ -3,8 +3,9 @@
 #![enable(unwrap_variant_newtypes)]
 (
     background_color: None,
-    text_color: "#111c2c",
-    modal_background_color: "#edf2fa",
+    text_color: "#202124",
+    header_background_color: None,
+    modal_background_color: "#e9eef6",
     level_styles: (
         info: (fg: "#082c57", bg: "#e1efff", modifiers: "Bold"),
         warn: (fg: "#633b00", bg: "#ffedc2", modifiers: "Bold"),
@@ -20,7 +21,7 @@
     symbols: (song: "󰎈", dir: "󰉋", playlist: "󰲸", marker: "✓", ellipsis: "…"),
     scrollbar: (symbols: [" ", "▏", " ", " "], thumb_style: (fg: "#747775")),
     tab_bar: (
-        active_style: (fg: "#ffffff", bg: "#1262c4", modifiers: "Bold"),
+        active_style: (fg: "#0842a0", bg: "#d3e3fd", modifiers: "Bold"),
         inactive_style: (fg: "#444746"),
     ),
     progress_bar: (
@@ -33,8 +34,28 @@
         (label_prop: (kind: Text("Album")), prop: (kind: Property(Album), style: (fg: "#444746")), width: "28%"),
         (label_prop: (kind: Text("Time")), prop: (kind: Property(Duration)), width: "10%", alignment: Right),
     ],
+    components: {
+        "volume": Split(direction: Horizontal, panes: [
+            (size: "100%", pane: Pane(Volume(kind: Slider(
+                symbols: (start: None, filled: "─", thumb: "●", track: "─", end: None),
+                filled_style: (fg: "#0b57d0"),
+                thumb_style: (fg: "#0b57d0"),
+                track_style: (fg: "#c4c7c5"),
+            )))),
+            (size: "5", pane: Pane(Property(align: Right, content: [
+                (kind: Property(Status(Volume)), style: (fg: "#444746")),
+                (kind: Text("%"), style: (fg: "#444746")),
+            ]))),
+        ]),
+    },
     layout: Split(direction: Vertical, panes: [
-        (size: "1", pane: Pane(Empty())),
+        (size: "1", pane: Pane(Property(content: [
+            (kind: Text("  MUSIC"), style: (fg: "#0b57d0", modifiers: "Bold")),
+            (kind: Text("    ")),
+            (kind: Property(Status(QueueLength()))),
+            (kind: Text(" queued  ·  "), style: (fg: "#444746")),
+            (kind: Property(Status(QueueTimeTotal())), style: (fg: "#444746")),
+        ]))),
         (size: "1", pane: Pane(Tabs)),
         (size: "1", pane: Pane(Empty())),
         (size: "100%", pane: Split(direction: Horizontal, panes: [
@@ -43,12 +64,15 @@
             (size: "1", pane: Pane(Empty())),
         ])),
         (size: "1", pane: Pane(ProgressBar)),
-        (size: "5", pane: Split(direction: Horizontal, panes: [
+        (size: "6", pane: Split(direction: Horizontal, panes: [
+            (size: "2", pane: Pane(Empty())),
             (size: "14", pane: Pane(AlbumArt)),
+            (size: "2", pane: Pane(Empty())),
             (size: "100%", pane: Split(direction: Vertical, panes: [
                 (size: "1", pane: Pane(Empty())),
                 (size: "1", pane: Pane(Property(content: [
-                    (kind: Property(Song(Title)), style: (modifiers: "Bold"), default: (kind: Text("Nothing playing"))),
+                    (kind: Property(Song(Title)), style: (modifiers: "Bold"),
+                        default: (kind: Property(Song(Filename)), default: (kind: Text("Nothing playing")))),
                 ]))),
                 (size: "1", pane: Pane(Property(content: [
                     (kind: Property(Song(Artist)), style: (fg: "#444746")),
@@ -57,11 +81,18 @@
                     (kind: Property(Status(StateV2())), style: (fg: "#0b57d0")),
                     (kind: Text("   ")), (kind: Property(Status(Elapsed))), (kind: Text(" / ")), (kind: Property(Status(Duration))),
                 ]))),
+                (size: "1", pane: Pane(Property(content: [
+                    (kind: Property(Status(RepeatV2(on_label: "Repeat  ", off_label: "", on_style: (fg: "#0b57d0"))))),
+                    (kind: Property(Status(RandomV2(on_label: "Shuffle  ", off_label: "", on_style: (fg: "#0b57d0"))))),
+                    (kind: Property(Status(ConsumeV2(on_label: "Consume  ", off_label: "", oneshot_label: "Consume once  ", on_style: (fg: "#0b57d0"), oneshot_style: (fg: "#0b57d0"))))),
+                    (kind: Property(Status(SingleV2(on_label: "Single", off_label: "", oneshot_label: "Single once", on_style: (fg: "#0b57d0"), oneshot_style: (fg: "#0b57d0"))))),
+                ]))),
             ])),
             (size: "21", pane: Split(direction: Vertical, panes: [
                 (size: "2", pane: Pane(Empty())),
                 (size: "1", pane: Component("volume")),
             ])),
+            (size: "2", pane: Pane(Empty())),
         ])),
         (size: "1", pane: Pane(Property(align: Center, content: [
             (kind: Text("p play/pause   < > skip   , . volume   Tab browse   ? help   q quit"), style: (fg: "#444746")),
