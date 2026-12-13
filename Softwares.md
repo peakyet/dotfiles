@@ -74,8 +74,6 @@
   - [x] gpu-screen-recorder(-gtk): Screen recording functionality
 - music player
   - [x] mpd, rmpc
-  - [x] splayer: a online music player
-  - [ ] electron-netease-cloud-music
   - [x] navidrome
 - VPN
   - [x] tailscale
