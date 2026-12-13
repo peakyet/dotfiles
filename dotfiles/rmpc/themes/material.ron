@@ -5,11 +5,17 @@
     background_color: None,
     text_color: "#111c2c",
     modal_background_color: "#edf2fa",
+    level_styles: (
+        info: (fg: "#082c57", bg: "#e1efff", modifiers: "Bold"),
+        warn: (fg: "#633b00", bg: "#ffedc2", modifiers: "Bold"),
+        error: (fg: "#8c1d18", bg: "#fce8e6", modifiers: "Bold"),
+    ),
     current_item_style: (fg: "#082c57", bg: "#e1efff", modifiers: "Bold"),
     highlighted_item_style: (fg: "#0b57d0", modifiers: "Bold"),
     preview_label_style: (fg: "#444746"),
     preview_metadata_group_style: (fg: "#0b57d0", modifiers: "Bold"),
-    borders_style: (fg: "#c4c7c5"),
+    // The queue filter prompt and query inherit the border color.
+    borders_style: (fg: "#183b63"),
     highlight_border_style: (fg: "#0b57d0"),
     symbols: (song: "󰎈", dir: "󰉋", playlist: "󰲸", marker: "✓", ellipsis: "…"),
     scrollbar: (symbols: [" ", "▏", " ", " "], thumb_style: (fg: "#747775")),
