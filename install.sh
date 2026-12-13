@@ -29,7 +29,6 @@ excludeConfigs=(
 	# "hypr"
 	"joshuto"
 	# "kitty"
-	"ncmpcpp"
 	# "mpd"
 	# "p10k.zsh"
 	# "tofi"

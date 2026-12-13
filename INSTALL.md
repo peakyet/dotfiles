@@ -436,10 +436,10 @@ Caveats worth knowing before you run it:
   systemd units reference `%h/dotfiles/wallpapers/...`. If you clone elsewhere,
   the script creates `~/dotfiles -> <repo>` for you (and only warns if that name
   is taken).
-- `excludeConfigs` in `install.sh` skips `joshuto`, `ncmpcpp`, `tmux.conf`, `ueberzugpp`,
+- `excludeConfigs` in `install.sh` skips `joshuto`, `tmux.conf`, `ueberzugpp`,
   `readme.md`, `README.md`. Those files stay in the repo but are not linked.
-- Runtime junk is gitignored on purpose — `dotfiles/mpd/{database,log,sticker.sql}`,
-  `dotfiles/ncmpcpp/error.log`, `dotfiles/helix/runtime/`. Do not commit them.
+- Runtime junk is gitignored on purpose — `dotfiles/mpd/{database,log,sticker.sql}`
+  and `dotfiles/helix/runtime/`. Do not commit them.
 
 This repo deliberately manages only what lives under `dotfiles/`. It does not
 touch `~/.config/nvim`, `~/.bash_profile`, `~/.env`, `~/.claude.json` or
