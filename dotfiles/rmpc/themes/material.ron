@@ -1,0 +1,64 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#111c2c",
+    modal_background_color: "#edf2fa",
+    current_item_style: (fg: "#082c57", bg: "#e1efff", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#0b57d0", modifiers: "Bold"),
+    preview_label_style: (fg: "#444746"),
+    preview_metadata_group_style: (fg: "#0b57d0", modifiers: "Bold"),
+    borders_style: (fg: "#c4c7c5"),
+    highlight_border_style: (fg: "#0b57d0"),
+    symbols: (song: "󰎈", dir: "󰉋", playlist: "󰲸", marker: "✓", ellipsis: "…"),
+    scrollbar: (symbols: [" ", "▏", " ", " "], thumb_style: (fg: "#747775")),
+    tab_bar: (
+        active_style: (fg: "#ffffff", bg: "#1262c4", modifiers: "Bold"),
+        inactive_style: (fg: "#444746"),
+    ),
+    progress_bar: (
+        symbols: ["━", "━", "●", "─", "─"],
+        track_style: (fg: "#c4c7c5"), elapsed_style: (fg: "#0b57d0"), thumb_style: (fg: "#0b57d0"),
+    ),
+    song_table_format: [
+        (label_prop: (kind: Text("Title")), prop: (kind: Property(Title), default: (kind: Property(Filename))), width: "38%"),
+        (label_prop: (kind: Text("Artist")), prop: (kind: Property(Artist)), width: "24%"),
+        (label_prop: (kind: Text("Album")), prop: (kind: Property(Album), style: (fg: "#444746")), width: "28%"),
+        (label_prop: (kind: Text("Time")), prop: (kind: Property(Duration)), width: "10%", alignment: Right),
+    ],
+    layout: Split(direction: Vertical, panes: [
+        (size: "1", pane: Pane(Empty())),
+        (size: "1", pane: Pane(Tabs)),
+        (size: "1", pane: Pane(Empty())),
+        (size: "100%", pane: Split(direction: Horizontal, panes: [
+            (size: "2", pane: Pane(Empty())),
+            (size: "100%", pane: Pane(TabContent)),
+            (size: "1", pane: Pane(Empty())),
+        ])),
+        (size: "1", pane: Pane(ProgressBar)),
+        (size: "5", pane: Split(direction: Horizontal, panes: [
+            (size: "14", pane: Pane(AlbumArt)),
+            (size: "100%", pane: Split(direction: Vertical, panes: [
+                (size: "1", pane: Pane(Empty())),
+                (size: "1", pane: Pane(Property(content: [
+                    (kind: Property(Song(Title)), style: (modifiers: "Bold"), default: (kind: Text("Nothing playing"))),
+                ]))),
+                (size: "1", pane: Pane(Property(content: [
+                    (kind: Property(Song(Artist)), style: (fg: "#444746")),
+                ]))),
+                (size: "1", pane: Pane(Property(content: [
+                    (kind: Property(Status(StateV2())), style: (fg: "#0b57d0")),
+                    (kind: Text("   ")), (kind: Property(Status(Elapsed))), (kind: Text(" / ")), (kind: Property(Status(Duration))),
+                ]))),
+            ])),
+            (size: "21", pane: Split(direction: Vertical, panes: [
+                (size: "2", pane: Pane(Empty())),
+                (size: "1", pane: Component("volume")),
+            ])),
+        ])),
+        (size: "1", pane: Pane(Property(align: Center, content: [
+            (kind: Text("p play/pause   < > skip   , . volume   Tab browse   ? help   q quit"), style: (fg: "#444746")),
+        ]))),
+    ]),
+)

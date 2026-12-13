@@ -326,11 +326,11 @@ sudo pacman -S --needed \
   fcitx5-pinyin-zhwiki fcitx5-qt fd ffmpegthumbnailer fzf gcc-fortran gnome-keyring \
   gpu-screen-recorder grub htop intel-ucode jq kitty libnotify libtiff5 libva linux \
   linux-firmware linux-headers lua-language-server luarocks mako man-db mesa-utils mpd \
-  ncmpcpp neovim networkmanager niri noto-fonts-cjk noto-fonts-emoji npm ntp \
+  neovim networkmanager niri noto-fonts-cjk noto-fonts-emoji npm ntp \
   nvidia-container-toolkit nvidia-open-dkms nvidia-settings obsidian octave openai-codex \
   os-prober otf-font-awesome paru pipewire pipewire-alsa pipewire-audio pipewire-jack \
   pipewire-pulse polkit-kde-agent poppler pyright qt5-wayland qt5ct qt6-wayland ripgrep \
-  rustup shotcut socat solaar steam sudo swaybg swayidle swaylock timeshift tinymist tlp \
+  rmpc rustup shotcut socat solaar steam sudo swaybg swayidle swaylock timeshift tinymist tlp \
   tlp-rdw tlpui tofi-git tree-sitter-cli ttf-maplemono-nf-cn typst udiskie ueberzugpp \
   unarchiver unzip usbip uv vim waybar wireplumber xdg-desktop-portal-gnome \
   xdg-desktop-portal-gtk xdg-user-dirs xorg-xauth xorg-xev xorg-xhost \
@@ -436,7 +436,7 @@ Caveats worth knowing before you run it:
   systemd units reference `%h/dotfiles/wallpapers/...`. If you clone elsewhere,
   the script creates `~/dotfiles -> <repo>` for you (and only warns if that name
   is taken).
-- `excludeConfigs` in `install.sh` skips `joshuto`, `tmux.conf`, `ueberzugpp`,
+- `excludeConfigs` in `install.sh` skips `joshuto`, `ncmpcpp`, `tmux.conf`, `ueberzugpp`,
   `readme.md`, `README.md`. Those files stay in the repo but are not linked.
 - Runtime junk is gitignored on purpose — `dotfiles/mpd/{database,log,sticker.sql}`,
   `dotfiles/ncmpcpp/error.log`, `dotfiles/helix/runtime/`. Do not commit them.

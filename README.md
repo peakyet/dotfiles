@@ -16,7 +16,7 @@ and `agents` follow their own rules, since those targets are not plain `~/.confi
 
 - **Desktop**: niri, waybar (with a few locally compiled C++ modules), mako, tofi, swaybg, swayidle, swaylock
 - **Terminal and shell**: kitty, alacritty, zsh (powerlevel10k + zoxide), bash
-- **Everyday tools**: helix, yazi, mpd + ncmpcpp, cava, git, plus agent skills linked to `~/.agents`
+- **Everyday tools**: helix, yazi, mpd + rmpc, cava, git, plus agent skills linked to `~/.agents`
 - **Legacy**: hyprland and X11 configs, kept alongside the niri setup
 
 ```bash
@@ -26,4 +26,3 @@ cd ~/dotfiles && ./install.sh        # `./install.sh force` overwrites existing 
 
 Package list and wish list: [Softwares.md](Softwares.md). Rebuilding the whole machine from
 a blank Arch install: [INSTALL.md](INSTALL.md).
-

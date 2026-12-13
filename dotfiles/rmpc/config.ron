@@ -1,0 +1,21 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    theme: "material",
+    enable_mouse: true,
+    scrolloff: 2,
+    tabs: [
+        (name: "Queue", pane: Split(direction: Vertical, panes: [
+            (size: "2", pane: Pane(QueueHeader())),
+            (size: "100%", pane: Pane(Queue)),
+        ])),
+        (name: "Directories", pane: Pane(Directories)),
+        (name: "Artists", pane: Pane(Artists)),
+        (name: "Album Artists", pane: Pane(AlbumArtists)),
+        (name: "Albums", pane: Pane(Albums)),
+        (name: "Playlists", pane: Pane(Playlists)),
+        (name: "Search", pane: Pane(Search)),
+        (name: "Lyrics", pane: Pane(Lyrics)),
+    ],
+)
