@@ -642,8 +642,8 @@ cloned from this repo:
 5. **Agent skills** — `dotfiles/agents/skills/` is linked to `~/.agents` by
    `install.sh`. `dotfiles/agents/.skill-lock.json` records the upstream sources
    for the externally sourced ones (`tavily-ai/skills`, `exa-labs/agent-skills`,
-   `vercel-labs/skills`, `tt-a1i/archify`); the rest (`exa-contents`,
-   `exa-search`, `grilling`, `handoff`, `wolfram-mcp`) are local.
+   `vercel-labs/skills`); the rest (`exa-contents`, `exa-search`, `grilling`,
+   `handoff`, `wolfram-mcp`) are local.
 6. **Licensed / account-bound apps** — install and activate by hand: Steam
    (first launch needs a VPN to download Proton), `mathematica-light` (offline
    keygen; see README), `wps-office` + `ttf-wps-fonts`, `zotero-bin`
