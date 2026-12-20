@@ -92,6 +92,7 @@
   - [x] arxiv-mcp-server, paper-search-mcp (uvx)
   - [x] ampcode
   - [x] codex-cli
+  - [x] omp
 - [x] niri
   - [x] xdg-desktop-portal-gtk, xdg-desktop-portal-gnome, gnome-keyring
   - [x] polkit-kde-agent: authentication agent (installed before niri)

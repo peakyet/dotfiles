@@ -1,6 +1,7 @@
 modelRoles:
   judge: stencil/jev-latest
   default: deepseek/deepseek-flash
+  plan: supergpt/gpt-6.3-astra:auto
 symbolPreset: nerd
 composer:
   shape: pi
@@ -24,7 +25,7 @@ tui:
   vimMode: true
   vimYankToClipboard: true
 contextPromotion:
-  enabled: false
+  enabled: true
 hideThinkingBlock: true
 display:
   toolActivity: concise
