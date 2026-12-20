@@ -1,0 +1,30 @@
+modelRoles:
+  judge: stencil/jev-latest
+  default: deepseek/deepseek-flash
+symbolPreset: nerd
+composer:
+  shape: pi
+  providerIcon: true
+  tokenRate: true
+theme:
+  light: light-catppuccin
+update:
+  auto: false
+setupVersion: 3
+defaultThinkingLevel: auto
+colorBlindMode: false
+statusLine:
+  transparent: true
+  compactThinkingLevel: true
+tui:
+  codeFrame: false
+  textSizing: true
+  codexResetFireworks: false
+  tight: true
+  vimMode: true
+  vimYankToClipboard: true
+contextPromotion:
+  enabled: false
+hideThinkingBlock: true
+display:
+  toolActivity: concise

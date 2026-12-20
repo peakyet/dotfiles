@@ -56,6 +56,9 @@ AGENTS.md
 # Compiled Waybar modules (built locally by install.sh).
 /dotfiles/waybar/build/
 
+# omp's local API keys live in ~/.omp/agent/.env; never track a copy here.
+/dotfiles/omp/agent/.env
+
 # Runtime state generated locally by mpd and helix grammars.
 /dotfiles/helix/runtime/
 /dotfiles/mpd/database
