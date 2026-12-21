@@ -29,3 +29,5 @@ contextPromotion:
 hideThinkingBlock: true
 display:
   toolActivity: concise
+computer:
+  enabled: true
