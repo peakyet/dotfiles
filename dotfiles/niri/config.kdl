@@ -493,6 +493,12 @@ window-rule {
     draw-border-with-background false
 }
 
+// Keep Tern's translucent surface transparent to the compositor focus ring.
+window-rule {
+    match app-id=r#"^so\.stencil\.tern$"#
+    draw-border-with-background false
+}
+
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
 window-rule {

@@ -111,6 +111,13 @@ linkDotfiles(){
 				for subFile in "$filePath"/agent/*; do
 					linkFile "$subFile" "$toDir/${subFile##*/}" $3
 				done
+			elif [[ $file = "tern" ]]; then
+				# ~/.config/tern holds runtime state (account.lock, plugins), so link individual config files
+				toDir="$HOME/.config/tern"
+				mkdir -p "$toDir"
+				for subFile in "$filePath"/*; do
+					linkFile "$subFile" "$toDir/${subFile##*/}" $3
+				done
 			else
 				if [[ $file = "waybar" ]]; then
 					sh "$filePath/build.sh" || exit 1
