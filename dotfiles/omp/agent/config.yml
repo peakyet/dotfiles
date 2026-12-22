@@ -1,6 +1,6 @@
 modelRoles:
   judge: stencil/jev-latest
-  default: deepseek/deepseek-flash
+  default: r4codes/deepseek-v4.1-flash
   plan: supergpt/gpt-6.3-astra:auto
 symbolPreset: nerd
 composer:
@@ -26,7 +26,6 @@ tui:
   vimYankToClipboard: true
 contextPromotion:
   enabled: true
-hideThinkingBlock: true
 display:
   toolActivity: concise
 computer:

@@ -1,5 +1,8 @@
 {
   "theme_light": "catppuccin",
+  "cursor": {
+    "programs": true
+  },
   "font_size": 15,
   "ui_font_size": 13,
   "font_family": "Maple Mono NF CN",
@@ -10,7 +13,7 @@
   "code_font": "Maple Mono NF CN",
   "tabs": "Vertical",
   "tabs_resizable": true,
-  "material": "Glass",
+  "material": "Solid",
   "opacity": 0,
   "pane_opacity": 55,
   "glass_frost": 55,
