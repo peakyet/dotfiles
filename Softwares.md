@@ -91,7 +91,7 @@
 - AI
   - [x] arxiv-mcp-server, paper-search-mcp (uvx)
   - [x] ampcode
-  - [x] codex-cli
+  - [ ] codex-cli
   - [ ] omp, tern
 - [x] niri
   - [x] xdg-desktop-portal-gtk, xdg-desktop-portal-gnome, gnome-keyring
