@@ -54,6 +54,12 @@ border-color=#B3261E
 [app-name=kitty]
 on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
 
+# ── Amp: chime on agent notifications ────────────────────────────────
+# Amp's desktop app notifies with app-name "Amp" (desktop-entry
+# "amp-desktop"), e.g. when a thread needs permission or finishes.
+[app-name=Amp]
+on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
+
 # ── Pomodoro: chime when a focus session or either break ends ────────
 # waybar/modules/pomodoro.cpp sends one notification per completed phase.
 [app-name=Pomodoro]
