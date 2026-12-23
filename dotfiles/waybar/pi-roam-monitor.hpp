@@ -35,9 +35,9 @@ Appearance look(State state) {
     case State::Stopped:
         return {"Stopped", "stopped", "○", "#6e6e73", "Turn on to start the default server."};
     case State::Starting:
-        return {"Starting…", "busy", "…", "#0a84ff", "Waiting for the server…"};
+        return {"Starting…", "busy", "●", "#0a84ff", "Waiting for the server…"};
     case State::Stopping:
-        return {"Stopping…", "busy", "…", "#0a84ff", "Waiting for the server…"};
+        return {"Stopping…", "busy", "●", "#0a84ff", "Waiting for the server…"};
     default:
         return {"Status unavailable", "error", "!", "#b3261e", "Check pi-roam status in a terminal."};
     }
@@ -45,7 +45,7 @@ Appearance look(State state) {
 
 Status query() {
     // Fixed command; keep GTK and Node out of the resident watcher's address space.
-    FILE* pipe = popen("timeout 5 pi-roam status", "re");
+    FILE* pipe = popen("timeout -k 2 5 pi-roam status", "re");
     if (!pipe) return {};
     string output;
     char buffer[512];
@@ -71,28 +71,67 @@ Status query() {
     return result;
 }
 
-int open_lock(int mode) {
+string runtime_path(const char* suffix) {
     const char* runtime = getenv("XDG_RUNTIME_DIR");
-    if (!runtime) return -1;
-    auto path = string(runtime) + "/waybar-pi-roam.lock";
-    return open(path.c_str(), O_CREAT | mode | O_CLOEXEC, 0600);
+    return runtime && *runtime ? string(runtime) + "/waybar-pi-roam." + suffix : "";
 }
 
-// Only the action process opens the lock for writing. Its close wakes both
-// observers even when a failed action leaves the server socket unchanged.
+int open_lock(int mode) {
+    return open(runtime_path("lock").c_str(), O_CREAT | mode | O_CLOEXEC, 0600);
+}
+
+// A live writer holds the exclusive lock. Never trust a previous watcher's
+// snapshot after a crash. Only the displayed fields go into the runtime file.
+struct Snapshot {
+    string path = runtime_path("status");
+    int fd;
+    explicit Snapshot(int mode) : fd(open(path.c_str(), mode | O_CLOEXEC, 0600)) {}
+    ~Snapshot() { if (fd >= 0) close(fd); }
+
+    void publish(const Status& s) {
+        if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB)) return;
+        auto row = std::to_string(int(s.state)) + " " + s.port + " " + s.pid + " " +
+                   s.version + " " + s.started + "\n";
+        // A single write replaces the first line, even if the new line is shorter.
+        if (pwrite(fd, row.data(), row.size(), 0) != ssize_t(row.size())) {
+            close(fd);
+            fd = -1;
+        }
+    }
+
+    bool read_live(Status& s) {
+        if (fd < 0) return false;
+        if (!flock(fd, LOCK_SH | LOCK_NB)) {
+            flock(fd, LOCK_UN);
+            return false;
+        }
+        if (errno != EWOULDBLOCK) return false;
+        char buf[512];
+        auto n = pread(fd, buf, sizeof buf, 0);
+        if (n <= 0) return false;
+        std::istringstream row(string(buf, n));
+        int state;
+        if (!(row >> state >> s.port >> s.pid >> s.version >> s.started) ||
+            state < 0 || state > int(State::Unknown)) return false;
+        s.state = State(state);
+        return true;
+    }
+};
+
+// An action's close wakes the watcher even if the socket never changed.
 struct Monitor {
     int events = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
     int lock = open_lock(O_RDONLY);
     int process = -1;
     int directory = -1;
-    string path;
+    string path, target;
 
     Monitor() {
         const char* data = getenv("XDG_DATA_HOME");
         path = data && *data ? data : string(getenv("HOME")) + "/.local/share";
         path += "/pi/pis/default";
         if (lock >= 0) {
-            auto name = string(getenv("XDG_RUNTIME_DIR")) + "/waybar-pi-roam.lock";
+            auto name = runtime_path("lock");
             inotify_add_watch(events, name.c_str(), IN_MODIFY | IN_CLOSE_WRITE);
         }
     }
@@ -100,9 +139,21 @@ struct Monitor {
         for (int fd : {events, lock, process}) if (fd >= 0) close(fd);
     }
 
+    void watch_directory() {
+        // Before the first start, follow the next missing directory component.
+        string parent = path;
+        target = "server.sock";
+        while ((directory = inotify_add_watch(events, parent.c_str(),
+                IN_CREATE | IN_DELETE | IN_MOVED_FROM | IN_MOVED_TO | IN_MOVE_SELF)) < 0) {
+            auto slash = parent.rfind('/');
+            if (errno != ENOENT || slash == string::npos || !slash) break;
+            target = parent.substr(slash + 1);
+            parent.resize(slash);
+        }
+    }
+
     Status sample() {
-        if (directory < 0) directory = inotify_add_watch(events, path.c_str(),
-            IN_CREATE | IN_DELETE | IN_MOVED_FROM | IN_MOVED_TO | IN_MOVE_SELF);
+        if (directory < 0) watch_directory();
         if (process >= 0) close(process);
         process = -1;
         if (lock < 0) return {};
@@ -121,12 +172,14 @@ struct Monitor {
         return s;
     }
 
-    bool wait(State state, int cancel) {
+    bool wait(State state, int cancel = -1) {
         int timeout = -1;
         if (directory < 0 || state == State::Unknown || (state == State::Running && process < 0))
             timeout = 60000; // degraded mode: retry missing directories or unavailable CLI
         if (state == State::Starting || state == State::Stopping) timeout = 2000;
-        pollfd fds[] = {{events, POLLIN, 0}, {process, POLLIN, 0}, {cancel, POLLIN, 0}};
+        // The watcher releases its snapshot when Waybar closes the output pipe.
+        pollfd stop = cancel < 0 ? pollfd{STDOUT_FILENO, 0, 0} : pollfd{cancel, POLLIN, 0};
+        pollfd fds[] = {{events, POLLIN, 0}, {process, POLLIN, 0}, stop};
         for (;;) {
             int n = poll(fds, 3, timeout);
             if (n < 0 && errno == EINTR) continue;
@@ -137,8 +190,12 @@ struct Monitor {
             bool changed = false;
             for (ssize_t i = 0; i < count;) {
                 auto e = reinterpret_cast<const inotify_event*>(buffer + i);
-                if (e->wd == directory && (e->mask & (IN_IGNORED | IN_MOVE_SELF))) directory = -1;
-                if (!e->len || !strcmp(e->name, "server.sock")) changed = true;
+                if (e->wd == directory && (!e->len || target == e->name)) {
+                    if ((e->mask & IN_MOVE_SELF) || (e->len && target != "server.sock"))
+                        inotify_rm_watch(events, directory);
+                    if (!e->len || target != "server.sock") directory = -1;
+                    changed = true;
+                } else if (e->mask & (IN_MODIFY | IN_CLOSE_WRITE | IN_Q_OVERFLOW)) changed = true;
                 i += sizeof(*e) + e->len;
             }
             if (changed) return true;

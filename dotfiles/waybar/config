@@ -13,7 +13,7 @@
     // "modules-center": ["hyprland/window"],
     "modules-left": ["group/navigation", "cffi/pomodoro"],
     "modules-center": ["niri/window"],
-    "modules-right": ["custom/pi-roam", "tray", "mpd", "group/status"],
+    "modules-right": ["cffi/pi-roam", "tray", "mpd", "group/status"],
     "group/navigation": {
         "orientation": "horizontal",
         "modules": ["custom/apple", "cffi/workspace-pips"]
@@ -22,12 +22,8 @@
         "orientation": "horizontal",
         "modules": ["bluetooth", "network", "custom/voxtype", "group/volume", "battery", "custom/control-center", "custom/calendar"]
     },
-    "custom/pi-roam": {
-        "exec": "$HOME/.config/waybar/build/pi-roam-watch",
-        "return-type": "json",
-        "restart-interval": 3,
-        "exec-on-event": false,
-        "on-click": "$HOME/.config/waybar/build/pi-roam panel"
+    "cffi/pi-roam": {
+        "module_path": ".config/waybar/build/pi-roam.so"
     },
     "custom/voxtype": {
         "exec": "voxtype status --follow --format json --icon-theme nerd-font",

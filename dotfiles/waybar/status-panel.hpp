@@ -103,7 +103,10 @@ GtkWidget* make_panel(GtkApplication* app, const char* name, const char* title,
     gtk_container_add(GTK_CONTAINER(window), panel);
 
     auto header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    if (icon) gtk_container_add(GTK_CONTAINER(header), gtk_image_new_from_file(icon));
+    if (icon) {
+        g_autoptr(GdkPixbuf) logo = gdk_pixbuf_new_from_file_at_scale(icon, 24, 24, true, nullptr);
+        gtk_container_add(GTK_CONTAINER(header), gtk_image_new_from_pixbuf(logo));
+    }
     gtk_box_pack_start(GTK_BOX(header), label(title, "title"), false, false, 0);
     auto close = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
     gtk_style_context_add_class(gtk_widget_get_style_context(close), "close");
