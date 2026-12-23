@@ -32,15 +32,10 @@ waybar/
 ├── build.sh                     # Build the CFFI modules and popup helpers
 ├── bluetooth.cpp                # Standalone GTK Bluetooth popup
 ├── control-center.cpp           # Standalone GTK System Status popup
-├── pi-roam.cpp                  # On-demand GTK server controls
-├── pi-roam-watch.cpp            # Lightweight Waybar status stream
-├── pi-roam-monitor.hpp          # Shared socket, process and switch monitoring
-├── status-panel.hpp             # Shared GTK popup layout and dismissal
 ├── wifi.cpp                     # Standalone GTK Wi-Fi popup
 ├── README.md
 ├── modules/
 │   ├── grouped-taskbar.cpp       # Grouped Dock with Aqua Lens hover sizing
-│   ├── pi-roam.cpp              # Status badge and panel anchor
 │   ├── pomodoro.cpp             # Persistent click-controlled focus/break timer
 │   └── workspace-pips.cpp       # Workspace size and opacity falloff
 ├── scripts/
@@ -56,10 +51,7 @@ waybar/
 └── build/                      # Generated libraries and helpers, ignored by Git
     ├── bluetooth
     ├── control-center
-    ├── pi-roam
-    ├── pi-roam-watch
     ├── grouped-taskbar.so
-    ├── pi-roam.so
     ├── pomodoro.so
     ├── workspace-pips.so
     └── wifi
@@ -207,30 +199,6 @@ Mod+wheel workspace switching is handled separately by niri.
 The module follows niri's workspace, focus, urgency, and active-window events
 rather than polling. Workspaces from every output appear in one band;
 per-output filtering is not implemented.
-
-## Pi Roam
-
-Click the Pi Roam logo just left of the app tray. Its badge shows running
-(green), stopped (hollow), changing (blue), or unavailable (red !). The CFFI
-module measures the icon at click time so the panel opens centered below it
-even when the tray or music changes width. Hover over uptime for the exact
-local start time.
-
-Use the switch to start or stop the default server. Stopping disconnects live
-sessions. Escape or an outside click dismisses the panel without interrupting
-an action. The helper verifies the current state before acting, limits the
-command to 20 seconds plus a 2-second kill grace period, and reports failures
-through desktop notifications. Starts use a separate systemd user scope so
-restarting Waybar leaves Pi up.
-
-The resident C++17 watcher does not load GTK. It queries `pi-roam status` on
-startup, then sleeps until Linux reports a socket or switch change (`inotify`)
-or the server exits (`pidfd`). Before first launch it watches the nearest
-existing parent directory. If monitoring fails it retries after a minute.
-The GTK panel reads only the displayed fields from the watcher's private
-`$XDG_RUNTIME_DIR/waybar-pi-roam.status` file and follows updates without
-launching Node. If no watcher holds the file lock, the panel monitors Pi
-directly until dismissed.
 
 ## Control Center
 

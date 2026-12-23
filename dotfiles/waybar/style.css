@@ -116,7 +116,6 @@ tooltip label {
     opacity: 0;
 }
 
-#custom-pi-roam,
 #custom-calendar,
 #battery,
 #cpu,
@@ -149,38 +148,6 @@ tooltip label {
 #battery,
 #custom-control-center {
     font-family: Symbols Nerd Font;
-}
-
-#custom-pi-roam {
-    background-image: url("icons/pi-roam.svg");
-    background-position: 5px center;
-    background-repeat: no-repeat;
-    background-size: 16px 16px;
-    padding: 9px 3px 0 16px;
-    min-height: 15px;
-    min-width: 10px;
-    font-family: sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    text-shadow: 1px 0 @mac_surface, -1px 0 @mac_surface, 0 1px @mac_surface, 0 -1px @mac_surface;
-    border-radius: 11px;
-    color: @mac_secondary;
-}
-
-#custom-pi-roam:hover {
-    background-color: @mac_hover;
-}
-
-#custom-pi-roam.running {
-    color: #248a3d;
-}
-
-#custom-pi-roam.busy {
-    color: @mac_accent;
-}
-
-#custom-pi-roam.error {
-    color: @mac_ws_urgent;
 }
 
 #custom-voxtype {
