@@ -32,6 +32,10 @@ waybar/
 ├── build.sh                     # Build the CFFI modules and popup helpers
 ├── bluetooth.cpp                # Standalone GTK Bluetooth popup
 ├── control-center.cpp           # Standalone GTK System Status popup
+├── pi-roam.cpp                  # On-demand GTK server controls
+├── pi-roam-watch.cpp            # Lightweight Waybar status stream
+├── pi-roam-monitor.hpp          # Shared socket, process and switch monitoring
+├── status-panel.hpp             # Shared GTK popup layout and dismissal
 ├── wifi.cpp                     # Standalone GTK Wi-Fi popup
 ├── README.md
 ├── modules/
@@ -51,6 +55,8 @@ waybar/
 └── build/                      # Generated libraries and helpers, ignored by Git
     ├── bluetooth
     ├── control-center
+    ├── pi-roam
+    ├── pi-roam-watch
     ├── grouped-taskbar.so
     ├── pomodoro.so
     ├── workspace-pips.so
@@ -199,6 +205,20 @@ Mod+wheel workspace switching is handled separately by niri.
 The module follows niri's workspace, focus, urgency, and active-window events
 rather than polling. Workspaces from every output appear in one band;
 per-output filtering is not implemented.
+
+## Pi Roam
+
+Click the Pi Roam logo just left of the app tray to open its server panel. The dot shows
+running (green), stopped (hollow), changing (blue), or unavailable (red !).
+Use the switch to start or stop the default server. Stopping disconnects live
+sessions. Escape or an outside click dismisses the panel without changing state.
+
+The resident C++17 watcher does not load GTK. It queries `pi-roam status` on
+startup, then sleeps until Linux reports a socket or switch change (`inotify`)
+or the server exits (`pidfd`). If monitoring is unavailable it retries after a
+minute. The GTK 3 layer-shell panel runs only while open and uses the same
+events. Starts run in a separate systemd user scope so restarting Waybar leaves
+Pi up.
 
 ## Control Center
 
