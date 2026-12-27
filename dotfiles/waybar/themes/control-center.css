@@ -76,6 +76,25 @@
     color: #59677a;
 }
 
+#control-center-panel.roam .action {
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #edf1f8;
+    color: @mac_text;
+    font-weight: 700;
+}
+
+#control-center-panel.roam .action:hover,
+#control-center-panel.roam .action:focus-visible {
+    background: @mac_selected;
+}
+
+#control-center-panel.roam .action:disabled {
+    background: #edf1f8;
+    color: @mac_secondary;
+}
+
 #control-center-panel.roam switch {
     background: #9099a6;
     border: none;

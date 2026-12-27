@@ -217,8 +217,11 @@ even when the tray or music changes width. Hover over uptime for the exact
 local start time.
 
 Use the switch to start or stop the default server. Stopping disconnects live
-sessions. Escape or an outside click dismisses the panel without interrupting
-an action. The helper verifies the current state before acting, limits the
+sessions. **Open** opens the Pi Roam web view (`http://127.0.0.1:<port>/`) in
+the default browser while the server runs. **Log in** runs
+`pi-roam login --link` and opens the fresh one-time sign-in link (valid for 10
+minutes, starting the server if needed) in the same browser. Escape or an
+outside click dismisses the panel without interrupting an action. The helper verifies the current state before acting, limits the
 command to 20 seconds plus a 2-second kill grace period, and reports failures
 through desktop notifications. Starts use a separate systemd user scope so
 restarting Waybar leaves Pi up.

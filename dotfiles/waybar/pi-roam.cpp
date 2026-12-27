@@ -28,6 +28,33 @@ int change(bool start) {
     return failure(start ? "Could not start the server." : "Could not stop the server.");
 }
 
+int open_url(const string& address) {
+    // xdg-open uses the desktop's default browser. Do not wait: the browser
+    // may run in the foreground for as long as its window stays open.
+    auto quiet = GSubprocessFlags(G_SUBPROCESS_FLAGS_STDOUT_SILENCE | G_SUBPROCESS_FLAGS_STDERR_SILENCE);
+    g_autoptr(GSubprocess) child = g_subprocess_new(quiet, nullptr, "xdg-open", address.c_str(), nullptr);
+    if (!child) return failure("Could not open the browser.");
+    return 0;
+}
+
+int login() {
+    // Fresh one-time owner link. A scope keeps a server this starts out of
+    // waybar.service's cgroup, as the switch does. Only the link line is used.
+    FILE* pipe = popen("timeout -k 2 45 systemd-run --user --scope --quiet pi-roam login --link 2>/dev/null", "re");
+    if (!pipe) return failure("Could not create a sign-in link.");
+    string link;
+    char buffer[1024];
+    while (fgets(buffer, sizeof buffer, pipe)) {
+        if (!link.empty() || strncmp(buffer, "Open ", 5) != 0) continue;
+        link = buffer + 5;
+        while (!link.empty() && (link.back() == '\n' || link.back() == '\r' || link.back() == ' ')) link.pop_back();
+    }
+    int result = pclose(pipe);
+    if (result == -1 || !WIFEXITED(result) || WEXITSTATUS(result) != 0 || link.rfind("http", 0) != 0)
+        return failure("Could not create a sign-in link.");
+    return open_url(link);
+}
+
 string uptime(gint64 minutes) {
     if (minutes < 1) return "Less than a minute";
     if (minutes < 60) return std::to_string(minutes) + " min";
@@ -40,10 +67,12 @@ struct Panel {
     GCancellable* cancel = g_cancellable_new();
     ~Panel() { g_object_unref(cancel); }
     GtkWidget *indicator, *toggle, *details, *port, *pid, *version, *started, *note;
+    GtkWidget *open_button, *login_button;
     guint timer = 0;
     gint64 since = 0;
     gulong handler;
     bool closed = false;
+    string port_number;
 
     void update_uptime() {
         auto minutes = (g_get_real_time() / G_USEC_PER_SEC - since) / 60;
@@ -78,6 +107,10 @@ struct Panel {
         }
         bool enabled = s.state == State::Running || s.state == State::Stopped;
         gtk_widget_set_sensitive(toggle, enabled);
+        bool reachable = s.state == State::Running && !s.port.empty() &&
+                         s.port.find_first_not_of("0123456789") == string::npos;
+        port_number = reachable ? s.port : "";
+        gtk_widget_set_sensitive(open_button, reachable);
         bool on = s.state == State::Running || s.state == State::Starting;
         g_signal_handler_block(toggle, handler);
         gtk_switch_set_state(GTK_SWITCH(toggle), on);
@@ -178,6 +211,31 @@ void activate(GtkApplication* app, Anchor* anchor) {
     gtk_widget_show_all(ui.details);
     gtk_widget_set_no_show_all(ui.details, true);
     gtk_widget_hide(ui.details);
+    auto actions = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_box_set_homogeneous(GTK_BOX(actions), true);
+    gtk_style_context_add_class(gtk_widget_get_style_context(actions), "actions");
+    ui.open_button = gtk_button_new_with_label("Open");
+    gtk_style_context_add_class(gtk_widget_get_style_context(ui.open_button), "action");
+    gtk_widget_set_sensitive(ui.open_button, false);
+    gtk_widget_set_tooltip_text(ui.open_button, "Open the Pi Roam web view in the default browser");
+    g_signal_connect(ui.open_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel* ui) {
+        if (ui->port_number.empty()) return;
+        // The helper runs xdg-open out of the GTK thread and outlives the panel.
+        g_autoptr(GSubprocess) child = g_subprocess_new(G_SUBPROCESS_FLAGS_NONE, nullptr,
+                                                        "/proc/self/exe", "open", ui->port_number.c_str(), nullptr);
+        if (!child) failure("Could not open the browser.");
+    }), &ui);
+    gtk_container_add(GTK_CONTAINER(actions), ui.open_button);
+    ui.login_button = gtk_button_new_with_label("Log in");
+    gtk_style_context_add_class(gtk_widget_get_style_context(ui.login_button), "action");
+    gtk_widget_set_tooltip_text(ui.login_button, "Open a fresh sign-in link in the default browser; it works once for 10 minutes");
+    g_signal_connect(ui.login_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel*) {
+        g_autoptr(GSubprocess) child = g_subprocess_new(G_SUBPROCESS_FLAGS_NONE, nullptr,
+                                                        "/proc/self/exe", "login", nullptr);
+        if (!child) failure("Could not create a sign-in link.");
+    }), &ui);
+    gtk_container_add(GTK_CONTAINER(actions), ui.login_button);
+    gtk_container_add(GTK_CONTAINER(box), actions);
     ui.note = label("", "note");
     gtk_container_add(GTK_CONTAINER(box), ui.note);
     g_signal_connect(box, "destroy", G_CALLBACK(+[](GtkWidget*, Panel* ui) {
@@ -199,10 +257,16 @@ void activate(GtkApplication* app, Anchor* anchor) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 2 && argc != 4) return 2;
+    if (argc < 2) return 2;
     string mode = argv[1];
     if (argc == 2 && (mode == "start" || mode == "stop")) return change(mode == "start");
-    if (mode != "panel") return 2;
+    if (argc == 2 && mode == "login") return login();
+    if (argc == 3 && mode == "open") {
+        string port = argv[2];
+        if (port.empty() || port.find_first_not_of("0123456789") != string::npos) return 2;
+        return open_url("http://127.0.0.1:" + port + "/");
+    }
+    if (mode != "panel" || (argc != 2 && argc != 4)) return 2;
     Anchor anchor{};
     if (argc == 4) {
         anchor = {atoi(argv[2]), atoi(argv[3])};
