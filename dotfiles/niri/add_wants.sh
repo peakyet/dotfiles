@@ -48,6 +48,7 @@ systemctl --user daemon-reload # update
 # add service
 systemctl --user add-wants niri.service waybar.service
 systemctl --user add-wants niri.service mako.service
+systemctl --user add-wants niri.service hex.service
 systemctl --user add-wants niri.service mpd.service
 systemctl --user add-wants niri.service plasma-polkit-agent.service
 systemctl --user add-wants niri.service swaybg.service
