@@ -419,3 +419,46 @@ tooltip label {
 #dock-window-menu menuitem:hover {
     background-color: @mac_selected;
 }
+
+/* Bar popup menus (the Google menu): same Material style as the popups.
+   GTK wraps a menu in a popup window with its own decoration shadow and gives
+   the menu a 4px theme margin; clear both so only the card is visible. */
+.csd.popup decoration {
+    margin: 0;
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+menu {
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #d7dfea;
+    border-radius: 16px;
+    background-color: rgba(248, 250, 253, 0.98);
+    box-shadow: none;
+    color: #1d1d1f;
+    font-family: Cantarell, "Google Sans", sans-serif;
+    font-size: 13px;
+}
+
+menu menuitem {
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+menu menuitem:hover {
+    background-color: #d3e3fd;
+    color: #0b57d0;
+}
+
+menu menuitem:disabled {
+    color: #9aa3ae;
+}
+
+menu separator {
+    min-height: 1px;
+    margin: 4px 8px;
+    background-color: #e8edf4;
+}

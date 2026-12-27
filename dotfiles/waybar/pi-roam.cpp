@@ -185,7 +185,8 @@ struct Anchor {
 
 void activate(GtkApplication* app, Anchor* anchor) {
     g_autofree char* icon = g_build_filename(g_get_home_dir(), ".config", "waybar", "icons", "pi-roam.svg", nullptr);
-    auto box = make_panel(app, "pi-roam-panel", "Pi Roam", 0, icon);
+    GtkWidget* header = nullptr;
+    auto box = make_panel(app, "pi-roam-panel", "Pi Roam", 0, icon, &header);
     if (!box) return;
     gtk_style_context_add_class(gtk_widget_get_style_context(box), "roam");
     auto& ui = *new Panel{};
@@ -201,23 +202,14 @@ void activate(GtkApplication* app, Anchor* anchor) {
     ui.handler = g_signal_connect(ui.toggle, "state-set", G_CALLBACK(request), &ui);
     gtk_box_pack_end(GTK_BOX(row), ui.toggle, false, false, 0);
     gtk_container_add(GTK_CONTAINER(box), row);
-    ui.details = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_style_context_add_class(gtk_widget_get_style_context(ui.details), "details");
-    gtk_container_add(GTK_CONTAINER(box), ui.details);
-    ui.port = add_metric(ui.details, "Port", "—");
-    ui.started = add_metric(ui.details, "Uptime", "—");
-    ui.version = add_metric(ui.details, "Version", "—");
-    ui.pid = add_metric(ui.details, "Process ID", "—");
-    gtk_widget_show_all(ui.details);
-    gtk_widget_set_no_show_all(ui.details, true);
-    gtk_widget_hide(ui.details);
-    auto actions = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    gtk_box_set_homogeneous(GTK_BOX(actions), true);
-    gtk_style_context_add_class(gtk_widget_get_style_context(actions), "actions");
-    ui.open_button = gtk_button_new_with_label("Open");
+    ui.open_button = gtk_button_new();
+    gtk_button_set_image(GTK_BUTTON(ui.open_button),
+                         gtk_image_new_from_icon_name("web-browser-symbolic", GTK_ICON_SIZE_MENU));
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.open_button), "action");
+    gtk_style_context_add_class(gtk_widget_get_style_context(ui.open_button), "primary");
     gtk_widget_set_sensitive(ui.open_button, false);
     gtk_widget_set_tooltip_text(ui.open_button, "Open the Pi Roam web view in the default browser");
+    atk_object_set_name(gtk_widget_get_accessible(ui.open_button), "Open Pi Roam");
     g_signal_connect(ui.open_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel* ui) {
         if (ui->port_number.empty()) return;
         // The helper runs xdg-open out of the GTK thread and outlives the panel.
@@ -225,18 +217,38 @@ void activate(GtkApplication* app, Anchor* anchor) {
                                                         "/proc/self/exe", "open", ui->port_number.c_str(), nullptr);
         if (!child) failure("Could not open the browser.");
     }), &ui);
-    gtk_container_add(GTK_CONTAINER(actions), ui.open_button);
-    ui.login_button = gtk_button_new_with_label("Log in");
+    gtk_box_pack_end(GTK_BOX(header), ui.open_button, false, false, 0);
+    ui.login_button = gtk_button_new();
+    gtk_button_set_image(GTK_BUTTON(ui.login_button),
+                         gtk_image_new_from_icon_name("avatar-default-symbolic", GTK_ICON_SIZE_MENU));
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.login_button), "action");
     gtk_widget_set_tooltip_text(ui.login_button, "Open a fresh sign-in link in the default browser; it works once for 10 minutes");
+    atk_object_set_name(gtk_widget_get_accessible(ui.login_button), "Log in");
     g_signal_connect(ui.login_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel*) {
         g_autoptr(GSubprocess) child = g_subprocess_new(G_SUBPROCESS_FLAGS_NONE, nullptr,
                                                         "/proc/self/exe", "login", nullptr);
         if (!child) failure("Could not create a sign-in link.");
     }), &ui);
-    gtk_container_add(GTK_CONTAINER(actions), ui.login_button);
-    gtk_container_add(GTK_CONTAINER(box), actions);
+    gtk_box_pack_end(GTK_BOX(header), ui.login_button, false, false, 0);
+    ui.details = gtk_grid_new();
+    gtk_grid_set_column_homogeneous(GTK_GRID(ui.details), true);
+    gtk_grid_set_column_spacing(GTK_GRID(ui.details), 8);
+    gtk_grid_set_row_spacing(GTK_GRID(ui.details), 8);
+    auto attach = [&](int column, int row, const char* title, const char* text, GtkWidget** field) {
+        auto card = metric_card(title, text, field);
+        gtk_widget_set_hexpand(card, true);
+        gtk_grid_attach(GTK_GRID(ui.details), card, column, row, 1, 1);
+    };
+    attach(0, 0, "Port", "—", &ui.port);
+    attach(1, 0, "Uptime", "—", &ui.started);
+    attach(0, 1, "Version", "—", &ui.version);
+    attach(1, 1, "Process ID", "—", &ui.pid);
+    gtk_container_add(GTK_CONTAINER(box), ui.details);
+    gtk_widget_show_all(ui.details);
+    gtk_widget_set_no_show_all(ui.details, true);
+    gtk_widget_hide(ui.details);
     ui.note = label("", "note");
+    gtk_label_set_xalign(GTK_LABEL(ui.note), 0);
     gtk_container_add(GTK_CONTAINER(box), ui.note);
     g_signal_connect(box, "destroy", G_CALLBACK(+[](GtkWidget*, Panel* ui) {
         ui->closed = true;

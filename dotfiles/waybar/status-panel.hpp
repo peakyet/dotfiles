@@ -12,7 +12,22 @@ GtkWidget* label(const char* text, const char* style) {
     return widget;
 }
 
-GtkWidget* add_metric(GtkWidget* panel, const char* title, const char* value) {
+inline GtkWidget* metric_card(const char* title, const char* value, GtkWidget** field_out = nullptr) {
+    auto card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
+    gtk_style_context_add_class(gtk_widget_get_style_context(card), "metric");
+    gtk_style_context_add_class(gtk_widget_get_style_context(card), "card");
+    auto key = label(title, "key");
+    gtk_label_set_xalign(GTK_LABEL(key), 0);
+    auto field = label(value, "value");
+    gtk_label_set_xalign(GTK_LABEL(field), 0);
+    gtk_label_set_ellipsize(GTK_LABEL(field), PANGO_ELLIPSIZE_END);
+    gtk_container_add(GTK_CONTAINER(card), key);
+    gtk_container_add(GTK_CONTAINER(card), field);
+    if (field_out) *field_out = field;
+    return card;
+}
+
+inline GtkWidget* add_metric(GtkWidget* panel, const char* title, const char* value) {
     auto row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     gtk_style_context_add_class(gtk_widget_get_style_context(row), "metric");
     gtk_box_pack_start(GTK_BOX(row), label(title, "key"), false, false, 0);
@@ -46,7 +61,7 @@ void show_dismiss_layer(GtkWidget* popup) {
 }
 
 GtkWidget* make_panel(GtkApplication* app, const char* name, const char* title,
-                      int margin, const char* icon = nullptr) {
+                      int margin, const char* icon = nullptr, GtkWidget** header_out = nullptr) {
     if (auto window = gtk_application_get_active_window(app)) {
         gtk_widget_destroy(GTK_WIDGET(window));
         return nullptr;
@@ -115,6 +130,7 @@ GtkWidget* make_panel(GtkApplication* app, const char* name, const char* title,
     g_signal_connect_swapped(close, "clicked", G_CALLBACK(gtk_widget_destroy), window);
     gtk_box_pack_end(GTK_BOX(header), close, false, false, 0);
     gtk_container_add(GTK_CONTAINER(panel), header);
+    if (header_out) *header_out = header;
     return panel;
 }
 

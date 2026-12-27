@@ -165,13 +165,15 @@ struct Panel {
 
         auto header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
         pack(header, label("Bluetooth", "title"), true);
-        power_button = gtk_button_new_with_label("Turn on");
+        power_button = gtk_button_new();
+        gtk_style_context_add_class(gtk_widget_get_style_context(power_button), "radio-action");
         g_signal_connect(power_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) { self->power(); }), this);
         pack(header, power_button);
-        scan_button = gtk_button_new_with_label("Scan");
+        scan_button = gtk_button_new();
         g_signal_connect(scan_button, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) { self->scan(!self->scan_timer); }), this);
         pack(header, scan_button);
         auto close_button = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
+        gtk_style_context_add_class(gtk_widget_get_style_context(close_button), "close");
         gtk_widget_set_tooltip_text(close_button, "Close");
         atk_object_set_name(gtk_widget_get_accessible(close_button), "Close");
         g_signal_connect_swapped(close_button, "clicked", G_CALLBACK(gtk_widget_destroy), window);
@@ -181,7 +183,7 @@ struct Panel {
         auto scroll = GTK_SCROLLED_WINDOW(gtk_scrolled_window_new(nullptr, nullptr));
         gtk_scrolled_window_set_policy(scroll, GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
         gtk_scrolled_window_set_propagate_natural_height(scroll, true);
-        gtk_scrolled_window_set_max_content_height(scroll, 270);
+        gtk_scrolled_window_set_max_content_height(scroll, 330);
         rows = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
         gtk_container_add(GTK_CONTAINER(scroll), rows);
         pack(panel, GTK_WIDGET(scroll));
@@ -246,9 +248,15 @@ struct Panel {
             scan_adapter.clear();
         }
         gtk_widget_set_sensitive(power_button, current && !busy && !scan_pending);
-        gtk_button_set_label(GTK_BUTTON(power_button), powered ? "Turn off" : "Turn on");
+        gtk_button_set_image(GTK_BUTTON(power_button), gtk_image_new_from_icon_name(
+            powered ? "bluetooth-active-symbolic" : "bluetooth-disabled-symbolic", GTK_ICON_SIZE_MENU));
+        gtk_widget_set_tooltip_text(power_button, powered ? "Turn off Bluetooth" : "Turn on Bluetooth");
+        atk_object_set_name(gtk_widget_get_accessible(power_button), powered ? "Turn off Bluetooth" : "Turn on Bluetooth");
         gtk_widget_set_sensitive(scan_button, powered && !scan_pending && !busy);
-        gtk_button_set_label(GTK_BUTTON(scan_button), scan_timer ? "Stop scan" : "Scan");
+        gtk_button_set_image(GTK_BUTTON(scan_button), gtk_image_new_from_icon_name(
+            scan_timer ? "process-stop-symbolic" : "view-refresh-symbolic", GTK_ICON_SIZE_MENU));
+        gtk_widget_set_tooltip_text(scan_button, scan_timer ? "Stop scan" : "Scan for nearby devices");
+        atk_object_set_name(gtk_widget_get_accessible(scan_button), scan_timer ? "Stop scan" : "Scan for nearby devices");
 
         std::vector<Device> devices;
         for (auto it = objects; it; it = it->next) {
@@ -275,26 +283,39 @@ struct Panel {
         shown = std::move(devices);
         clear(rows);
         const char* sections[] = {"CONNECTED", "PAIRED DEVICES", "NEARBY DEVICES"};
+        auto section = [this](const char* title) {
+            pack(rows, label(title, "caption"));
+            auto card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+            gtk_style_context_add_class(gtk_widget_get_style_context(card), "section");
+            pack(rows, card);
+            return card;
+        };
         int group = -1;
+        GtkWidget* card = nullptr;
         for (const auto& device : shown) {
             if (group != device.group) {
                 group = device.group;
-                pack(rows, label(sections[group], "caption"));
+                card = section(sections[group]);
             }
-            add_device(device, powered && !busy);
+            add_device(card, device, powered && !busy);
         }
         if (group < 2) {
-            if (powered) pack(rows, label(sections[2], "caption"));
-            pack(rows, label(hint, "secondary"));
+            if (powered) {
+                card = section(sections[2]);
+            } else {
+                card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+                gtk_style_context_add_class(gtk_widget_get_style_context(card), "section");
+                pack(rows, card);
+            }
+            pack(card, label(hint, "secondary"));
         }
         gtk_widget_show_all(rows);
     }
 
-    void add_device(const Device& device, bool enabled) {
+    void add_device(GtkWidget* list, const Device& device, bool enabled) {
         auto row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
         auto style = gtk_widget_get_style_context(row);
         gtk_style_context_add_class(style, "device");
-        if (device.group == 0) gtk_style_context_add_class(style, "connected");
         auto icon = device.icon.empty() ? "bluetooth-active-symbolic" : device.icon + "-symbolic";
         if (!gtk_icon_theme_has_icon(gtk_icon_theme_get_default(), icon.c_str())) icon = "bluetooth-active-symbolic";
         pack(row, gtk_image_new_from_icon_name(icon.c_str(), GTK_ICON_SIZE_MENU));
@@ -305,7 +326,13 @@ struct Panel {
         pack(details, name);
         pack(details, label(device.address.c_str(), "secondary"));
         pack(row, details, true);
-        auto button = gtk_button_new_with_label(device.group == 0 ? "Disconnect" : device.group == 1 ? "Connect" : "Pair");
+        auto button = gtk_button_new();
+        gtk_button_set_image(GTK_BUTTON(button), gtk_image_new_from_icon_name(
+            device.group == 0 ? "bluetooth-disconnected-symbolic" :
+            device.group == 1 ? "bluetooth-active-symbolic" : "insert-link-symbolic", GTK_ICON_SIZE_MENU));
+        const char* action = device.group == 0 ? "Disconnect" : device.group == 1 ? "Connect" : "Pair";
+        gtk_widget_set_tooltip_text(button, action);
+        atk_object_set_name(gtk_widget_get_accessible(button), action);
         gtk_widget_set_sensitive(button, enabled);
         g_object_set_data_full(G_OBJECT(button), "path", g_strdup(device.path.c_str()), g_free);
         g_signal_connect(button, "clicked", G_CALLBACK(+[](GtkButton* button, Panel* self) {
@@ -313,7 +340,7 @@ struct Panel {
             self->device_action(path);
         }), this);
         pack(row, button);
-        pack(rows, row);
+        pack(list, row);
     }
 
     void scan(bool start) {
@@ -503,14 +530,20 @@ struct Panel {
         gtk_label_set_max_width_chars(GTK_LABEL(question), 38);
         pack(prompt, question);
         auto buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-        auto cancel = gtk_button_new_with_label("Cancel");
+        auto cancel = gtk_button_new();
+        gtk_button_set_image(GTK_BUTTON(cancel), gtk_image_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU));
+        gtk_widget_set_tooltip_text(cancel, "Cancel");
+        atk_object_set_name(gtk_widget_get_accessible(cancel), "Cancel");
         g_signal_connect(cancel, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) {
             if (!self->confirmation) self->cancel_pairing();
             self->finish_prompt();
         }), this);
         pack(buttons, cancel);
         if (!display) {
-            auto accept = gtk_button_new_with_label(pin || passkey ? "Submit" : "Confirm");
+            auto accept = gtk_button_new();
+            gtk_button_set_image(GTK_BUTTON(accept), gtk_image_new_from_icon_name("object-select-symbolic", GTK_ICON_SIZE_MENU));
+            gtk_widget_set_tooltip_text(accept, pin || passkey ? "Submit" : "Confirm");
+            atk_object_set_name(gtk_widget_get_accessible(accept), pin || passkey ? "Submit" : "Confirm");
             gtk_style_context_add_class(gtk_widget_get_style_context(accept), "primary");
             g_signal_connect(accept, "clicked", G_CALLBACK(+[](GtkButton* button, Panel* self) {
                 auto entry = GTK_ENTRY(g_object_get_data(G_OBJECT(button), "entry"));

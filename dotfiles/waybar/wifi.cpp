@@ -67,10 +67,7 @@ GtkWidget* network_row(NMAccessPoint* ap, bool connected = false) {
     gtk_label_set_single_line_mode(GTK_LABEL(name), true);
     pack(row, name, true);
     if (connected) {
-        auto badge = gtk_label_new("Connected");
         style(row, "current");
-        style(badge, "badge");
-        pack(row, badge);
     } else if (security(ap) != Security::Open) {
         gtk_box_pack_end(GTK_BOX(row), icon("changes-prevent-symbolic"), false, false, 0);
     }
@@ -181,17 +178,19 @@ struct Panel {
         auto title = label("Wi-Fi");
         gtk_widget_set_name(title, "wifi-title");
         pack(header, title, true);
-        power = gtk_button_new_with_label("Turn on");
+        power = gtk_button_new();
         style(power, "radio-action");
         g_signal_connect(power, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) { self->toggle_radio(); }), this);
         pack(header, power);
-        rescan = gtk_button_new_with_label("Rescan");
+        rescan = gtk_button_new();
         gtk_button_set_image(GTK_BUTTON(rescan), icon("view-refresh-symbolic"));
-        gtk_button_set_always_show_image(GTK_BUTTON(rescan), true);
+        gtk_widget_set_tooltip_text(rescan, "Scan for networks");
+        atk_object_set_name(gtk_widget_get_accessible(rescan), "Scan for networks");
         g_signal_connect(rescan, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) { self->scan(); }), this);
         pack(header, rescan);
         auto close = gtk_button_new();
         gtk_button_set_image(GTK_BUTTON(close), icon("window-close-symbolic"));
+        style(close, "close");
         gtk_widget_set_tooltip_text(close, "Close");
         atk_object_set_name(gtk_widget_get_accessible(close), "Close");
         g_signal_connect_swapped(close, "clicked", G_CALLBACK(gtk_widget_destroy), window);
@@ -289,8 +288,9 @@ struct Panel {
             gtk_widget_hide(prompt);
             clear(prompt);
         }
-        gtk_button_set_label(GTK_BUTTON(power), enabled ? "Turn off" : "Turn on");
+        gtk_button_set_image(GTK_BUTTON(power), icon(enabled ? "network-wireless-symbolic" : "network-wireless-disabled-symbolic"));
         gtk_widget_set_tooltip_text(power, enabled ? "Turn off Wi-Fi on this computer" : "Turn on Wi-Fi on this computer");
+        atk_object_set_name(gtk_widget_get_accessible(power), enabled ? "Turn off Wi-Fi" : "Turn on Wi-Fi");
         gtk_widget_set_sensitive(power, hardware && !busy);
         gtk_widget_set_sensitive(rescan, available && !busy && !scanning());
         gtk_widget_set_sensitive(current, !busy);
@@ -313,9 +313,11 @@ struct Panel {
             auto active = nm_device_wifi_get_active_access_point(device);
             if (active && nm_access_point_get_ssid(active)) {
                 auto row = network_row(active, true);
-                auto disconnect = gtk_button_new_with_label("Disconnect");
+                auto disconnect = gtk_button_new();
+                gtk_button_set_image(GTK_BUTTON(disconnect), icon("network-wireless-offline-symbolic"));
                 style(disconnect, "disconnect-action");
                 gtk_widget_set_tooltip_text(disconnect, "Disconnect this network without turning off Wi-Fi");
+                atk_object_set_name(gtk_widget_get_accessible(disconnect), "Disconnect");
                 g_signal_connect(disconnect, "clicked", G_CALLBACK(+[](GtkButton*, Panel* self) {
                     self->disconnect();
                 }), this);
@@ -423,7 +425,10 @@ struct Panel {
             gtk_entry_set_visibility(entry, false);
             gtk_entry_set_placeholder_text(entry, "Wi-Fi password");
             atk_object_set_name(gtk_widget_get_accessible(GTK_WIDGET(entry)), "Wi-Fi password");
-            auto button = gtk_button_new_with_label("Join");
+            auto button = gtk_button_new();
+            gtk_button_set_image(GTK_BUTTON(button), icon("object-select-symbolic"));
+            gtk_widget_set_tooltip_text(button, "Join");
+            atk_object_set_name(gtk_widget_get_accessible(button), "Join");
             gtk_widget_set_sensitive(button, false);
             style(button, "join");
             g_object_set_data_full(G_OBJECT(button), "ap", g_object_ref(ap), g_object_unref);

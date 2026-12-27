@@ -4,41 +4,151 @@
 
 #wifi-panel {
     margin: 6px 14px 20px;
-    padding: 14px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 16px;
-    background: rgba(249, 249, 252, 0.98);
-    box-shadow: 0 7px 17px rgba(0, 0, 0, 0.20), inset 0 1px white;
-    color: @mac_text;
-    font-family: Cantarell, sans-serif;
+    padding: 16px;
+    border: 1px solid #d7dfea;
+    border-radius: 20px;
+    background: rgba(248, 250, 253, 0.98);
+    box-shadow: none;
+    color: #1d1d1f;
+    font-family: Cantarell, "Google Sans", sans-serif;
     font-size: 13px;
 }
 
-#wifi-title { font-weight: 800; font-size: 20px; }
-#wifi-caption { margin: 2px 8px 0; font-size: 10px; font-weight: 800; letter-spacing: 0.85px; }
-#wifi-caption, #wifi-status { color: @mac_secondary; }
+#wifi-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: #1d1d1f;
+}
+
+#wifi-caption {
+    margin: 4px 4px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #5f6368;
+}
+
+#wifi-status {
+    color: #5f6368;
+    font-size: 12px;
+    padding: 0 4px;
+}
 
 #wifi-panel button {
-    min-height: 26px;
-    min-width: 18px;
-    padding: 1px 8px;
-    border: 1px solid transparent;
-    border-radius: 8px;
+    min-height: 32px;
+    min-width: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
     background: transparent;
-    color: @mac_text;
+    color: #0b57d0;
+    font-family: Cantarell, "Google Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
     box-shadow: none;
     text-shadow: none;
 }
 
-#wifi-panel button:hover, #wifi-panel button:focus-visible { background: @mac_selected; }
-#wifi-panel button:disabled { color: @mac_secondary; }
-#wifi-panel .network-row image { color: @mac_secondary; }
-#wifi-panel .current { padding: 10px; border-radius: 10px; background: @mac_selected; font-weight: 700; }
-#wifi-panel .current image, #wifi-panel .badge { color: #0056A9; }
-#wifi-panel .badge { font-size: 11px; }
-#wifi-panel .radio-action, #wifi-panel .disconnect-action { border-color: rgba(0, 0, 0, 0.13); }
-#wifi-panel .disconnect-action { background: rgba(255, 255, 255, 0.55); font-weight: 500; }
-#wifi-panel .disconnect-action:hover, #wifi-panel .disconnect-action:focus-visible { background: white; }
-#wifi-panel .join { background: #0063C7; color: white; font-weight: 700; }
-#wifi-panel .join:hover, #wifi-panel .join:focus-visible { background: #0056A9; }
-#wifi-panel .join:disabled { background: @mac_hover; color: @mac_secondary; }
+#wifi-panel button:hover,
+#wifi-panel button:focus-visible {
+    background: #eaf1fd;
+    color: #0b57d0;
+}
+
+#wifi-panel button:active { background: #d9e7fc; }
+#wifi-panel button:disabled { background: transparent; color: #9aa3ae; }
+
+#wifi-panel button.close {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-radius: 14px;
+    background: #edf1f8;
+    color: #5f6368;
+}
+
+#wifi-panel button.close:hover,
+#wifi-panel button.close:focus-visible {
+    background: #d3e3fd;
+    color: #0b57d0;
+}
+
+#wifi-panel button:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}
+
+#wifi-panel .radio-action {
+    background: #d3e3fd;
+    color: #0b57d0;
+}
+
+#wifi-panel .radio-action:hover,
+#wifi-panel .radio-action:focus-visible { background: #c2d7fb; }
+#wifi-panel .radio-action:disabled { background: #edf1f8; color: #9aa3ae; }
+
+#wifi-panel .current {
+    padding: 10px 12px;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #1d1d1f;
+    font-weight: 600;
+}
+
+#wifi-panel .current image { color: #0b57d0; }
+
+#wifi-panel .network-row image { color: #5f6368; }
+#wifi-panel .network-row label { color: #1d1d1f; font-weight: 500; }
+#wifi-panel .current .network-row label { font-weight: 600; }
+
+#wifi-panel scrolledwindow {
+    padding: 4px;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+#wifi-panel scrolledwindow button {
+    min-height: 36px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: transparent;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+#wifi-panel scrolledwindow button:hover,
+#wifi-panel scrolledwindow button:focus-visible {
+    background: #edf1f8;
+    color: #1d1d1f;
+}
+
+#wifi-panel scrolledwindow > viewport > box > label {
+    padding: 10px 8px;
+    color: #5f6368;
+}
+
+#wifi-panel entry {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #d7dfea;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #1d1d1f;
+    caret-color: #1a73e8;
+    box-shadow: none;
+}
+
+#wifi-panel entry:focus { border-color: #1a73e8; }
+
+#wifi-panel .join {
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+#wifi-panel .join:hover,
+#wifi-panel .join:focus-visible { background: #1765cc; color: #ffffff; }
+#wifi-panel .join:active { background: #1558b0; }
+#wifi-panel .join:disabled { background: #e7ebf1; color: #9aa3ae; }

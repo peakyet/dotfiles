@@ -4,18 +4,28 @@
 
 #control-center-panel {
     margin: 6px 14px 20px;
-    padding: 14px;
-    border: 1px solid #c8d2de;
-    border-radius: 18px;
-    background: @mac_surface;
-    box-shadow: 0 5px 13px rgba(36, 54, 83, 0.14);
-    color: @mac_text;
-    font-family: Cantarell, sans-serif;
+    padding: 16px;
+    border: 1px solid #d7dfea;
+    border-radius: 20px;
+    background: rgba(248, 250, 253, 0.98);
+    box-shadow: none;
+    color: #1d1d1f;
+    font-family: Cantarell, "Google Sans", sans-serif;
     font-size: 13px;
 }
 
-#control-center-panel .title { font-weight: 800; font-size: 20px; }
-#control-center-panel .value { color: #48596e; font-feature-settings: "tnum"; }
+#control-center-panel .title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: #1d1d1f;
+}
+
+#control-center-panel .value {
+    color: #5f6368;
+    font-weight: 400;
+    font-feature-settings: "tnum";
+}
 
 #control-center-panel button {
     border: 0;
@@ -26,11 +36,32 @@
 
 #control-center-panel .metric {
     min-height: 24px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: #edf1f8;
-    color: @mac_text;
-    font-weight: 700;
+    padding: 9px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+#control-center-panel .metric.card {
+    padding: 12px;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+#control-center-panel .metric.card .key {
+    font-size: 12px;
+    font-weight: 500;
+    color: #5f6368;
+}
+
+#control-center-panel .metric.card .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    font-feature-settings: "tnum";
 }
 
 #control-center-panel .close {
@@ -38,65 +69,87 @@
     min-height: 28px;
     padding: 0;
     border-radius: 14px;
-    background: @mac_hover;
-    color: @mac_secondary;
+    background: #edf1f8;
+    color: #5f6368;
 }
 
-#control-center-panel button:hover, #control-center-panel button:focus-visible { background: @mac_selected; }
+#control-center-panel button:hover,
+#control-center-panel button:focus-visible {
+    background: #edf1f8;
+}
+
+#control-center-panel .close:hover,
+#control-center-panel .close:focus-visible {
+    background: #d3e3fd;
+    color: #0b57d0;
+}
 
 #control-center-panel button:focus-visible {
-    outline: 2px solid #0b57d0;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
 }
 
 #control-center-panel.roam > .metric {
-    padding: 11px 12px;
+    padding: 14px 16px;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    background: #ffffff;
     font-size: 15px;
-}
-
-#control-center-panel.roam .details {
-    background: @mac_white;
-    border: 1px solid @mac_border;
-    border-radius: 12px;
-    padding: 0 12px;
-}
-
-#control-center-panel.roam .details .metric {
-    background: transparent;
-    border-radius: 0;
-    padding: 5px 0;
     font-weight: 600;
 }
 
-#control-center-panel.roam .details .metric + .metric { border-top: 1px solid @mac_border; }
-#control-center-panel.roam .details .metric:last-child label,
-#control-center-panel.roam .note {
-    font-size: 12px;
-    font-weight: 400;
-    color: #59677a;
-}
-
 #control-center-panel.roam .action {
+    min-width: 32px;
     min-height: 32px;
-    padding: 0 12px;
-    border-radius: 10px;
-    background: #edf1f8;
-    color: @mac_text;
-    font-weight: 700;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: #d3e3fd;
+    color: #0b57d0;
+    box-shadow: none;
 }
 
-#control-center-panel.roam .action:hover,
-#control-center-panel.roam .action:focus-visible {
-    background: @mac_selected;
+#control-center-panel.roam .action:hover {
+    background: #c2d7fb;
+    color: #0b57d0;
+}
+
+#control-center-panel.roam .action:active {
+    background: #b2cdf9;
 }
 
 #control-center-panel.roam .action:disabled {
     background: #edf1f8;
-    color: @mac_secondary;
+    color: #9aa3ae;
+}
+
+#control-center-panel.roam .action.primary {
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+#control-center-panel.roam .action.primary:hover {
+    background: #1765cc;
+    color: #ffffff;
+}
+
+#control-center-panel.roam .action.primary:active {
+    background: #1558b0;
+}
+
+#control-center-panel.roam .action.primary:disabled {
+    background: #e7ebf1;
+    color: #9aa3ae;
+}
+
+#control-center-panel.roam .note {
+    color: #5f6368;
+    font-size: 12px;
+    font-weight: 400;
 }
 
 #control-center-panel.roam switch {
-    background: #9099a6;
+    background: #b8c2cf;
     border: none;
     border-radius: 14px;
     padding: 2px;
@@ -106,11 +159,21 @@
     color: transparent;
 }
 
-#control-center-panel.roam switch:checked { background: #248a3d; }
-#control-center-panel.roam switch:disabled { opacity: 0.55; }
-#control-center-panel.roam switch:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+#control-center-panel.roam switch:checked {
+    background: #1a73e8;
+}
+
+#control-center-panel.roam switch:disabled {
+    opacity: 0.5;
+}
+
+#control-center-panel.roam switch:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}
+
 #control-center-panel.roam switch slider {
-    background: @mac_white;
+    background: #ffffff;
     min-width: 20px;
     min-height: 20px;
     border: none;

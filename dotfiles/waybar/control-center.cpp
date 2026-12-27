@@ -23,13 +23,21 @@ void activate(GtkApplication* app) {
     auto snapshot = values && g_strv_length(values) == 6;
 
     auto value = [&](gsize i) { return snapshot && *values[i] ? values[i] : "Unavailable"; };
-    auto metrics = gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
-    add_metric(metrics, "CPU usage", value(0));
-    add_metric(metrics, "Memory", value(1));
-    add_metric(metrics, "Swap", value(2));
-    add_metric(metrics, "Home disk", value(3));
-    add_metric(metrics, "CPU temperature", value(4));
-    gtk_container_add(GTK_CONTAINER(panel), metrics);
+    auto grid = gtk_grid_new();
+    gtk_grid_set_column_homogeneous(GTK_GRID(grid), true);
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 8);
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
+    auto attach = [&](int column, int row, int width, const char* title, const char* text) {
+        auto card = metric_card(title, text);
+        gtk_widget_set_hexpand(card, true);
+        gtk_grid_attach(GTK_GRID(grid), card, column, row, width, 1);
+    };
+    attach(0, 0, 1, "CPU usage", value(0));
+    attach(1, 0, 1, "CPU temperature", value(4));
+    attach(0, 1, 1, "Memory", value(1));
+    attach(1, 1, 1, "Swap", value(2));
+    attach(0, 2, 2, "Home disk", value(3));
+    gtk_container_add(GTK_CONTAINER(panel), grid);
 
     show_panel(panel);
 }
