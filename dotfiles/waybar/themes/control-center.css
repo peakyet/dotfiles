@@ -48,3 +48,53 @@
     outline: 2px solid #0b57d0;
     outline-offset: 2px;
 }
+
+#control-center-panel.roam > .metric {
+    padding: 11px 12px;
+    font-size: 15px;
+}
+
+#control-center-panel.roam .details {
+    background: @mac_white;
+    border: 1px solid @mac_border;
+    border-radius: 12px;
+    padding: 0 12px;
+}
+
+#control-center-panel.roam .details .metric {
+    background: transparent;
+    border-radius: 0;
+    padding: 5px 0;
+    font-weight: 600;
+}
+
+#control-center-panel.roam .details .metric + .metric { border-top: 1px solid @mac_border; }
+#control-center-panel.roam .details .metric:last-child label,
+#control-center-panel.roam .note {
+    font-size: 12px;
+    font-weight: 400;
+    color: #59677a;
+}
+
+#control-center-panel.roam switch {
+    background: #9099a6;
+    border: none;
+    border-radius: 14px;
+    padding: 2px;
+    min-width: 40px;
+    min-height: 20px;
+    box-shadow: none;
+    color: transparent;
+}
+
+#control-center-panel.roam switch:checked { background: #248a3d; }
+#control-center-panel.roam switch:disabled { opacity: 0.55; }
+#control-center-panel.roam switch:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+#control-center-panel.roam switch slider {
+    background: @mac_white;
+    min-width: 20px;
+    min-height: 20px;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}

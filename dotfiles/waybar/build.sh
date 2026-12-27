@@ -3,7 +3,7 @@ set -eu
 directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 mkdir -p "$directory/build"
 flags=$(pkg-config --cflags --libs gtk+-3.0 gtk-layer-shell-0 gio-unix-2.0 jsoncpp)
-for module in grouped-taskbar workspace-pips pomodoro; do
+for module in grouped-taskbar workspace-pips pomodoro pi-roam; do
     temporary=$(mktemp "$directory/build/$module.so.XXXXXX")
     trap 'rm -f "$temporary"' EXIT
     c++ -std=c++17 -O2 -Wall -Wextra -shared -fPIC \
@@ -18,12 +18,15 @@ chmod +x "$temporary"
 mv "$temporary" "$directory/build/wifi"
 
 flags=$(pkg-config --cflags --libs gtk+-3.0 gtk-layer-shell-0 gio-2.0)
-temporary=$(mktemp "$directory/build/bluetooth.XXXXXX")
-c++ -std=c++17 -O2 -Wall -Wextra "$directory/bluetooth.cpp" -o "$temporary" $flags
-chmod +x "$temporary"
-mv "$temporary" "$directory/build/bluetooth"
+for popup in bluetooth control-center pi-roam; do
+    temporary=$(mktemp "$directory/build/$popup.XXXXXX")
+    c++ -std=c++17 -O2 -Wall -Wextra "$directory/$popup.cpp" -o "$temporary" $flags
+    chmod +x "$temporary"
+    mv "$temporary" "$directory/build/$popup"
+done
 
-temporary=$(mktemp "$directory/build/control-center.XXXXXX")
-c++ -std=c++17 -O2 -Wall -Wextra "$directory/control-center.cpp" -o "$temporary" $flags
+# The resident watcher needs neither GTK nor a graphical session.
+temporary=$(mktemp "$directory/build/pi-roam-watch.XXXXXX")
+c++ -std=c++17 -O2 -Wall -Wextra "$directory/pi-roam-watch.cpp" -o "$temporary"
 chmod +x "$temporary"
-mv "$temporary" "$directory/build/control-center"
+mv "$temporary" "$directory/build/pi-roam-watch"
