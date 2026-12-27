@@ -20,7 +20,7 @@
     },
     "group/status": {
         "orientation": "horizontal",
-        "modules": ["bluetooth", "network", "custom/voxtype", "group/volume", "battery", "custom/control-center", "custom/calendar"]
+        "modules": ["bluetooth", "network", "custom/voxtype", "group/volume", "battery", "cpu", "custom/calendar"]
     },
     "cffi/pi-roam": {
         "module_path": ".config/waybar/build/pi-roam.so"
@@ -69,15 +69,6 @@
     "cffi/pomodoro": {
         // Relative to $HOME, like the other CFFI modules.
         "module_path": ".config/waybar/build/pomodoro.so"
-    },
-    "custom/control-center": {
-        "exec": "$HOME/.config/waybar/scripts/control-center.sh",
-        "return-type": "json",
-        "interval": 5,
-        "exec-on-event": false,
-        "tooltip": false,
-        "format": "{}",
-        "on-click": "\"$HOME/.config/waybar/build/control-center\""
     },
     "hyprland/workspaces": {
         "disable-scroll": true,
@@ -311,12 +302,11 @@
         "on-click": "xdg-open https://trello.com"
     },
     "cpu": {
-        "format": " {icon}",
-	    "tooltip-format": "CPU usage: {usage}%\nLoad: {load}",
-	    "interval": 1,
-        "format-icons": [
-             "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"
-        ]
+        "format": "",
+        "interval": 5,
+        "states": { "warning": 50, "critical": 80 },
+        "tooltip": false,
+        "on-click": "\"$HOME/.config/waybar/build/control-center\""
     },
     "memory": {
 	    "format": " {icon}",
@@ -358,7 +348,7 @@
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-	"interval": 1,
+        "interval": 5,
 	"format": "󰅛",
         "format-disconnected": "󰅛",
 	"format-wifi": "{icon}",

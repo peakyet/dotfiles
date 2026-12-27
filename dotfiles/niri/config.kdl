@@ -309,30 +309,6 @@ layout {
 // ------------------------------------------------------------------------
 
 // Here are all matchers and properties that a layer rule could have:
-// Let Niri provide the real backdrop blur behind Waybar's translucent glass.
-layer-rule {
-    match namespace="^(waybar|macbar)$"
-
-    background-effect {
-        // Non-xray blur samples windows below the bar, not only the wallpaper.
-        xray false
-        blur true
-        noise 0
-        saturation 1.35
-    }
-
-    popups {
-        geometry-corner-radius 10
-
-        background-effect {
-            xray false
-            blur true
-            noise 0
-            saturation 1.3
-        }
-    }
-}
-
 layer-rule {
     // match namespace="waybar"
     // match at-startup=true

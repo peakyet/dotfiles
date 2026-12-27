@@ -102,7 +102,7 @@ GtkWidget* make_panel(GtkApplication* app, const char* name, const char* title,
 
     auto panel = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_set_size_request(panel, 356, -1);
-    gtk_widget_set_name(panel, "control-center-panel");
+    gtk_style_context_add_class(gtk_widget_get_style_context(panel), "quick-panel");
     auto update_input_region = +[](GtkWidget* panel, GtkAllocation* size, GtkWidget* popup) {
         // Let clicks on the transparent margin reach the dismiss layer.
         auto context = gtk_widget_get_style_context(panel);

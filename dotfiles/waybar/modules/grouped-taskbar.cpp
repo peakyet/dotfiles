@@ -60,7 +60,35 @@ struct Dock {
 
     GtkWidget* box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     GtkWidget* menu = nullptr;
-    GList* apps = g_app_info_get_all();
+    struct IgnoreCase {
+        bool operator()(const std::string& a, const std::string& b) const {
+            return g_ascii_strcasecmp(a.c_str(), b.c_str()) < 0;
+        }
+    };
+    std::map<std::string, GIcon*, IgnoreCase> icons;
+
+    Dock() {
+        // Keep only icons, not every installed application's desktop file.
+        // First match wins, just as in the original linear search.
+        auto apps = g_app_info_get_all();
+        for (auto item = apps; item; item = item->next) {
+            if (!G_IS_DESKTOP_APP_INFO(item->data)) continue;
+            auto app = G_APP_INFO(item->data);
+            auto image = g_app_info_get_icon(app);
+            if (!image) continue;
+            auto remember = [&](const std::string& key) {
+                if (icons.emplace(key, image).second) g_object_ref(image);
+            };
+            if (auto name = g_desktop_app_info_get_startup_wm_class(G_DESKTOP_APP_INFO(app)))
+                remember(name);
+            if (auto id = g_app_info_get_id(app)) {
+                std::string key(id);
+                if (key.size() >= 8 && !g_ascii_strcasecmp(id + key.size() - 8, ".desktop"))
+                    remember(key.substr(0, key.size() - 8));
+            }
+        }
+        g_list_free_full(apps, g_object_unref);
+    }
     GSubprocess* stream = nullptr;
     GIOChannel* channel = nullptr;
     guint watch = 0, retry = 0;
@@ -126,7 +154,7 @@ struct Dock {
         slots.clear();
         if (menu) gtk_widget_destroy(menu);
         stop_stream();
-        g_list_free_full(apps, g_object_unref);
+        for (const auto& entry : icons) g_object_unref(entry.second);
         gtk_widget_destroy(box);
     }
 
@@ -301,17 +329,8 @@ struct Dock {
     }
 
     GIcon* icon(const std::string& app) const {
-        for (GList* item = apps; item; item = item->next) {
-            if (!G_IS_DESKTOP_APP_INFO(item->data)) continue;
-            auto* info = G_DESKTOP_APP_INFO(item->data);
-            const char* wmclass = g_desktop_app_info_get_startup_wm_class(info);
-            const char* id = g_app_info_get_id(G_APP_INFO(info));
-            if ((wmclass && !g_ascii_strcasecmp(wmclass, app.c_str())) ||
-                (id && !g_ascii_strcasecmp(id, (app + ".desktop").c_str()))) {
-                if (GIcon* icon = g_app_info_get_icon(G_APP_INFO(info)))
-                    return G_ICON(g_object_ref(icon));
-            }
-        }
+        auto found = icons.find(app);
+        if (found != icons.end()) return G_ICON(g_object_ref(found->second));
         return g_themed_icon_new(app.c_str());
     }
 

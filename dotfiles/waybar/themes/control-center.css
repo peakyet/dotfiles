@@ -1,155 +1,20 @@
-@import "macos-light.css";
+@import "quick-panel.css";
 
 #control-center-popup { background: transparent; }
-
-#control-center-panel {
-    margin: 6px 14px 20px;
-    padding: 16px;
-    border: 1px solid #d7dfea;
-    border-radius: 20px;
-    background: rgba(248, 250, 253, 0.98);
-    box-shadow: none;
-    color: #1d1d1f;
-    font-family: Cantarell, "Google Sans", sans-serif;
-    font-size: 13px;
-}
-
-#control-center-panel .title {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-    color: #1d1d1f;
-}
-
-#control-center-panel .value {
-    color: #5f6368;
-    font-weight: 400;
-    font-feature-settings: "tnum";
-}
-
-#control-center-panel button {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    text-shadow: none;
-}
-
-#control-center-panel .metric {
-    min-height: 24px;
-    padding: 9px 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    color: #1d1d1f;
-    font-weight: 500;
-}
-
-#control-center-panel .metric.card {
+.quick-panel .metric {
     padding: 12px;
-    border: 1px solid #e1e7f0;
-    border-radius: 16px;
-    background: #ffffff;
-}
-
-#control-center-panel .metric.card .key {
-    font-size: 12px;
-    font-weight: 500;
-    color: #5f6368;
-}
-
-#control-center-panel .metric.card .value {
-    font-size: 15px;
     font-weight: 600;
-    color: #1d1d1f;
-    font-feature-settings: "tnum";
-}
-
-#control-center-panel .close {
-    min-width: 28px;
-    min-height: 28px;
-    padding: 0;
-    border-radius: 14px;
-    background: #edf1f8;
-    color: #5f6368;
-}
-
-#control-center-panel button:hover,
-#control-center-panel button:focus-visible {
-    background: #edf1f8;
-}
-
-#control-center-panel .close:hover,
-#control-center-panel .close:focus-visible {
-    background: #d3e3fd;
-    color: #0b57d0;
-}
-
-#control-center-panel button:focus-visible {
-    outline: 2px solid #1a73e8;
-    outline-offset: 2px;
-}
-
-#control-center-panel.roam > .metric {
-    padding: 14px 16px;
-    border: 1px solid #e1e7f0;
-    border-radius: 16px;
-    background: #ffffff;
     font-size: 15px;
-    font-weight: 600;
 }
-
-#control-center-panel.roam .action {
-    min-width: 32px;
-    min-height: 32px;
-    padding: 0;
-    border: none;
-    border-radius: 16px;
-    background: #d3e3fd;
-    color: #0b57d0;
-    box-shadow: none;
+.quick-panel .card .key { font-size: 12px; font-weight: 500; color: #505969; }
+.quick-panel .card .value { font-feature-settings: "tnum"; }
+.quick-panel > .metric, .quick-panel .highlight {
+    background: @panel_tint;
+    color: @panel_ink;
 }
-
-#control-center-panel.roam .action:hover {
-    background: #c2d7fb;
-    color: #0b57d0;
-}
-
-#control-center-panel.roam .action:active {
-    background: #b2cdf9;
-}
-
-#control-center-panel.roam .action:disabled {
-    background: #edf1f8;
-    color: #9aa3ae;
-}
-
-#control-center-panel.roam .action.primary {
-    background: #1a73e8;
-    color: #ffffff;
-}
-
-#control-center-panel.roam .action.primary:hover {
-    background: #1765cc;
-    color: #ffffff;
-}
-
-#control-center-panel.roam .action.primary:active {
-    background: #1558b0;
-}
-
-#control-center-panel.roam .action.primary:disabled {
-    background: #e7ebf1;
-    color: #9aa3ae;
-}
-
-#control-center-panel.roam .note {
-    color: #5f6368;
-    font-size: 12px;
-    font-weight: 400;
-}
-
-#control-center-panel.roam switch {
-    background: #b8c2cf;
+.quick-panel .highlight .value { font-size: 19px; }
+.quick-panel switch {
+    background: #717b8b;
     border: none;
     border-radius: 14px;
     padding: 2px;
@@ -158,25 +23,13 @@
     box-shadow: none;
     color: transparent;
 }
-
-#control-center-panel.roam switch:checked {
-    background: #1a73e8;
-}
-
-#control-center-panel.roam switch:disabled {
-    opacity: 0.5;
-}
-
-#control-center-panel.roam switch:focus-visible {
-    outline: 2px solid #1a73e8;
-    outline-offset: 2px;
-}
-
-#control-center-panel.roam switch slider {
-    background: #ffffff;
+.quick-panel switch:checked { background: @panel_primary; }
+.quick-panel switch:disabled { opacity: 0.5; }
+.quick-panel switch slider {
+    background: @mac_white;
     min-width: 20px;
     min-height: 20px;
     border: none;
     border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    box-shadow: none;
 }

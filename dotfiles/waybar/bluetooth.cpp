@@ -148,7 +148,7 @@ struct Panel {
 
         auto panel = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
         gtk_widget_set_size_request(panel, 354, -1);
-        gtk_widget_set_name(panel, "bluetooth-panel");
+        gtk_style_context_add_class(gtk_widget_get_style_context(panel), "quick-panel");
         auto update_input_region = +[](GtkWidget* panel, GtkAllocation* size, GtkWidget* popup) {
             // Let clicks on the transparent margin reach the dismiss layer.
             auto context = gtk_widget_get_style_context(panel);
@@ -210,8 +210,17 @@ struct Panel {
                 self->refresh();
             }), this);
             g_signal_connect(manager, "interface-proxy-properties-changed", G_CALLBACK(+[](
-                GDBusObjectManagerClient*, GDBusObjectProxy*, GDBusProxy*, GVariant*, const char* const*, Panel* self) {
-                self->refresh();
+                GDBusObjectManagerClient*, GDBusObjectProxy*, GDBusProxy* proxy, GVariant* changes,
+                const char* const* invalidated, Panel* self) {
+                // Signal strength and advertising data change constantly during discovery.
+                // Only re-sort devices for changes to properties displayed by refresh().
+                auto iface = g_dbus_proxy_get_interface_name(proxy);
+                if (g_str_equal(iface, adapter_iface)) return self->refresh();
+                if (!g_str_equal(iface, device_iface)) return;
+                for (auto key : {"Adapter", "Connected", "Paired", "Address", "Alias", "Icon"}) {
+                    g_autoptr(GVariant) value = g_variant_lookup_value(changes, key, nullptr);
+                    if (value || (invalidated && g_strv_contains(invalidated, key))) return self->refresh();
+                }
             }), this);
         }
         refresh();
@@ -248,6 +257,9 @@ struct Panel {
             scan_adapter.clear();
         }
         gtk_widget_set_sensitive(power_button, current && !busy && !scan_pending);
+        auto power_style = gtk_widget_get_style_context(power_button);
+        if (powered) gtk_style_context_add_class(power_style, "primary");
+        else gtk_style_context_remove_class(power_style, "primary");
         gtk_button_set_image(GTK_BUTTON(power_button), gtk_image_new_from_icon_name(
             powered ? "bluetooth-active-symbolic" : "bluetooth-disabled-symbolic", GTK_ICON_SIZE_MENU));
         gtk_widget_set_tooltip_text(power_button, powered ? "Turn off Bluetooth" : "Turn on Bluetooth");
@@ -282,7 +294,7 @@ struct Panel {
         rendered_busy = busy;
         shown = std::move(devices);
         clear(rows);
-        const char* sections[] = {"CONNECTED", "PAIRED DEVICES", "NEARBY DEVICES"};
+        const char* sections[] = {"Connected", "Paired devices", "Nearby devices"};
         auto section = [this](const char* title) {
             pack(rows, label(title, "caption"));
             auto card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
@@ -296,6 +308,7 @@ struct Panel {
             if (group != device.group) {
                 group = device.group;
                 card = section(sections[group]);
+                if (group == 0) gtk_style_context_add_class(gtk_widget_get_style_context(card), "current");
             }
             add_device(card, device, powered && !busy);
         }

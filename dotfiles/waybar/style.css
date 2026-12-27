@@ -1,8 +1,8 @@
 @import "themes/macos-light.css";
 
 /* The workspace module reads these named colors from the bar stylesheet. */
-@define-color mac_ws_track #edf1f8;
-@define-color mac_ws_selection #d8e6fd;
+@define-color mac_ws_track @panel_surface;
+@define-color mac_ws_selection @panel_tint;
 @define-color mac_ws_urgent #b3261e;
 
 * {
@@ -16,10 +16,17 @@ window#waybar {
     color: @mac_text;
 }
 
+/* Keep the Wayland surface transparent; round only the inner bar. */
 window#waybar.macbar {
-    background-color: rgba(248, 250, 253, 0.94);
-    border-bottom: 1px solid #c7d0dd;
-    border-radius: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+window#waybar.macbar > box {
+    background: @mac_white;
+    border-radius: 12px;
 }
 
 .macbar #navigation,
@@ -30,7 +37,7 @@ window#waybar.macbar {
 .macbar #status {
     margin: 3px 4px 3px 0;
     border-radius: 14px;
-    background-color: #edf1f8;
+    background-color: @panel_surface;
 }
 
 /* Mark adjacent groups without adding borders or changing their spacing. */
@@ -58,22 +65,13 @@ button:hover {
     color: @mac_text;
 }
 
-/* macOS-style hover card: hairline rim, soft lift shadow, compact text.
-   Both nodes get the fill — tooltip.background is the one that actually paints. */
-tooltip {
-    border: 1px solid rgba(0, 0, 0, 0.10);
-    border-radius: 9px;
-    background-color: rgba(252, 252, 254, 0.98);
+tooltip, tooltip.background {
+    border: 1px solid @panel_outline;
+    border-radius: 12px;
+    background: @mac_white;
     color: @mac_text;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.10);
+    box-shadow: none;
     text-shadow: none;
-}
-
-tooltip.background {
-    border: 1px solid rgba(0, 0, 0, 0.10);
-    border-radius: 9px;
-    background-color: rgba(252, 252, 254, 0.98);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 tooltip label {
@@ -119,7 +117,6 @@ tooltip label {
 #custom-pi-roam,
 #custom-calendar,
 #battery,
-#cpu,
 #memory,
 #disk,
 #temperature,
@@ -130,7 +127,7 @@ tooltip label {
 #tray,
 #mpd,
 #custom-pomodoro,
-#custom-control-center {
+#cpu {
     min-height: 24px;
     margin: 0;
     padding: 0 5px;
@@ -147,7 +144,7 @@ tooltip label {
 #custom-voxtype,
 #wireplumber,
 #battery,
-#custom-control-center {
+#cpu {
     font-family: Symbols Nerd Font;
 }
 
@@ -285,19 +282,16 @@ tooltip label {
     color: @mac_red;
 }
 
+/* Keep urgent states legible without a continuous redraw loop. */
 #battery.critical:not(.charging) {
-    animation-name: blink;
-    animation-duration: 0.8s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    color: #b3261e;
+    background: #f9dedc;
+    border-radius: 12px;
 }
 
-@keyframes blink {
-    to {
-        color: @mac_secondary;
-    }
-}
+#cpu { color: #248a3d; }
+#cpu.warning { color: #c93400; }
+#cpu.critical { color: #d70015; }
 
 #mpd.playing {
     color: @mac_accent;
@@ -340,8 +334,8 @@ tooltip label {
 /* The draw handler only adds this class below the Dock's hover clearance. */
 #taskbar.aqua-tray {
     background-color: @mac_surface;
-    border: 1px solid #c8d2de;
-    border-radius: 28px;
+    border: 1px solid @panel_outline;
+    border-radius: 22px;
 }
 
 #taskbar button,
@@ -357,7 +351,7 @@ tooltip label {
 
 #taskbar button.active .focus-tile {
     border-radius: 14px;
-    background-color: #d8e6fd;
+    background-color: @panel_tint;
 }
 
 #taskbar .running-dot {
@@ -370,7 +364,7 @@ tooltip label {
 
 #taskbar .active .running-dot {
     min-width: 12px;
-    background-color: #1a73e8;
+    background-color: @panel_primary;
 }
 
 #taskbar button.minimized {
@@ -403,23 +397,6 @@ tooltip label {
     background-color: rgba(0, 0, 0, 0.18);
 }
 
-#dock-window-menu {
-    padding: 5px;
-    border: 1px solid @mac_border;
-    border-radius: 12px;
-    background-color: rgba(252, 252, 254, 0.98);
-    color: @mac_text;
-}
-
-#dock-window-menu menuitem {
-    padding: 8px 12px;
-    border-radius: 7px;
-}
-
-#dock-window-menu menuitem:hover {
-    background-color: @mac_selected;
-}
-
 /* Bar popup menus (the Google menu): same Material style as the popups.
    GTK wraps a menu in a popup window with its own decoration shadow and gives
    the menu a 4px theme margin; clear both so only the card is visible. */
@@ -432,25 +409,25 @@ tooltip label {
 menu {
     margin: 0;
     padding: 6px;
-    border: 1px solid #d7dfea;
+    border: 1px solid @panel_outline;
     border-radius: 16px;
-    background-color: rgba(248, 250, 253, 0.98);
+    background-color: @mac_white;
     box-shadow: none;
-    color: #1d1d1f;
-    font-family: Cantarell, "Google Sans", sans-serif;
+    color: @mac_text;
+    font-family: "Google Sans", Cantarell, sans-serif;
     font-size: 13px;
 }
 
 menu menuitem {
     padding: 8px 12px;
     border-radius: 10px;
-    color: #1d1d1f;
+    color: @mac_text;
     font-weight: 500;
 }
 
 menu menuitem:hover {
-    background-color: #d3e3fd;
-    color: #0b57d0;
+    background-color: @panel_tint;
+    color: @panel_ink;
 }
 
 menu menuitem:disabled {

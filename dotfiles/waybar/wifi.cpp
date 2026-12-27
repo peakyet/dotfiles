@@ -160,7 +160,7 @@ struct Panel {
 
         auto panel = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
         gtk_widget_set_size_request(panel, 324, -1);
-        gtk_widget_set_name(panel, "wifi-panel");
+        gtk_style_context_add_class(gtk_widget_get_style_context(panel), "quick-panel");
         auto update_input_region = +[](GtkWidget* panel, GtkAllocation* size, GtkWidget* popup) {
             // Leave the transparent CSS margin and shadow clickable by the layer below.
             auto context = gtk_widget_get_style_context(panel);
@@ -176,7 +176,7 @@ struct Panel {
         gtk_container_add(GTK_CONTAINER(window), panel);
         auto header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
         auto title = label("Wi-Fi");
-        gtk_widget_set_name(title, "wifi-title");
+        style(title, "title");
         pack(header, title, true);
         power = gtk_button_new();
         style(power, "radio-action");
@@ -199,10 +199,11 @@ struct Panel {
 
         current = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
         pack(panel, current);
-        auto caption = label("NEARBY NETWORKS");
-        gtk_widget_set_name(caption, "wifi-caption");
+        auto caption = label("Nearby networks");
+        style(caption, "caption");
         pack(panel, caption);
         auto scroller = GTK_SCROLLED_WINDOW(gtk_scrolled_window_new(nullptr, nullptr));
+        style(GTK_WIDGET(scroller), "section");
         gtk_scrolled_window_set_policy(scroller, GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
         gtk_scrolled_window_set_propagate_natural_height(scroller, true);
         gtk_scrolled_window_set_max_content_height(scroller, 238);
@@ -288,6 +289,9 @@ struct Panel {
             gtk_widget_hide(prompt);
             clear(prompt);
         }
+        auto power_style = gtk_widget_get_style_context(power);
+        if (enabled && hardware) gtk_style_context_add_class(power_style, "primary");
+        else gtk_style_context_remove_class(power_style, "primary");
         gtk_button_set_image(GTK_BUTTON(power), icon(enabled ? "network-wireless-symbolic" : "network-wireless-disabled-symbolic"));
         gtk_widget_set_tooltip_text(power, enabled ? "Turn off Wi-Fi on this computer" : "Turn on Wi-Fi on this computer");
         atk_object_set_name(gtk_widget_get_accessible(power), enabled ? "Turn off Wi-Fi" : "Turn on Wi-Fi");
@@ -430,7 +434,7 @@ struct Panel {
             gtk_widget_set_tooltip_text(button, "Join");
             atk_object_set_name(gtk_widget_get_accessible(button), "Join");
             gtk_widget_set_sensitive(button, false);
-            style(button, "join");
+            style(button, "primary");
             g_object_set_data_full(G_OBJECT(button), "ap", g_object_ref(ap), g_object_unref);
             g_object_set_data(G_OBJECT(button), "entry", entry);
             g_signal_connect(entry, "changed", G_CALLBACK(+[](GtkEntry* field, GtkWidget* button) {

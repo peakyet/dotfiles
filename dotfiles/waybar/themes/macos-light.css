@@ -16,3 +16,10 @@
 @define-color mac_orange #FF9F0A;
 @define-color mac_red #FF453A;
 @define-color mac_green #30D158;
+
+/* Material light surfaces shared by Waybar and the standalone GTK panels. */
+@define-color panel_surface #eef3fc;
+@define-color panel_outline #c6d2e4;
+@define-color panel_tint #d3e3fd;
+@define-color panel_ink #07366e;
+@define-color panel_primary #0b57d0;

@@ -45,8 +45,9 @@ waybar/
 │   └── workspace-pips.cpp       # Workspace size and opacity falloff
 ├── scripts/
 │   ├── trello.py                # Shanghai clock and cached Trello Doing cards
-│   └── control-center.sh        # Bar icon and on-demand system stats
+│   └── control-center.sh        # On-demand system stats
 ├── themes/
+│   ├── quick-panel.css          # Shared Material cards, controls and typography
 │   ├── macos-light.css          # Active palette, imported by style.css
 │   └── {frappe,latte,macchiato,mocha}.css  # Saved Catppuccin palettes
 ├── menus/
@@ -243,9 +244,10 @@ the close button or anywhere else on the same output to dismiss without
 activating the bar or app underneath. This icon has no hover tooltip or Mako
 notification.
 
-`scripts/control-center.sh` samples only CPU for the bar every five seconds. The
+Waybar’s native `cpu` module samples every five seconds without starting a shell. The
 icon stays green below 50%, orange from 50%, and red from 80%. The native GTK
-helper takes one snapshot each time it opens and exits when dismissed.
+helper runs `scripts/control-center.sh` once when opened and exits when dismissed.
+The popup samples a shorter interval, so the two CPU readings can differ.
 
 ## Pomodoro Timer
 

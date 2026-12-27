@@ -9,8 +9,7 @@ void activate(GtkApplication* app) {
 
     g_autoptr(GError) error = nullptr;
     g_autofree char* script = g_build_filename(g_get_home_dir(), ".config", "waybar", "scripts", "control-center.sh", nullptr);
-    char snapshot_arg[] = "snapshot";
-    char* command[] = {script, snapshot_arg, nullptr};
+    char* command[] = {script, nullptr};
     g_autofree char* output = nullptr;
     int status;
     g_auto(GStrv) values = nullptr;
@@ -29,6 +28,7 @@ void activate(GtkApplication* app) {
     gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
     auto attach = [&](int column, int row, int width, const char* title, const char* text) {
         auto card = metric_card(title, text);
+        if (row == 0) gtk_style_context_add_class(gtk_widget_get_style_context(card), "highlight");
         gtk_widget_set_hexpand(card, true);
         gtk_grid_attach(GTK_GRID(grid), card, column, row, width, 1);
     };

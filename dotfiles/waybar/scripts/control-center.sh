@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sample CPU for Waybar's icon; collect the other stats only for the popup.
+# One on-demand snapshot for the System Status popup.
 
 # CPU %: sample /proc/stat over a quarter second.
 cpu_sample() {
@@ -11,18 +11,6 @@ cpu_sample; u1=$used; t1=$total
 sleep 0.25
 cpu_sample
 cpu_pct=$(( 100 * (used - u1) / (total - t1 + 1) ))
-
-if [ "${1:-}" != snapshot ]; then
-	if [ "$cpu_pct" -ge 80 ]; then
-		colour='#D70015'
-	elif [ "$cpu_pct" -ge 50 ]; then
-		colour='#C93400'
-	else
-		colour='#248A3D'
-	fi
-	printf "{\"text\":\"<span foreground='%s'></span>\"}\n" "$colour"
-	exit
-fi
 
 export LC_ALL=C
 
