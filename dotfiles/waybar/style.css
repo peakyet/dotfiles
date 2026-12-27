@@ -68,7 +68,8 @@ button:hover {
 tooltip, tooltip.background {
     border: 1px solid @panel_outline;
     border-radius: 12px;
-    background: @mac_white;
+    /* At full opacity GTK marks the rounded tooltip's corners opaque on Wayland. */
+    background: alpha(@mac_white, 0.98);
     color: @mac_text;
     box-shadow: none;
     text-shadow: none;
