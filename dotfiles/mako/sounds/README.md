@@ -5,11 +5,12 @@ macOS/iPhone-flavoured alert tones for mako, referenced from `../config` via
 
 | file | used for | character |
 | --- | --- | --- |
-| `tri-tone.oga` | **Kitty and Pomodoro** | iPhone alert: ascending 1–5–8 marimba arpeggio (D5–A5–D6) |
+| `tri-tone.oga` | **Kitty, Pomodoro and Pi agents** | iPhone alert: ascending 1–5–8 marimba arpeggio (D5–A5–D6) |
 | `kalimba.oga` | — alternative | the same melody on thumb piano: softer, rounder, wider spacing |
 
-`tri-tone` plays for all Kitty notifications and Pomodoro phase completions.
-To swap sounds, replace `tri-tone.oga` in the relevant block in `../config`.
+`tri-tone` plays for all Kitty notifications, Pomodoro phase completions and
+Pi agent notifications from `../agent-notify`. To swap sounds, replace
+`tri-tone.oga` in the relevant block in `../config`.
 
 ## Provenance
 

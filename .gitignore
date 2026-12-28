@@ -52,6 +52,8 @@ m4/lt~obsolete.m4
 Makefile
 
 AGENTS.md
+# ...except the global Pi instructions, which are part of the setup.
+!/dotfiles/pi/AGENTS.md
 
 # Compiled Waybar modules (built locally by install.sh).
 /dotfiles/waybar/build/
