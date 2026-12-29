@@ -65,19 +65,6 @@ on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
 [app-name=Pomodoro]
 on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
 
-# ── Pi agents: chime on an input request or a finished task ──────────
-# agent-notify (next to this file) sends these from an agent session with
-# app-name "Pi" and one of the two fixed summaries below; the details go in
-# the body. Mako criteria are exact strings, so the words here and in that
-# script change together. Both kinds chime; an input request also stays on
-# screen until clicked (default-timeout=0), like a question that needs you.
-[app-name=Pi summary="Pi finished"]
-on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
-
-[app-name=Pi summary="Pi needs your input"]
-default-timeout=0
-on-notify=exec paplay --volume=26000 $HOME/.config/mako/sounds/tri-tone.oga
-
 # Control Center: fit the title and all five system-stat lines.
 [app-name="Control Center"]
 height=200
