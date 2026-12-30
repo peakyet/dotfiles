@@ -54,13 +54,15 @@ source ~/.env
 
 # Bowel proxy
 function proxy_on() {
-	export https_proxy=http://127.0.0.1:7899
 	export http_proxy=http://127.0.0.1:7899
+	export https_proxy="$http_proxy" HTTP_PROXY="$http_proxy" HTTPS_PROXY="$http_proxy"
 	export all_proxy=socks5://127.0.0.1:7899
 	export ftp_proxy=$http_proxy
 	export rsync_proxy=$http_proxy
-	export no_proxy="localhost,127.0.0.1,localaddress,.localdomain.com"
-	echo "Proxy environment variable set."
+	# The AUR returns a bot check through this proxy; connect to it directly.
+	export no_proxy="localhost,127.0.0.1,localaddress,.localdomain.com,aur.archlinux.org"
+	export NO_PROXY="$no_proxy"
+	echo "Proxy enabled (AUR connects directly)."
 }
 
 function WSL_proxy_on() {
@@ -69,7 +71,7 @@ function WSL_proxy_on() {
 }
 
 function proxy_off(){
-	unset http_proxy https_proxy ftp_proxy rsync_proxy all_proxy no_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY RSYNC_PROXY
+	unset http_proxy https_proxy ftp_proxy rsync_proxy all_proxy no_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY RSYNC_PROXY ALL_PROXY NO_PROXY
 	echo -e "Proxy environment variable removed."
 }
 
