@@ -8,7 +8,7 @@ A specification passes if a competent implementer — or a fresh AI session — 
 
 ## The Alternatives Rule
 
-The specification must include an evaluation of alternatives. It fails if it proposes one path without showing that other viable options were considered and rejected for specific, documented reasons (for example complexity, cost, performance, or scope).
+The specification must include an evaluation of alternatives. Viable design variants are recorded in the design document's `Parallel Alternatives` section for the implementing agent to try in parallel later and show the user — do not ask the user to choose between versions now. Any other option considered and not recorded for parallel trial must be rejected for a specific, documented reason (for example complexity, cost, performance, or scope).
 
 Rejection reasons must state a concrete technical or scope trade-off. Do not attribute a rejection to another person or maintainer without a link to their issue, discussion, or PR. `Rejected by the author: <rationale>` is a valid reason when it states the trade-off.
 
@@ -22,6 +22,6 @@ The specification must name its own constraints: potential failure modes, securi
 - **Goals and non-goals** — what the feature will and will not deliver.
 - **Success test** — how the goal is checked.
 - **Proposed behavior and architecture** — component layout, data flows, and integration with the existing system.
-- **Alternatives considered** — rejected options and the reason for rejection.
+- **Alternatives** — viable variants recorded in `Parallel Alternatives` for parallel trial by the builder, and rejected options with the reason for rejection.
 - **Risks and mitigations** — identified security, scalability, reliability, or complexity risks.
 - **Acceptance criteria** — testable conditions for the feature.

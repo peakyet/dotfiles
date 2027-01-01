@@ -19,9 +19,11 @@
 
 <Stage 2 only: verbatim paraphrase from the comprehension reviewer.>
 
-## Findings
+## Needs Your Decision
 
-### F-<n> — <finding title> — [Blocker | Major | Nit]
+Only findings that threaten the goal itself or that the user must decide, most serious first. If none, write `No decisions needed.`
+
+### F-<n> — <finding title> — Needs your decision
 
 - **Reviewer:** <lens>
 - **Affected:** `<file>` — `<section>`
@@ -29,4 +31,10 @@
 - **Discrepancy:** ...
 - **Recommendation:** ...
 
-If there are no findings, write `No findings.` here.
+## Recommendations
+
+Everything else, ranked most important first; one line each. Implementation-level details stay here. If none, write `None.`
+
+- **F-<n>** — <finding and suggested change> (<lens>, `<file>` — `<section>`)
+
+If there are no findings at all, write `No findings.` under Recommendations.

@@ -42,6 +42,6 @@ Evaluate the feature document and design document against the Feature Specificat
 2. **Scale and resources** — limits, unbounded growth, cost, performance, and whether scale assumptions are stated.
 3. **Security and privacy** — trust boundaries, data exposure, secrets, permissions.
 4. **Compatibility and rollback** — migrations, backward compatibility, rollout and rollback.
-5. **Trade-offs and risks** — are the alternatives real, are rejection reasons concrete, are risks listed with mitigations?
+5. **Trade-offs and risks** — are the alternatives real (recorded in `Parallel Alternatives` for parallel trial or rejected with concrete reasons), are risks listed with mitigations?
 6. **Feature-design coherence** — does the design satisfy every requirement and acceptance criterion? Are edge cases addressed?
 7. **Testability** — are the acceptance criteria checkable, and does the verification plan cover them?

@@ -38,15 +38,19 @@
 
 ## Implementation plan
 
-### Parallel Minimum Versions (instruction to the implementing agent)
+### Parallel Alternatives (instruction to the implementing agent)
 
-The implementing agent must deliver several different minimum versions at once instead of iterating one:
+Do not ask the user to choose between design versions or variants now. Record the alternatives here so the implementing agent tries them in parallel later and shows the user the results. This instruction takes effect only after the four-skill workflow (`goal-first` → `goal-draft` → `goal-review` → `goal-resolve`) is complete.
 
 1. **Minimum first.** Build the minimum version described in the feature document — the smallest product that reaches the Success test. Leave everything else out.
-2. **Several versions at once.** Build 2–4 distinct minimum versions. Each is a different take on the minimum product, not a tweak of another.
-3. **Parallel subagents.** Implement them in parallel, one fresh subagent per version, each in its own isolated workspace (a git worktree and branch, or a project copy). No two versions share a workspace.
-4. **Present together.** Present all built versions to the user at once: what each does, its workspace or branch, how to run or see it, what works, and what is missing.
-5. **Choose before continuing.** Let the user choose one version (or a combination) before any further work.
+2. **Alternatives at once.** Build 2–4 distinct takes on the minimum version in parallel. Each explores a different approach, variant, or trade-off listed below — not a tweak of another.
+3. **Parallel subagents.** Implement them in parallel, one fresh subagent per alternative, each in its own isolated workspace (a git worktree and branch, or a project copy). No two alternatives share a workspace.
+4. **Present together.** Present all built alternatives to the user at once: what each does, its workspace or branch, how to run or see it, what works, and what is missing.
+5. **Choose before continuing.** Let the user choose one alternative (or a combination) before any further work.
+
+**Alternatives to try** (one line each — the differing choice and the trade-off it tests):
+- <alternative 1>
+- <alternative 2>
 
 ### Files to create or modify
 

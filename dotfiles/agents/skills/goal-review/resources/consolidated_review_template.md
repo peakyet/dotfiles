@@ -4,6 +4,7 @@
 - **Documents reviewed:** `feature-doc.md`, `design-doc.md`
 - **Date:** <YYYY-MM-DD>
 - **Stages run:** <list>
+- **Summary:** <n> decisions need you; <n> recommendations (or "No decisions needed.")
 
 ## Intent Check
 
@@ -17,16 +18,11 @@
 | --- | --- | --- |
 | ... | ... | completed \| not run |
 
-## Severity by File
+## Needs Your Decision
 
-| File | Blocker | Major | Nit |
-| --- | --- | --- | --- |
-| `feature-doc.md` | <n> | <n> | <n> |
-| `design-doc.md` | <n> | <n> | <n> |
+Only findings that threaten the goal itself or that the user must decide, most serious first. Keep it short. If none, write `No decisions needed.`
 
-## Prioritized Findings
-
-### F-1 — <finding title> — Blocker
+### F-1 — <finding title> — Needs your decision
 
 - **Stage / reviewer:** <stage> / <lens>
 - **Affected:** `<file>` — `<section>`
@@ -34,12 +30,12 @@
 - **Discrepancy:** ...
 - **Recommendation:** ...
 
-## Traceability Matrix
+## Recommendations
 
-| Finding | Document | Section / requirement / acceptance criterion |
-| --- | --- | --- |
-| F-1 | `design-doc.md` | `## Implementation plan` |
+Everything else, ranked most important first; one line each. Implementation-level details stay here. If none, write `None.`
+
+- **F-<n>** — <finding and suggested change> (<stage> / <lens>, `<file>` — `<section>`)
 
 ## Review Status
 
-<Ready for resolve | Findings open: n Blocker, n Major, n Nit>
+<Ready for resolve | Decisions open: <n>>

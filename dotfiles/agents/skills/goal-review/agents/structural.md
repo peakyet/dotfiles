@@ -40,7 +40,7 @@ Check both documents for structure and consistency:
 
 1. **Template conformance** — required sections exist and are in order:
    - Feature document: `Problem`, `Goal and Success test`, `Who is affected`, `Minimum version`, `Requirements`, `Acceptance criteria`, `Non-goals`, `Open questions`.
-   - Design document: `Context`, `Existing tools and build-versus-reuse decision`, `Architecture` (`Components`, `Data flow`), `Interfaces and data`, `Non-functional requirements and risks`, `Implementation plan` (`Parallel Minimum Versions (instruction to the implementing agent)`, `Files to create or modify`, `Order of work`), `Verification plan`, `Deferred beyond the minimum`, `Open questions`.
+   - Design document: `Context`, `Existing tools and build-versus-reuse decision`, `Architecture` (`Components`, `Data flow`), `Interfaces and data`, `Non-functional requirements and risks`, `Implementation plan` (`Parallel Alternatives (instruction to the implementing agent)`, `Files to create or modify`, `Order of work`), `Verification plan`, `Deferred beyond the minimum`, `Open questions`.
 2. **Heading hierarchy** — one H1, sections as H2, subsections as H3, no skipped levels.
 3. **Markdown validity** — tables parse, code fences are closed and labeled, lists are well formed.
 4. **Identifiers and cross-references** — requirement IDs are unique and sequential; every requirement has at least one acceptance criterion; acceptance criteria reference a requirement or the Success test; references to other sections and files resolve.
