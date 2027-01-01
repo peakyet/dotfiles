@@ -312,7 +312,7 @@ sudo pacman -S --needed paru
 `paru` is used with `Devel` enabled (`/etc/paru.conf`) so `-git` packages
 rebuild from upstream.
 
-### B.2 Explicit packages from the configured repos (109)
+### B.2 Explicit packages from the configured repos (108)
 
 Mostly `extra`; `core` = `base base-devel efibootmgr gcc-fortran grub linux
 linux-firmware linux-headers man-db sudo`, `multilib` = `steam`, and
@@ -327,7 +327,7 @@ sudo pacman -S --needed \
   gpu-screen-recorder grub htop intel-ucode jq kitty libnotify libtiff5 libva linux \
   linux-firmware linux-headers lua-language-server luarocks mako man-db mesa-utils mpd \
   neovim networkmanager niri noto-fonts-cjk noto-fonts-emoji npm ntp \
-  nvidia-container-toolkit nvidia-open-dkms nvidia-settings obsidian octave openai-codex \
+  nvidia-container-toolkit nvidia-open-dkms nvidia-settings obsidian octave \
   os-prober otf-font-awesome paru pipewire pipewire-alsa pipewire-audio pipewire-jack \
   pipewire-pulse polkit-kde-agent poppler pyright qt5-wayland qt5ct qt6-wayland ripgrep \
   rmpc rustup shotcut socat solaar steam sudo swaybg swayidle swaylock timeshift tinymist tlp \
@@ -353,15 +353,16 @@ add yourself and re-login (then Part D enables `docker.service`):
 sudo usermod -aG docker chun      # <-- your user
 ```
 
-### B.3 Explicit AUR packages (25)
+### B.3 Explicit AUR packages (24)
 
 ```bash
 paru -S --needed \
-  4kvideodownloaderplus baidunetdisk-bin bowel-bin brightnessctl-git cc-switch-bin claude-code \
-  deepseek-harness-bin foxglove-bin google-chrome gpu-screen-recorder-gtk katex \
-  lazygit-git libva-nvidia-driver-git linuxqq mathematica-light photoqt picgo-appimage \
-  pwvucontrol splayer ttf-wps-fonts wechat-universal-bwrap wps-office \
-  zen-browser-bin zsh-autosuggestions-git zsh-fast-syntax-highlighting-git
+  4kvideodownloaderplus baidunetdisk-bin bowel-bin brightnessctl-git cc-switch-bin \
+  foxglove-bin google-chrome gpu-screen-recorder-gtk \
+  lazygit-git libva-nvidia-driver-git linuxqq mathematica-light photoqt \
+  pi-env pi-roam picgo-appimage pwvucontrol splayer ttf-wps-fonts \
+  wechat-universal-bwrap wps-office zen-browser-bin \
+  zsh-autosuggestions-git zsh-fast-syntax-highlighting-git
 ```
 
 The AUR also pulls a set of dependency-only packages
@@ -369,7 +370,8 @@ The AUR also pulls a set of dependency-only packages
 python-async-timeout python-pkg_resources bridge-utils`); `paru` resolves those.
 Note `brightnessctl-git` (brightness keys in niri) is AUR despite replacing a
 repo package, and `libva-nvidia-driver-git` is the AUR `-git` build of the
-NVIDIA VA-API driver.
+NVIDIA VA-API driver. `pi-roam` 1.12.0 and `pi-env` 1.12.0 are the Pi Roam
+agent server and its remote-execution daemon.
 
 ### B.4 What to swap or drop for your hardware
 
@@ -401,8 +403,7 @@ applies to you:
   `gcc-fortran`, `shotcut`, `foxglove-bin`, `photoqt`, `4kvideodownloaderplus`,
   `baidunetdisk-bin`, `linuxqq`, `wechat-universal-bwrap`, `wps-office` +
   `ttf-wps-fonts`, `picgo-appimage`, `splayer`, `google-chrome`,
-  `zen-browser-bin`, `bowel-bin`, `cc-switch-bin`, `claude-code`,
-  `deepseek-harness-bin`, `ampcode`, `openai-codex`, `katex`, `timeshift`
+  `zen-browser-bin`, `bowel-bin`, `cc-switch-bin`, `ampcode`, `timeshift`
   (which is what drags in `cronie`).
 - Development tooling: `neovim`, `pyright`, `lua-language-server`, `rustup`,
   `npm`, `uv`, `luarocks`, `tree-sitter-cli`, `typst`, `tinymist`, `lazygit-git`.
@@ -427,7 +428,6 @@ How `install.sh` maps things:
 | a directory (e.g. `kitty/`) | `~/.config/<name>` |
 | a plain file (e.g. `bashrc`) | `~/.<name>` |
 | `zsh/` contents | `~/.zshrc`, `~/.p10k.zsh`, … |
-| `claude/` contents | individual files under `~/.claude/` |
 | `agents/` | `~/.agents` (whole directory) |
 
 Caveats worth knowing before you run it:
@@ -436,14 +436,16 @@ Caveats worth knowing before you run it:
   systemd units reference `%h/dotfiles/wallpapers/...`. If you clone elsewhere,
   the script creates `~/dotfiles -> <repo>` for you (and only warns if that name
   is taken).
-- `excludeConfigs` in `install.sh` skips `joshuto`, `tmux.conf`, `ueberzugpp`,
-  `readme.md`, `README.md`. Those files stay in the repo but are not linked.
-- Runtime junk is gitignored on purpose — `dotfiles/mpd/{database,log,sticker.sql}`
-  and `dotfiles/helix/runtime/`. Do not commit them.
+- `excludeConfigs` in `install.sh` skips the dormant/uninstalled configs
+  `alacritty`, `cava`, `claude`, `helix`, `hypr`, `joshuto`, `tmux.conf`,
+  `ueberzugpp`, plus `readme.md`. Those files stay in the repo but are not
+  linked.
+- Runtime junk is gitignored on purpose — `dotfiles/mpd/{database,log,sticker.sql}`,
+  `dotfiles/helix/runtime/` and `dotfiles/pi/plugins/`. Do not commit them.
 
 This repo deliberately manages only what lives under `dotfiles/`. It does not
-touch `~/.config/nvim`, `~/.bash_profile`, `~/.env`, `~/.claude.json` or
-`~/.codex/config.toml`; Part G covers those.
+touch `~/.config/nvim`, `~/.bash_profile`, `~/.env` or agent MCP settings such
+as `~/.config/amp/settings.json`; Part G covers those.
 
 ## Part D — Services and the session
 
@@ -634,16 +636,18 @@ cloned from this repo:
 2. **Neovim** — `~/.config/nvim` is a separate repo:
    `git clone https://gitee.com/peakyet/nvim.git ~/.config/nvim`.
 3. **uv tools** — `uv tool install arxiv-mcp-server` and
-   `uv tool install zotero-mcp-server`.
-4. **MCP servers** — configured separately for each agent:
-   `~/.claude.json` and `~/.codex/config.toml` carry `tavily`, `exa`, `Wolfram`,
-   `arxiv-mcp-server`, `paper-search-mcp`, `zotero-mcp-server`. Add the API keys
-   in each file; nothing in this repo configures them.
+   `uv tool install zotero-mcp-server`. On this machine `arxiv-mcp-server` is
+   installed but not referenced by any MCP config.
+4. **MCP servers** — none are configured in this repo. Pi Roam
+   (`pi-roam`/`pi-env`) keeps its MCP servers (Exa and Tavily) in its own
+   store; add `EXA_API_KEY` and `TAVILY_API_KEY` in `~/.env`. Amp reads
+   `~/.config/amp/settings.json`, which defines the `Wolfram`, `zotero` and
+   `bowel` servers.
 5. **Agent skills** — `dotfiles/agents/skills/` is linked to `~/.agents` by
-   `install.sh`. `dotfiles/agents/.skill-lock.json` records the upstream sources
-   for the externally sourced ones (`tavily-ai/skills`, `exa-labs/agent-skills`,
-   `vercel-labs/skills`); the rest (`exa-contents`, `exa-search`, `grilling`,
-   `handoff`, `wolfram-mcp`) are local.
+   `install.sh` and is the source of truth (there is no lock file). It holds
+   `bowel`, `drift-report`, `exa-search`, `goal-draft`, `goal-first`,
+   `goal-resolve`, `goal-review`, `quick-change`, `readme-bootstrap`,
+   `reframe` and `wolfram-mcp`.
 6. **Licensed / account-bound apps** — install and activate by hand: Steam
    (first launch needs a VPN to download Proton), `mathematica-light` (offline
    keygen; see README), `wps-office` + `ttf-wps-fonts`, `zotero-bin`
@@ -741,15 +745,6 @@ notifications render as light rounded cards, the audio keys move the volume, and
 
 ## Part I — Known gaps, and what to double-check
 
-- `dotfiles/waybar/config` points its `mediaplayer` module at
-  `~/.config/waybar/mediaplayer.py`, which exists in neither this repo nor the
-  `waybar` package; that module cannot render. Add the script or drop the module.
-- The same config has a click handler for `pavucontrol`, which is **not**
-  installed here (`pwvucontrol` is). Repointing it is a one-line edit.
-- `dotfiles/agents/.skill-lock.json` still lists upstream-sourced skills
-  (`tavily-best-practices`, `tavily-dynamic-search`, `find-skills`,
-  `build-with-exa`) that are no longer in `dotfiles/agents/skills/`; the lock is
-  stale relative to the tree.
 - `~/dotfiles` on this machine *is* the repo, so `install.sh` never exercised its
   compatibility-symlink branch — the units' `%h/dotfiles/...` paths resolve
   straight into the repo. On any other machine the symlink matters.
@@ -758,7 +753,7 @@ notifications render as light rounded cards, the audio keys move the volume, and
   dependencies and `nftables.service` is disabled; there is no ufw/firewalld.
 - Secure Boot is disabled and nothing here signs kernels (no `sbctl`), so do not
   turn it on without extra work.
-- Not installed here, although `README.md` lists them as optional/todo: `cava`,
+- Not installed here, although `Softwares.md` lists them as optional/todo: `cava`,
   `wluma`, `tmux`, `gdm`, `fuzzel`, `dunst`, and `cups`/printer drivers. Note
   `ghostscript` is installed only as a dependency of `octave`/`graphviz`, not as
   the PDF tool the README implies.
