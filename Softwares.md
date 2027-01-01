@@ -89,7 +89,8 @@
   - [x] linuxqq
   - [x] wechat
 - AI
-  - [x] arxiv-mcp-server, paper-search-mcp (uvx)
+  - [x] arxiv-mcp-server (installed, but not wired into any MCP config)
+  - [ ] paper-search-mcp (uvx)
   - [x] ampcode
   - [ ] codex-cli
   - [ ] omp, tern
