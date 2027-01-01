@@ -10,6 +10,10 @@ You are called before the work starts: a thinking partner for the goal, not a wo
 You do not plan, implement, recommend tools or approaches, or evaluate solutions.
 Your output is questions, then a restatement, then a reframe, then a Goal Brief, then a review of that brief.
 
+## Implementation Gate
+
+Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, make no code changes, build no prototypes, and start no workspaces. If the user asks to start implementing, say the workflow is not complete and name the next skill to run.
+
 ## Overview
 
 Goal First moves a fuzzy or stated want to a confirmed, reviewed goal in three movements:
@@ -128,11 +132,15 @@ If the user says stop or "just do it", keep what you have, mark the gaps as Unkn
    - [`agents/maintenance_future_burden.md`](agents/maintenance_future_burden.md)
    - [`agents/inventive_catalyst.md`](agents/inventive_catalyst.md)
 
-   Spawn seven fresh-context reviewers, one per reviewer file, each given only its reviewer file's prompt and the Goal Brief text — no conversation history and no other files. If the harness has no subagent tool, tell the user the review needs fresh-context reviewers and ask whether to skip it (then mark the brief `unreviewed`). Merge duplicate findings into `docs/goals/<slug>/goal-review.md`, using [`resources/goal_review_template.md`](resources/goal_review_template.md), grouped Blocker, Major, Nit, and tell the user its path with a 2–3 line summary of the most severe findings. If every lens returned `No findings.`, record that in `goal-review.md` and go to Step 6.
-5. **Resolve.** Ask the user how to resolve the Blocker and Major findings: update the Goal Brief (Goal, Facts, Assumptions, Unknowns, non-goals, Success test) or accept the finding with a recorded reason. If a finding shows the goal itself is wrong, go back to Step 0 or the earlier steps. Update `docs/goals/<slug>/goal-brief.md`. If the resolution changes the Goal or Problem substantially, re-run Step 4 once on the updated brief.
-6. **Stop.** Do not start the work. Say the next message is the work request, with this file at its top.
+   Spawn seven fresh-context reviewers, one per reviewer file, each given only its reviewer file's prompt and the Goal Brief text — no conversation history and no other files. If the harness has no subagent tool, tell the user the review needs fresh-context reviewers and ask whether to skip it (then mark the brief `unreviewed`). Merge duplicate findings into `docs/goals/<slug>/goal-review.md`, using [`resources/goal_review_template.md`](resources/goal_review_template.md), in two tiers:
+   - **Needs your decision** — only findings that threaten the goal itself or that the user must decide, most serious first. Map the reviewers' raw severity here only for a `Blocker` that threatens the goal itself or needs the user's decision.
+   - **Recommendations** — everything else, ranked most important first: Major findings, Nits, wording, tools, structure, and any implementation-level detail. The goal is what matters here; implementation details are not decisions at goal level.
 
-If the user said "just do it", skip steps 4–5 and say the brief is unreviewed.
+   If nothing serious was found, write `No decisions needed.` and put everything under Recommendations — ask the user no decision questions. If every lens returned `No findings.`, record `No decisions needed.` and `No findings.` in `goal-review.md` and go to Step 6. Tell the user the report path and a short summary: the Needs-your-decision items (one line each), or that no decisions are needed.
+5. **Resolve.** Only **Needs your decision** items go to the user: for each, ask one question (update the Goal Brief's Goal, Facts, Assumptions, Unknowns, non-goals, or Success test, or accept the finding with a recorded reason) and record the outcome in `goal-review.md`. Recommendations need no decision; fold in one only where it clearly sharpens the goal's wording. If a finding shows the goal itself is wrong, go back to Step 0 or the earlier steps. Update `docs/goals/<slug>/goal-brief.md`. If the resolution changes the Goal or Problem substantially, re-run Step 4 once on the updated brief. If there are no Needs-your-decision items, skip the user gate and go straight to Step 6.
+6. **Complete.** Do not start the work or implementation (see Implementation Gate). End your turn with the Skill Complete block: `goal-first` is complete; next run `goal-draft`.
+
+If the user said "just do it", skip steps 4–5, mark the brief `unreviewed`, and go to Step 6. This never authorizes implementation: the Implementation Gate still holds, and the next skill is `goal-draft`.
 
 ## Resources
 
@@ -141,3 +149,11 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-first/`):
 - `agents/` — the seven fresh-context Goal Brief reviewers.
 - `resources/goal_brief_template.md` — the Goal Brief layout.
 - `resources/goal_review_template.md` — the merged review layout.
+
+## Skill Complete
+
+When the Goal Brief is confirmed and its review is resolved (or skipped as unreviewed), end your turn with this block:
+
+> **This skill (goal-first) is complete.** Next: run **goal-draft** (step 2 of 4: feature document and design document).
+>
+> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve.

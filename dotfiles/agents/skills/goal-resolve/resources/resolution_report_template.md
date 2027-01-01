@@ -7,7 +7,7 @@
 
 ## Findings
 
-### F-1 — <finding title> — [Blocker | Major | Nit]
+### F-1 — <finding title> — [Needs your decision | Recommendation]
 
 - **Source:** <stage> / <lens>
 - **Affected:** `<file>` — `<section>`
@@ -33,6 +33,6 @@
 
 ## Round History
 
-| Round | Blocker | Major | Nit | Clean? | Outcome |
-| --- | --- | --- | --- | --- | --- |
-| 1 | <n> | <n> | <n> | yes/no | ... |
+| Round | Needs your decision | Recommendations | Clean? | Outcome |
+| --- | --- | --- | --- | --- |
+| 1 | <n> | <n> | yes/no | ... |

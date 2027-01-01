@@ -6,7 +6,11 @@ disable-model-invocation: true
 
 # Goal Review: Five-Stage Fresh-Context Review
 
-You are the review orchestrator after goal-draft. You review the feature document and the design document with fresh-context, read-only reviewer subagents (Goldfish) across five stages, write the reports, and hand the consolidated findings to the resolve step. You do not edit the documents.
+You are the review orchestrator after goal-draft. You review the feature document and the design document with fresh-context, read-only reviewer subagents (Goldfish) across five stages, write short tiered reports, and hand the consolidated findings to goal-resolve. You do not edit the documents and you do not implement anything.
+
+## Implementation Gate
+
+Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, review only — no code changes, no prototypes, and no edits to the documents. If the user asks to start implementing, say the workflow is not complete and name the next skill to run (`goal-resolve`).
 
 ## Overview
 
@@ -24,12 +28,17 @@ Each stage writes its own report under `docs/goals/<slug>/review/`. After the se
 
 1. **Reviewers are fresh-context and read-only.** Each reviewer runs in its own fresh subagent with no conversation history, receives only the material for its stage, and never edits files.
 2. **A same-context review is not a review.** If the harness has no subagent tool, stop and tell the user so; do not review the documents yourself in this context.
-3. **Artifact-first.** Write each stage report and the consolidated report to files; never dump full reports in chat. Share the path and a 2–3 line summary.
-4. **No document edits.** This skill records findings only. Editing the documents belongs to the resolve step. If the user updates the documents after a gate, re-read them and re-run that stage once (max 1 re-audit per stage).
-5. **One question at a time.** Ask one question per message and wait for the answer.
-6. **Every finding cites evidence.** Name the document, the section, and the quoted text (or `absent: <section>`). A Blocker or Major with no citation is recorded as `unverified`.
-7. **A failed reviewer is not a zero-finding reviewer.** Retry a reviewer that fails or returns nothing once; if it fails again, record it as `not run`.
-8. **Preflight before launching reviewers.** Inventory the scope and context inputs, verify each is readable, and stop with an actionable error if a required input is missing or unreadable.
+3. **Tiered, short reports.** Every report has two tiers:
+   - **Needs your decision** — only findings that threaten the goal itself or that the user must decide, most serious first.
+   - **Recommendations** — everything else, ranked most important first: major gaps, nits, wording, tooling, structure, and implementation details. The goal is what matters here; implementation details are not decisions at this level.
+   If nothing serious is found, write `No decisions needed.` and list everything under Recommendations; ask the user no decision questions. Keep findings to one or two lines. Only Needs-your-decision findings are brought to the user for a decision.
+   Reviewers label raw findings `Blocker`, `Major`, or `Nit`; map them at merge: only a finding that threatens the goal itself (wrong goal, missed Success test, unresolvable contradiction) or that the user must decide goes under Needs your decision — everything else, including implementation-level Major and Nit findings, goes under Recommendations.
+4. **Artifact-first.** Write each stage report and the consolidated report to files; never dump full reports in chat. Share the path and a short summary (decisions first, then a recommendation count).
+5. **No document edits.** This skill records findings only. Editing the documents belongs to the resolve step. If the user updates the documents after a gate, re-read them and re-run that stage once (max 1 re-audit per stage).
+6. **One question at a time.** Ask one question per message and wait for the answer.
+7. **Every finding cites evidence.** Name the document, the section, and the quoted text (or `absent: <section>`). A finding with no citation is recorded as `unverified`.
+8. **A failed reviewer is not a zero-finding reviewer.** Retry a reviewer that fails or returns nothing once; if it fails again, record it as `not run`.
+9. **Preflight before launching reviewers.** Inventory the scope and context inputs, verify each is readable, and stop with an actionable error if a required input is missing or unreadable.
 
 ## Inputs
 
@@ -79,9 +88,9 @@ For each stage:
    - the two scope documents in full,
    - the stage's read-only context listed below,
    - the instruction: follow the persona, report findings in its output format, cite the document and section, and do not edit files.
-2. **Collect findings**, merge duplicates, and number them `F-1`, `F-2`, … by severity (Blocker → Major → Nit). Retry a failed or empty reviewer once; if it fails again, record it as `not run`.
+2. **Collect findings**, merge duplicates, and number them `F-1`, `F-2`, … by tier: Needs your decision first (most serious first), then Recommendations (most important first). Retry a failed or empty reviewer once; if it fails again, record it as `not run`.
 3. **Write the stage report** using [`resources/stage_report_template.md`](resources/stage_report_template.md) to the file named below.
-4. **Report to the user**: the report path and a 2–3 line summary of the top findings (or "No findings").
+4. **Report to the user**: the report path and a short summary — only the Needs-your-decision findings (one line each), or "No decisions needed." Do not list recommendations in chat.
 5. **Gate** (interactive modes only, and not after the last stage): ask one single-select question:
    - Proceed to the next stage
    - I will update the documents first (pause; when the user returns, re-read the documents and re-run this stage once — max 1 re-audit)
@@ -104,12 +113,12 @@ Stage notes:
 ### Step 3: Consolidated Review
 
 1. After the last stage completes, compile `docs/goals/<slug>/review/consolidated-review.md` using [`resources/consolidated_review_template.md`](resources/consolidated_review_template.md):
+   - **Summary** — counts: how many decisions need the user, how many recommendations (or `No decisions needed.`).
    - **Intent Check** — copy the two verbatim paraphrases from `02-comprehension-report.md` (if Stage 2 ran).
    - **Reviewer status** — each reviewer `completed` or `not run`.
-   - **Severity by file** — counts per scope file.
-   - **Prioritized findings** — Blocker → Major → Nit, with source stage and lens, affected file and section, evidence, discrepancy, and recommendation; carry the `F-n` ids. A Blocker or Major with no citation is recorded as `unverified`.
-   - **Traceability matrix** — finding → document section, requirement ID, or acceptance criterion.
-2. Tell the user the path and the counts (Blockers, Majors, Nits), and that the next step is resolve. Stop.
+   - **Needs your decision** — only findings that threaten the goal itself or that the user must decide, ranked most serious first, short, with source stage and lens, affected file and section, evidence, discrepancy, and recommendation; carry the `F-n` ids. A finding with no citation is recorded as `unverified`.
+   - **Recommendations** — everything else, ranked most important first, one line each; carry the `F-n` ids. Implementation-level details stay here.
+2. Tell the user the path and the counts (n decisions need you, n recommendations) and that the next skill is `goal-resolve`. End your turn with the Skill Complete block.
 
 ## Resources
 
@@ -119,3 +128,11 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-review/`):
 - `resources/standards/` — the rubrics the reviewers audit against. The five-stage pipeline uses `zoom_out_standard.md`, `feature_spec_standard.md`, and `implementation_readiness_standard.md`; `heilmeier_standard.md` and `re_implementation_standard.md` are optional rubrics for custom reviewer assignments.
 - [`resources/stage_report_template.md`](resources/stage_report_template.md) — stage report layout.
 - [`resources/consolidated_review_template.md`](resources/consolidated_review_template.md) — consolidated review layout.
+
+## Skill Complete
+
+When `consolidated-review.md` is written, end your turn with this block:
+
+> **This skill (goal-review) is complete.** Next: run **goal-resolve** (step 4 of 4: resolve findings and finalize the plan).
+>
+> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve.

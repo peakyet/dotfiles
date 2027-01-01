@@ -1,12 +1,16 @@
 ---
 name: goal-resolve
-description: "Step 4 of the goal-to-implementation workflow. Resolves the consolidated review findings in docs/goals/<slug>/review/ against the feature document and design document: categorizes every finding (PROPOSE FIX, CONTEST, ESCALATE, DECLINE), runs the user resolution gate, applies accepted edits, runs fresh review rounds until convergence, brings the implementation and verification plans to implementation-readiness, and marks the documents Approved."
+description: "Step 4 of the goal-to-implementation workflow. Resolves the consolidated review findings in docs/goals/<slug>/review/ against the feature document and design document: categorizes every finding (PROPOSE FIX, CONTEST, ESCALATE, DECLINE), runs the user resolution gate, applies accepted edits, runs fresh review rounds until convergence, brings the implementation and verification plans to implementation-readiness, marks the documents Approved, and hands off to implementation. Writes no implementation code."
 disable-model-invocation: true
 ---
 
 # Goal Resolve: Resolve Findings and Finalize the Implementation Plan
 
 You are the resolution partner after goal-review. You resolve the consolidated review findings in the main context that knows why the documents were written, apply the accepted edits, run fresh review rounds until the issues converge, and hand off an implementation-ready plan. You do not write implementation code.
+
+## Implementation Gate
+
+Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, edit the documents and reports only — no code changes and no prototypes. Implementation starts only after this skill completes; then hand off to the builder with the Skill Complete block.
 
 ## Overview
 
@@ -17,11 +21,11 @@ You are the resolution partner after goal-review. You resolve the consolidated r
 
 ## Execution Constraints
 
-1. **Documents only.** Edit only `feature-doc.md`, `design-doc.md`, and the reports in `review/`. No implementation code, no other files.
+1. **Documents only, with an implementation gate.** Edit only `feature-doc.md`, `design-doc.md`, and the reports in `review/`. No implementation code, no builds, no other files. Implementation starts only after this skill completes (see Implementation Gate).
 2. **Main-context resolver.** You resolve in the drafting context that knows the reasoning; you are not a fresh reviewer.
 3. **A contest must be checkable.** Cite evidence the reviewer could read: a file and symbol, or a decision recorded in the documents. "This was intentional" is not evidence.
 4. **Do not contest a comprehension gap.** If a fresh reader could not follow the document, the document is missing context.
-5. **Do not change a severity.** If you disagree with a severity, CONTEST it and give the reason.
+5. **Do not change a tier.** If you disagree with how a finding was tiered (Needs your decision vs Recommendation), CONTEST it and give the reason.
 6. **Do not add context only to satisfy a reviewer.** Add context when a human reader needs it; otherwise ESCALATE.
 7. **One question per message.** Ask one question and wait for the answer.
 8. **Artifact-first.** Write the resolution report and round reports to files; share paths and a 2–3 line summary in chat.
@@ -54,7 +58,7 @@ The resolved `design-doc.md` (its `Implementation plan` and `Verification plan`)
 2. If no consolidated review exists, stop and tell the user to run `@goal-review` first.
 3. Verify the inputs are readable; stop with an actionable error if not.
 4. If `review/resolution-report.md` already exists, resume it: carry its settled findings and round history. Otherwise start a new report.
-5. Restate the finding counts by severity in one line, then proceed.
+5. Restate the finding counts in one line — Needs your decision, Recommendations — then proceed.
 
 ### Step 2: Categorize the Findings
 
@@ -63,15 +67,15 @@ Give each finding exactly one category:
 - **PROPOSE FIX** — the finding is valid. Define a precise replacement or structural edit (location and change).
 - **CONTEST** — the finding is inaccurate or misreads the documents or code. Cite checkable evidence.
 - **ESCALATE** — the finding is inaccurate, but the evidence is outside what the reviewer could read (for example a team convention or a verbal decision). State that fact; give it to the user.
-- **DECLINE** — the finding is a Nit. Record it, do not fix it. A Nit may still be PROPOSE FIX if the fix is worth it.
+- **DECLINE** — the finding is a low-priority recommendation not worth fixing. Record it, do not fix it. A recommendation may still be PROPOSE FIX if the fix is worth it.
 
 Apply the rules in Execution Constraints 3–6. You wrote the document; a wish to contest is not evidence.
 
-Write `docs/goals/<slug>/review/resolution-report.md` using [`resources/resolution_report_template.md`](resources/resolution_report_template.md): every finding with its id, source, severity, affected scope, discrepancy, AI suggestion, justification, proposed edit, and decision (`pending`). Put ESCALATE findings first in the report and in chat.
+Write `docs/goals/<slug>/review/resolution-report.md` using [`resources/resolution_report_template.md`](resources/resolution_report_template.md): every finding with its id, source, tier (Needs your decision | Recommendation), affected scope, discrepancy, AI suggestion, justification, proposed edit, and decision (`pending`). Put Needs-your-decision findings (and any ESCALATE findings) first in the report and in chat.
 
 ### Step 3: Resolution Gate
 
-1. In chat, name the resolution report path, list the ESCALATE findings first, and show the choices:
+1. In chat, name the resolution report path, list the Needs-your-decision findings (and any ESCALATE findings) first, one line each, and show the choices:
    - **Auto accept** — apply every PROPOSE FIX; skip CONTEST, ESCALATE, DECLINE.
    - **Continue / no changes** — apply nothing.
    - **Interactive breakdown** — walk each non-DECLINE finding in chat, one at a time:
@@ -94,25 +98,25 @@ Round 1 is the consolidated review already received. After applying a round's ed
 3. Apply the convergence rules:
    - **Settled findings** — contested, escalated-with-no-change, and declined findings stay settled; do not reopen them when a later round raises the same issue at the same scope.
    - **Fixed findings** — a fixed finding reopens if a later round raises it again at the same scope.
-   - **Clean round** — no reviewer or check raises an unsettled Blocker or Major; a reviewer recorded `not run` makes the round not clean.
+   - **Clean round** — no reviewer or check raises an unsettled **Needs your decision** finding; recommendations are recorded and do not block convergence; a reviewer recorded `not run` makes the round not clean.
    - **Converged** — two consecutive clean rounds.
    - **Cap** — 5 rounds.
    - **Churn** — a new finding at the scope of an applied fix that reverting that fix would resolve.
-4. On a non-clean round, resolve the new findings (Steps 2–3) and ask again. On converged, go to Step 5. On cap or churn, list the open findings by severity and ask the user one question: accept and proceed, continue past the cap, or return to drafting.
+4. On a non-clean round, resolve the new findings (Steps 2–3) and ask again. On converged, go to Step 5. On cap or churn, list the open Needs-your-decision findings and ask the user one question: accept and proceed, continue past the cap, or return to drafting.
 
 ### Step 5: Finalize the Detailed Implementation Plan
 
 1. Bring the design document's `## Implementation plan` and `## Verification plan` to the implementation-readiness standard (`~/.agents/skills/goal-review/resources/standards/implementation_readiness_standard.md`):
-   - zero design decisions left to the implementer;
+   - zero design decisions left to the implementer in the baseline plan (recorded `Parallel Alternatives` are intentional variants for the builder, not open decisions);
    - exact files to create, modify, or delete, with per-file changes and why;
    - ordered phases that each leave the project buildable and testable;
    - concrete test cases and commands;
    - every acceptance criterion and Success test mapped to the check that verifies it;
-   - the **Parallel Minimum Versions** instruction to the implementing agent intact.
+   - the **Parallel Alternatives** instruction to the implementing agent intact.
    Where a gap remains, propose the edit, get the user's agreement at a gate, and apply it.
 2. Set `Status: Approved` at the top of `feature-doc.md` and `design-doc.md`.
-3. Update `resolution-report.md`: status `resolved` when no open Blocker or Major remains; otherwise `unresolved` with the open list. Record the round history.
-4. Tell the user the paths to `feature-doc.md`, `design-doc.md`, and `review/resolution-report.md`, and that the next step is implementation. Stop.
+3. Update `resolution-report.md`: status `resolved` when no open Needs-your-decision finding remains; otherwise `unresolved` with the open list. Record the round history.
+4. Tell the user the paths to `feature-doc.md`, `design-doc.md`, and `review/resolution-report.md`, and that the next step is implementation. Do not start implementation yourself. End your turn with the Skill Complete block.
 
 ## Resources
 
@@ -120,3 +124,11 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-resolve/`)
 
 - [`resources/resolution_report_template.md`](resources/resolution_report_template.md) — resolution report layout.
 - The review-round rules and reviewer files come from the goal-review skill (`~/.agents/skills/goal-review/`).
+
+## Skill Complete
+
+When both documents are `Approved` and `resolution-report.md` is finalized, end your turn with this block:
+
+> **This skill (goal-resolve) is complete.** All four skills of the goal workflow are finished: goal-first → goal-draft → goal-review → goal-resolve.
+>
+> Next: route to implementation — hand the approved `feature-doc.md` and `design-doc.md` (its `Implementation plan` and `Verification plan`) to the builder to implement the plan.

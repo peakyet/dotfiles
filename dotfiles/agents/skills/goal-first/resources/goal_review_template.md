@@ -1,32 +1,22 @@
 # Goal Review — <short title>
 
 **Goal Brief:** `<path to goal-brief.md>`
+**Lenses:** <7 completed | not run: <lens>>
+**Summary:** <n> decisions need you; <n> recommendations (or "No decisions needed.")
 
-## Reviewer Status
+## Needs Your Decision
 
-| Lens | Status |
-| --- | --- |
-| Contrarian / YAGNI | completed \| not run |
-| Cost & Resources | completed \| not run |
-| UX & Ergonomics | completed \| not run |
-| Compatibility & Continuity | completed \| not run |
-| Observability & Success Test | completed \| not run |
-| Maintenance & Future Burden | completed \| not run |
-| Inventive Catalyst | completed \| not run |
+Only findings that threaten the goal itself or that the user must decide, most serious first. If none, write `No decisions needed.`
 
-## Summary
-
-| Severity | Count |
-| --- | --- |
-| Blocker | <n> |
-| Major | <n> |
-| Nit | <n> |
-
-## Findings
-
-### <finding title> — <Blocker | Major | Nit>
+### <finding title> — Needs your decision
 
 - **Lens:** <lens name>
 - **Finding:** <finding text>
 - **Evidence:** <quoted brief section, or "absent: <section>">
 - **Question:** <the question for the author>
+
+## Recommendations
+
+Everything else, ranked most important first; one line each. Implementation-level details and wording stay here. If none, write `None.`
+
+- <recommendation> (<lens name>)
