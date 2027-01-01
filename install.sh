@@ -21,12 +21,13 @@ if [ "$scriptDir" != "$HOME/dotfiles" ]; then
 fi
 
 excludeConfigs=(
-	# "alacritty"
+	"alacritty"
 	# "bashrc"
-	# "cava"
+	"cava"
+	"claude"
 	# "gitconfig"
-	# "helix"
-	# "hypr"
+	"helix"
+	"hypr"
 	"joshuto"
 	# "kitty"
 	# "mpd"
@@ -42,7 +43,6 @@ excludeConfigs=(
 	# "zshrc"
 	# "niri"
 	"readme.md"
-	"README.md"
 )
 
 
@@ -50,19 +50,19 @@ linkFile(){
 	# link a single file in dotfiles folder
 	# args: file to be linked, linked file (full path), whether to remove the exist file or linksymbol.
 	# check if the file or linksymbol exists
-	if [ -e $2 -o -L $2 ]
+	if [ -e "$2" ] || [ -L "$2" ]
 	then
 		echo "There already exist file or linksymbol: $2"
-		if [ $3 ]
+		if [ "$3" ]
 		then
 			echo "remove $2"
-			rm $2
+			rm "$2"
 			# echo "link file $1 to $2"
-			ln -sv $1 $2
+			ln -sv "$1" "$2"
 		fi
 	else
 		# echo "link file $1 to $2"
-		ln -sv $1 $2
+		ln -sv "$1" "$2"
 	fi
 }
 
@@ -86,14 +86,6 @@ linkDotfiles(){
 			if [[ $file = "zsh" ]]; then
 				filesInFolder=$(ls "$filePath")
 				linkDotfiles "$filesInFolder" $filePath $3
-			elif [[ $file = "claude" ]]; then
-				# ~/.claude holds runtime state, so link individual files instead of the folder
-				toDir="$HOME/.claude"
-				mkdir -p "$toDir"
-				for subFile in $(ls "$filePath"); do
-					linkFile "$filePath/$subFile" "$toDir/$subFile" $3
-					echo "-------------------------"
-				done
 			elif [[ $file = "autostart" ]]; then
 				# Preserve other apps' autostart entries in the existing directory.
 				toDir="$HOME/.config/autostart"

@@ -16,9 +16,6 @@ PS1='[\u@\h \W]\$ '
 # export PATH=${PATH}:~/.local/share/bob/nvim-bin
 export COLORTERM="truecolor"
 
-# neofetch
-neofetch
-
 # set true color in window terminal
 # export COLORTERM='truecolor'
 
@@ -29,15 +26,19 @@ function proxy_on() {
 	export all_proxy=socks5://127.0.0.1:7899
 	export ftp_proxy=$http_proxy
 	export rsync_proxy=$http_proxy
-	export no_proxy="localhost,127.0.0.1,localaddress,.localdomain.com"
+	# The AUR returns a bot check through this proxy; connect to it directly.
+	export no_proxy="localhost,127.0.0.1,localaddress,.localdomain.com,aur.archlinux.org"
+	export HTTP_PROXY="$http_proxy"
+	export HTTPS_PROXY="$https_proxy"
+	export NO_PROXY="$no_proxy"
 	echo "Proxy environment variable set."
 }
 
 function proxy_off(){
 	unset http_proxy https_proxy ftp_proxy rsync_proxy all_proxy no_proxy \
-		HTTP_PROXY HTTPS_PROXY FTP_PROXY RSYNC_PROXY
-			echo -e "Proxy environment variable removed."
-		}
+		HTTP_PROXY HTTPS_PROXY FTP_PROXY RSYNC_PROXY ALL_PROXY NO_PROXY
+	echo -e "Proxy environment variable removed."
+}
 
 # Keep the machine out of suspend while a long command runs: systemd-inhibit
 # blocks sleep and lid-close suspend, and awake.py holds the session idle
