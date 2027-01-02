@@ -1,7 +1,7 @@
 # Stage <N> — <Stage Name> Report
 
 - **Goal folder:** `<path>`
-- **Archived at:** `docs/goals/<slug>/archive/review/<report>.md` (after goal-resolve finalizes; history only)
+- **Archived at:** `<archive destination>/review/<report>.md` (after goal-resolve finalizes; history only)
 - **Scope:** `feature-doc.md`, `design-doc.md`
 - **Date:** <YYYY-MM-DD>
 - **Stage status:** completed | not run
@@ -22,9 +22,9 @@
 
 ## Needs Your Decision
 
-Only findings that threaten the goal itself or that the user must decide, most serious first. If none, write `No decisions needed.`
+Only findings that threaten the goal itself or require a user decision about the goal, most serious first. If none, write `No decisions needed.`
 
-### F-<n> — <finding title> — Needs your decision
+### S<stage>-F<n> — <finding title> — Needs your decision
 
 - **Reviewer:** <lens>
 - **Affected:** `<file>` — `<section>`
@@ -36,6 +36,6 @@ Only findings that threaten the goal itself or that the user must decide, most s
 
 Everything else, ranked most important first; one line each. Implementation-level details stay here. If none, write `None.`
 
-- **F-<n>** — <finding and suggested change> (<lens>, `<file>` — `<section>`)
+- **S<stage>-F<n>** — <finding and suggested change> (<lens>, `<file>` — `<section>`)
 
 If there are no findings at all, write `No findings.` under Recommendations.

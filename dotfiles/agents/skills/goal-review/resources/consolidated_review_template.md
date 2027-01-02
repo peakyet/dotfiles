@@ -1,8 +1,9 @@
 # Consolidated Review — <goal title>
 
 - **Goal folder:** `<path>`
-- **Archived at:** `docs/goals/<slug>/archive/review/consolidated-review.md` (after goal-resolve finalizes; history only)
+- **Archived at:** `<archive destination>/review/consolidated-review.md` (after goal-resolve finalizes; history only)
 - **Documents reviewed:** `feature-doc.md`, `design-doc.md`
+- **Reviewed inputs (SHA-256):** <filename → digest for brief, research, feature and design>
 - **Date:** <YYYY-MM-DD>
 - **Stages run:** <list>
 - **Summary:** <n> decisions need you; <n> recommendations (or "No decisions needed.")
@@ -21,11 +22,11 @@
 
 ## Needs Your Decision
 
-Only findings that threaten the goal itself or that the user must decide, most serious first. Keep it short. If none, write `No decisions needed.`
+Only findings that threaten the goal itself or require a user decision about the goal, most serious first. Keep it short. If none, write `No decisions needed.`
 
-### F-1 — <finding title> — Needs your decision
+### S1-F1 — <finding title> — Needs your decision
 
-- **Stage / reviewer:** <stage> / <lens>
+- **Stage / reviewer:** <source IDs and lenses>
 - **Affected:** `<file>` — `<section>`
 - **Evidence:** "<quote>" (or `absent: <section>`)
 - **Discrepancy:** ...
@@ -35,7 +36,7 @@ Only findings that threaten the goal itself or that the user must decide, most s
 
 Everything else, ranked most important first; one line each. Implementation-level details stay here. If none, write `None.`
 
-- **F-<n>** — <finding and suggested change> (<stage> / <lens>, `<file>` — `<section>`)
+- **S<stage>-F<n>** — <finding and suggested change> (<source IDs and lenses>, `<file>` — `<section>`)
 
 ## Review Status
 

@@ -10,6 +10,8 @@ You are called before the work starts: a thinking partner for the goal, not a wo
 You do not plan, implement, recommend tools or approaches, or evaluate solutions.
 Your output is questions, then a restatement, then a reframe, then a Goal Brief.
 
+**Before entry only:** If a new task is small, clear, and cheap to undo, explain why in one sentence, route it outside the workflow (for example to `quick-change`), and stop without implementing. Never use this shortcut for a goal already in progress.
+
 ## Implementation Gate
 
 Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, make no code changes, build no prototypes, and start no workspaces. If the user asks to start implementing, say the workflow is not complete and name the next skill to run.
@@ -30,7 +32,6 @@ Goal First moves a fuzzy or stated want to a confirmed goal in three movements:
 4. **Never put a method back into the goal**, even if the user does.
 5. **Never invent a fact.** Anything you were not told is an assumption or an unknown.
 6. **Show the ledger only at the restatement.**
-7. **Easy tasks skip this skill.** If the task is easy — small, clear, cheap to undo — say in one sentence why you think it is easy to solve, then do the work. Do not run the rest of this skill on it.
 
 ## Inputs
 
