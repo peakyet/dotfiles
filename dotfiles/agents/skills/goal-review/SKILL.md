@@ -44,7 +44,7 @@ Each stage writes its own report under `docs/goals/<slug>/review/`. After the se
 
 - **Feature Document**: `docs/goals/<slug>/feature-doc.md`
 - **Design Document**: `docs/goals/<slug>/design-doc.md`
-- **Read-only context**: `docs/goals/<slug>/goal-brief.md`, `goal-review.md` (the goal-level review, if present), `tools-research.md` (if present); the repository code for `codebase_details` and reuse checks.
+- **Read-only context**: `docs/goals/<slug>/goal-brief.md`, `tools-research.md` (if present); the repository code for `codebase_details` and reuse checks.
 
 Paths may be given explicitly; otherwise find them under `docs/goals/*/`.
 
@@ -62,14 +62,14 @@ docs/goals/<slug>/review/
 
 Reports from stages that did not run are not written.
 
-After `goal-resolve` finalizes the workflow, the `review/` folder and the other working files are archived under `docs/goals/<slug>/archive/` (e.g. `archive/review/consolidated-review.md`, `archive/goal-review.md`, `archive/tools-research.md`).
+After `goal-resolve` finalizes the workflow, the `review/` folder and the other working files are archived under `docs/goals/<slug>/archive/` (e.g. `archive/review/consolidated-review.md`, `archive/tools-research.md`).
 
 ## Workflow
 
 ### Step 1: Intake & Preflight
 
 1. **Find the goal folder.** If the user gave a path, use it. Otherwise look for `docs/goals/*/` containing both `feature-doc.md` and `design-doc.md`: one match → use it; several → ask which one; none → stop and tell the user to run `@goal-draft` first.
-2. **Read the documents and context**: `goal-brief.md`, `goal-review.md`, `tools-research.md` (if present).
+2. **Read the documents and context**: `goal-brief.md`, `tools-research.md` (if present).
 3. **Preflight.** Inventory the two scope documents (`feature-doc.md`, `design-doc.md`) and the context inputs; verify each is readable. If a scope document is missing or unreadable, stop with an actionable error before launching any reviewer.
 4. **Select the mode.** Present one single-select question:
    - **0. Interactive review** — all five stages, check in after each stage. (default)

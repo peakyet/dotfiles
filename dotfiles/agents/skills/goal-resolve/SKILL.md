@@ -36,7 +36,7 @@ Nothing is built or implemented until the whole four-step workflow finishes: `go
 
 - **Consolidated review**: `docs/goals/<slug>/review/consolidated-review.md`
 - **Scope documents**: `docs/goals/<slug>/feature-doc.md`, `docs/goals/<slug>/design-doc.md`
-- **Context**: `goal-brief.md`, `goal-review.md`, `tools-research.md`; stage reports in `review/`; the repository for fact checks.
+- **Context**: `goal-brief.md`, `tools-research.md`; stage reports in `review/`; the repository for fact checks.
 
 These are the working-folder paths before Step 5 archives the working files.
 
@@ -48,7 +48,6 @@ docs/goals/<slug>/
 ├── feature-doc.md             keeper — updated; status Approved when finalized
 ├── design-doc.md              keeper — updated; status Approved when finalized
 └── archive/                   created in Step 5; history only, not input for implementation
-    ├── goal-review.md
     ├── tools-research.md
     └── review/
         ├── consolidated-review.md
@@ -57,7 +56,7 @@ docs/goals/<slug>/
         └── <stage reports>
 ```
 
-Before Step 5, `goal-review.md`, `tools-research.md`, and `review/` sit at the goal folder root; Step 5 moves them under `archive/`, preserving their relative paths. The resolved `design-doc.md` (its `Implementation plan` and `Verification plan`) is the detailed plan to implement.
+Before Step 5, `tools-research.md` and `review/` sit at the goal folder root; Step 5 moves them under `archive/`, preserving their relative paths. The resolved `design-doc.md` (its `Implementation plan` and `Verification plan`) is the detailed plan to implement.
 
 ## Workflow
 
@@ -125,7 +124,7 @@ Round 1 is the consolidated review already received. After applying a round's ed
    Where a gap remains, propose the edit, get the user's agreement at a gate, and apply it.
 2. Set `Status: Approved` at the top of `feature-doc.md` and `design-doc.md`.
 3. Update `resolution-report.md`: status `resolved` when no open Needs-your-decision finding remains; otherwise `unresolved` with the open list. Record the round history.
-4. **Archive the working files.** Create `docs/goals/<slug>/archive/` and move everything else in `docs/goals/<slug>/` into it except the three keepers — `goal-brief.md`, `feature-doc.md`, `design-doc.md`. This moves `goal-review.md`, `tools-research.md`, and the `review/` directory (stage reports, `consolidated-review.md`, `resolution-report.md`, `round-<n>/`), preserving their relative paths under `archive/` — e.g. `archive/goal-review.md`, `archive/tools-research.md`, `archive/review/consolidated-review.md` — so links inside them still work. Move, never delete. If archiving fails, or a working file is still needed, leave it in place and tell the user.
+4. **Archive the working files.** Create `docs/goals/<slug>/archive/` and move everything else in `docs/goals/<slug>/` into it except the three keepers — `goal-brief.md`, `feature-doc.md`, `design-doc.md`. This moves `tools-research.md` and the `review/` directory (stage reports, `consolidated-review.md`, `resolution-report.md`, `round-<n>/`), preserving their relative paths under `archive/` — e.g. `archive/tools-research.md`, `archive/review/consolidated-review.md` — so links inside them still work. Move, never delete. If archiving fails, or a working file is still needed, leave it in place and tell the user.
 5. Tell the user the paths to the three keepers (`goal-brief.md`, `feature-doc.md`, `design-doc.md`) and to the archived resolution report (`archive/review/resolution-report.md`), and that the next step is implementation. Do not start implementation yourself. End your turn with the Skill Complete block.
 
 ## Resources

@@ -36,7 +36,6 @@ Goal Draft moves through three stages:
 ## Inputs
 
 - **Goal Brief** (required): `docs/goals/<slug>/goal-brief.md`, or a path the user gives.
-- **Goal review** (optional): `docs/goals/<slug>/goal-review.md`.
 
 ## Outputs
 
@@ -53,7 +52,7 @@ docs/goals/<slug>/
 
 ### Step 1: Intake the Goal Brief
 
-1. Find and read `docs/goals/<slug>/goal-brief.md` (or the path the user gives), and `goal-review.md` if it exists.
+1. Find and read `docs/goals/<slug>/goal-brief.md` (or the path the user gives).
 2. If no Goal Brief is found, stop: tell the user to run `@goal-first` first, or ask for the brief's path, and end the turn.
 3. Restate the goal, Success test, and key facts in 2–3 lines, then ask one question: shall we start with the existing-tools research?
 
@@ -90,7 +89,7 @@ docs/goals/<slug>/
 
 ### Step 5: Reconcile, Finalize, and Hand Off
 
-1. **Re-read the Goal Brief** (and `goal-review.md` if present) and compare both documents against it:
+1. **Re-read the Goal Brief** and compare both documents against it:
    - **Contradiction** — the brief decides a question and a document decides it differently. Report every one, quoting both.
    - **Addition** — a document decides a question the brief did not raise. Report it only if it changes the goal, scope, architecture, an interface, or a dependency.
    List contradictions first, one line each. Ask the user to decide each one; do not silently change the documents. If nothing diverges, say so in one line.

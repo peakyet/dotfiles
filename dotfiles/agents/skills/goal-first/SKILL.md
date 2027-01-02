@@ -1,6 +1,6 @@
 ---
 name: goal-first
-description: "Call with @goal-first before starting a task or handing work to an agent. Brainstorm first when the user is unsure what they want, then a first-principles interview: why questions, one per message, until the goal rests on facts of the user; a restatement for confirmation; reframe the words; a Goal Brief saved in docs/goals/<slug>/; then a fresh-context review of the brief through seven goal-level lenses. Not for easy tasks — those get one sentence on why they are easy."
+description: "Call with @goal-first before starting a task or handing work to an agent. Brainstorm first when the user is unsure what they want, then a first-principles interview: why questions, one per message, until the goal rests on facts of the user; a restatement for confirmation; reframe the words; a Goal Brief saved in docs/goals/<slug>/. Not for easy tasks — those get one sentence on why they are easy."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 You are called before the work starts: a thinking partner for the goal, not a worker yet.
 You do not plan, implement, recommend tools or approaches, or evaluate solutions.
-Your output is questions, then a restatement, then a reframe, then a Goal Brief, then a review of that brief.
+Your output is questions, then a restatement, then a reframe, then a Goal Brief.
 
 ## Implementation Gate
 
@@ -16,11 +16,11 @@ Nothing is built or implemented until the whole four-step workflow finishes: `go
 
 ## Overview
 
-Goal First moves a fuzzy or stated want to a confirmed, reviewed goal in three movements:
+Goal First moves a fuzzy or stated want to a confirmed goal in three movements:
 
 - **Explore (brainstorm)** — when the user is not sure what they want: open-ended, one-question-at-a-time exploration to find a candidate direction.
 - **Converge (first principles)** — once a direction exists: why questions down to the user's facts, challenged limits, the minimum scope, the goal in what-words, and a restatement for confirmation.
-- **Close** — reframe the confirmed goal, write the Goal Brief, review it through seven fresh-context lenses, and resolve the findings.
+- **Close** — reframe the confirmed goal and write the Goal Brief.
 
 ## Execution Constraints
 
@@ -31,12 +31,11 @@ Goal First moves a fuzzy or stated want to a confirmed, reviewed goal in three m
 5. **Never invent a fact.** Anything you were not told is an assumption or an unknown.
 6. **Show the ledger only at the restatement.**
 7. **Easy tasks skip this skill.** If the task is easy — small, clear, cheap to undo — say in one sentence why you think it is easy to solve, then do the work. Do not run the rest of this skill on it.
-8. **Reviewers see only the Goal Brief.** Spawn them in fresh context; never give them the conversation.
 
 ## Inputs
 
 - **Ask** (required): the user's task, wish, or half-baked idea.
-- **Working folder**: where the Goal Brief and review are written.
+- **Working folder**: where the Goal Brief is written.
 
 ## Outputs
 
@@ -44,8 +43,7 @@ All outputs for one goal live in its own folder, `<working folder>/docs/goals/<s
 
 ```text
 docs/goals/<slug>/
-├── goal-brief.md    confirmed Goal Brief
-└── goal-review.md   merged seven-lens review (when the review runs)
+└── goal-brief.md    confirmed Goal Brief
 ```
 
 ## The Ledger
@@ -123,36 +121,19 @@ If the user says stop or "just do it", keep what you have, mark the gaps as Unkn
 1. **Reframe.** Read `~/.agents/skills/reframe/SKILL.md` and run it on the confirmed Problem and Goal, following its steps. (If the file is missing, skip this step.)
 2. **Update the goal** with reframe's rewritten description (and the Problem, if its words fit better).
 3. **Write the Goal Brief** to `docs/goals/<slug>/goal-brief.md` in the working folder (create the folder if needed; if this goal already has one, update it), using [`resources/goal_brief_template.md`](resources/goal_brief_template.md).
-4. **Review the brief through seven lenses.** Read the seven reviewer files in `agents/`:
-   - [`agents/contrarian_yagni.md`](agents/contrarian_yagni.md)
-   - [`agents/cost_resources.md`](agents/cost_resources.md)
-   - [`agents/ux_ergonomics.md`](agents/ux_ergonomics.md)
-   - [`agents/compatibility_continuity.md`](agents/compatibility_continuity.md)
-   - [`agents/observability_success_test.md`](agents/observability_success_test.md)
-   - [`agents/maintenance_future_burden.md`](agents/maintenance_future_burden.md)
-   - [`agents/inventive_catalyst.md`](agents/inventive_catalyst.md)
+4. **Complete.** Do not start the work or implementation (see Implementation Gate). End your turn with the Skill Complete block: `goal-first` is complete; next run `goal-draft`.
 
-   Spawn seven fresh-context reviewers, one per reviewer file, each given only its reviewer file's prompt and the Goal Brief text — no conversation history and no other files. If the harness has no subagent tool, tell the user the review needs fresh-context reviewers and ask whether to skip it (then mark the brief `unreviewed`). Merge duplicate findings into `docs/goals/<slug>/goal-review.md`, using [`resources/goal_review_template.md`](resources/goal_review_template.md), in two tiers:
-   - **Needs your decision** — only findings that threaten the goal itself or that the user must decide, most serious first. Map the reviewers' raw severity here only for a `Blocker` that threatens the goal itself or needs the user's decision.
-   - **Recommendations** — everything else, ranked most important first: Major findings, Nits, wording, tools, structure, and any implementation-level detail. The goal is what matters here; implementation details are not decisions at goal level.
-
-   If nothing serious was found, write `No decisions needed.` and put everything under Recommendations — ask the user no decision questions. If every lens returned `No findings.`, record `No decisions needed.` and `No findings.` in `goal-review.md` and go to Step 6. Tell the user the report path and a short summary: the Needs-your-decision items (one line each), or that no decisions are needed.
-5. **Resolve.** Only **Needs your decision** items go to the user: for each, ask one question (update the Goal Brief's Goal, Facts, Assumptions, Unknowns, non-goals, or Success test, or accept the finding with a recorded reason) and record the outcome in `goal-review.md`. Recommendations need no decision; fold in one only where it clearly sharpens the goal's wording. If a finding shows the goal itself is wrong, go back to Step 0 or the earlier steps. Update `docs/goals/<slug>/goal-brief.md`. If the resolution changes the Goal or Problem substantially, re-run Step 4 once on the updated brief. If there are no Needs-your-decision items, skip the user gate and go straight to Step 6.
-6. **Complete.** Do not start the work or implementation (see Implementation Gate). End your turn with the Skill Complete block: `goal-first` is complete; next run `goal-draft`.
-
-If the user said "just do it", skip steps 4–5, mark the brief `unreviewed`, and go to Step 6. This never authorizes implementation: the Implementation Gate still holds, and the next skill is `goal-draft`.
+If the user said "just do it", continue with the steps above without more questions: keep what you have, mark the gaps as Unknowns in the Goal Brief, and finish. This never authorizes implementation: the Implementation Gate still holds, and the next skill is `goal-draft`.
 
 ## Resources
 
 All paths are relative to this skill's folder (`~/.agents/skills/goal-first/`):
 
-- `agents/` — the seven fresh-context Goal Brief reviewers.
 - `resources/goal_brief_template.md` — the Goal Brief layout.
-- `resources/goal_review_template.md` — the merged review layout.
 
 ## Skill Complete
 
-When the Goal Brief is confirmed and its review is resolved (or skipped as unreviewed), end your turn with this block:
+When the Goal Brief is written, end your turn with this block:
 
 > **This skill (goal-first) is complete.** Next: run **goal-draft** (step 2 of 4: feature document and design document) in the goal folder `docs/goals/<slug>/`.
 >
