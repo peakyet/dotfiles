@@ -1,7 +1,7 @@
 ---
 name: quick-change
 description: "Lightweight fast path for a small change that does not need the full goal-first → goal-draft → goal-review → goal-resolve workflow: critique, checklist, optional fresh-context spec review, execution, fresh-context diff review, and triage. Use for small edits, bug fixes, refactors, and spec tweaks. Commands: checklist, exec, review (or goldfish), exit."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Quick Change: Small-Change Protocol

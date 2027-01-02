@@ -1,7 +1,7 @@
 ---
 name: goal-review
 description: "Step 3 of the goal-to-implementation workflow. Reviews docs/goals/<slug>/feature-doc.md and design-doc.md with fresh-context, read-only Goldfish reviewers across five stages (Initial Zoom Out, Comprehension Test, Critic Review, Intermediate Zoom Out, Implementation Readiness), against the document standards. Writes stage reports and a consolidated review to docs/goals/<slug>/review/. Records findings only; does not edit the documents."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Goal Review: Five-Stage Fresh-Context Review

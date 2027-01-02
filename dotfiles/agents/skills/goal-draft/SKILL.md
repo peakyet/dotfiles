@@ -1,7 +1,7 @@
 ---
 name: goal-draft
 description: "Step 2 of the goal-to-implementation workflow. Turns a confirmed Goal Brief in docs/goals/<slug>/goal-brief.md into a feature document and a design document: research existing tools and decide build versus reuse, then draft the minimum-version feature document and design document stage by stage with approval gates. Design alternatives are recorded in the plan for the builder to try in parallel later, not put to the user as version choices. Design only: writes no implementation code; nothing is built until the whole workflow completes."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Goal Draft: From Goal Brief to Feature Document and Design Document

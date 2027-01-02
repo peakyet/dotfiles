@@ -1,7 +1,7 @@
 ---
 name: goal-resolve
 description: "Step 4 of the goal-to-implementation workflow. Resolves the consolidated review findings in docs/goals/<slug>/review/ against the feature document and design document: categorizes every finding (PROPOSE FIX, CONTEST, ESCALATE, DECLINE), runs the user resolution gate, applies accepted edits, runs fresh review rounds until convergence, brings the implementation and verification plans to implementation-readiness, marks the documents Approved, archives the review and working files, and hands off to implementation. Writes no implementation code."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Goal Resolve: Resolve Findings and Finalize the Implementation Plan

@@ -1,7 +1,7 @@
 ---
 name: goal-first
 description: "Call with @goal-first before starting a task or handing work to an agent. Brainstorm first when the user is unsure what they want, then a first-principles interview: why questions, one per message, until the goal rests on facts of the user; a restatement for confirmation; reframe the words; a Goal Brief saved in docs/goals/<slug>/. Not for easy tasks — those get one sentence on why they are easy."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Goal First: Find the Goal Before the Work

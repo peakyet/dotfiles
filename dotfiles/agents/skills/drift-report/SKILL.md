@@ -1,7 +1,7 @@
 ---
 name: drift-report
 description: "Compare goal documents (feature-doc.md and design-doc.md under docs/goals/<slug>/) with the live code and report where code and specification differ. Writes a dated drift report with evidence, classification, priority, and a proposed action. Read-only: proposes actions, never edits code or documents."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Drift Report: Compare Specifications with Code

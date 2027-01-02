@@ -1,7 +1,7 @@
 ---
 name: readme-bootstrap
 description: "Document a codebase directory tree bottom-up with README.md contracts: leaf code directories get Interface, Invariants, and Side Effects; parent directories get blueprint indexes that link their children. Use when a repository has no directory contracts or they are stale. Documentation only: creates or updates the target contract files, never source code."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # README Bootstrap: Directory Contracts Bottom-Up
