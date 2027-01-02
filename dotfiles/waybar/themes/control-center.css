@@ -8,6 +8,11 @@
 }
 .quick-panel .card .key { font-size: 12px; font-weight: 500; color: #505969; }
 .quick-panel .card .value { font-feature-settings: "tnum"; }
+.quick-panel .gpu-card { padding: 10px 12px 11px; }
+.quick-panel .gpu-card .gpu-metrics { margin-top: 2px; }
+.quick-panel .gpu-card .gpu-metric .key { font-size: 11px; color: #5f6775; }
+.quick-panel .gpu-card .gpu-metric .value { font-size: 15px; font-weight: 600; color: @mac_text; }
+.quick-panel .gpu-card .gpu-note { font-size: 13px; font-weight: 500; color: #505969; }
 .quick-panel > .metric, .quick-panel .highlight {
     background: @panel_tint;
     color: @panel_ink;

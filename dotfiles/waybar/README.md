@@ -244,6 +244,16 @@ the close button or anywhere else on the same output to dismiss without
 activating the bar or app underneath. This icon has no hover tooltip or Mako
 notification.
 
+Each detected GPU gets a full-width card showing its model, utilization,
+temperature, and dedicated VRAM used/total where supported. Missing readings
+show `Unavailable` instead of zeros. A runtime-suspended GPU shows
+`Suspended · metrics not sampled`, and `nvidia-smi` is skipped whenever any
+NVIDIA GPU is asleep so opening the popup cannot wake a suspended discrete GPU.
+The snapshot still runs only once when the popup opens, with no background
+poller, leaving the existing NVIDIA suspend path untouched. Contract checks for
+the snapshot fixtures live in `tests/test_control_center.py` and run with
+`python -B -m unittest discover -s dotfiles/waybar/tests`.
+
 Waybar’s native `cpu` module samples every five seconds without starting a shell. The
 icon stays green below 50%, orange from 50%, and red from 80%. The native GTK
 helper runs `scripts/control-center.sh` once when opened and exits when dismissed.
