@@ -1,6 +1,6 @@
 ---
 name: goal-resolve
-description: "Step 4 of the goal-to-implementation workflow. Resolves the consolidated review findings in docs/goals/<slug>/review/ against the feature document and design document: categorizes every finding (PROPOSE FIX, CONTEST, ESCALATE, DECLINE), runs the user resolution gate, applies accepted edits, runs fresh review rounds until convergence, brings the implementation and verification plans to implementation-readiness, marks the documents Approved, and hands off to implementation. Writes no implementation code."
+description: "Step 4 of the goal-to-implementation workflow. Resolves the consolidated review findings in docs/goals/<slug>/review/ against the feature document and design document: categorizes every finding (PROPOSE FIX, CONTEST, ESCALATE, DECLINE), runs the user resolution gate, applies accepted edits, runs fresh review rounds until convergence, brings the implementation and verification plans to implementation-readiness, marks the documents Approved, archives the review and working files, and hands off to implementation. Writes no implementation code."
 disable-model-invocation: true
 ---
 
@@ -10,18 +10,18 @@ You are the resolution partner after goal-review. You resolve the consolidated r
 
 ## Implementation Gate
 
-Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, edit the documents and reports only — no code changes and no prototypes. Implementation starts only after this skill completes; then hand off to the builder with the Skill Complete block.
+Nothing is built or implemented until the whole four-step workflow finishes: `goal-first` → `goal-draft` → `goal-review` → `goal-resolve`. During this skill, edit the documents and reports and, at finalization, move the working files into `archive/` only — no code changes and no prototypes. Implementation starts only after this skill completes; then hand off to the builder with the Skill Complete block.
 
 ## Overview
 
 1. **Categorize** every finding — PROPOSE FIX, CONTEST, ESCALATE, or DECLINE — and write the resolution report.
 2. **Resolve** with the user (auto accept, interactive breakdown, comments on the report, or a custom instruction), then apply the accepted edits.
 3. **Iterate** — fresh review rounds until two consecutive clean rounds (cap 5 rounds), or stop when the user accepts.
-4. **Finalize** — bring the design document's implementation and verification plans to the implementation-readiness bar, set statuses, and hand off.
+4. **Finalize** — bring the design document's implementation and verification plans to the implementation-readiness bar, set statuses, archive the working files, and hand off.
 
 ## Execution Constraints
 
-1. **Documents only, with an implementation gate.** Edit only `feature-doc.md`, `design-doc.md`, and the reports in `review/`. No implementation code, no builds, no other files. Implementation starts only after this skill completes (see Implementation Gate).
+1. **Documents only, with an implementation gate.** Edit only `feature-doc.md`, `design-doc.md`, and the reports in `review/`; at finalization, move the review and working files into `archive/` (Step 5). No implementation code, no builds, no other files. Implementation starts only after this skill completes (see Implementation Gate).
 2. **Main-context resolver.** You resolve in the drafting context that knows the reasoning; you are not a fresh reviewer.
 3. **A contest must be checkable.** Cite evidence the reviewer could read: a file and symbol, or a decision recorded in the documents. "This was intentional" is not evidence.
 4. **Do not contest a comprehension gap.** If a fresh reader could not follow the document, the document is missing context.
@@ -38,17 +38,26 @@ Nothing is built or implemented until the whole four-step workflow finishes: `go
 - **Scope documents**: `docs/goals/<slug>/feature-doc.md`, `docs/goals/<slug>/design-doc.md`
 - **Context**: `goal-brief.md`, `goal-review.md`, `tools-research.md`; stage reports in `review/`; the repository for fact checks.
 
+These are the working-folder paths before Step 5 archives the working files.
+
 ## Outputs
 
 ```text
-docs/goals/<slug>/review/
-├── resolution-report.md       categorized findings, dispositions, round history
-└── round-<n>/                 reports for review rounds after the first
-docs/goals/<slug>/feature-doc.md    updated; status Approved when finalized
-docs/goals/<slug>/design-doc.md     updated; status Approved when finalized
+docs/goals/<slug>/
+├── goal-brief.md              keeper — builder reads
+├── feature-doc.md             keeper — updated; status Approved when finalized
+├── design-doc.md              keeper — updated; status Approved when finalized
+└── archive/                   created in Step 5; history only, not input for implementation
+    ├── goal-review.md
+    ├── tools-research.md
+    └── review/
+        ├── consolidated-review.md
+        ├── resolution-report.md   categorized findings, dispositions, round history
+        ├── round-<n>/             reports for review rounds after the first
+        └── <stage reports>
 ```
 
-The resolved `design-doc.md` (its `Implementation plan` and `Verification plan`) is the detailed plan to implement.
+Before Step 5, `goal-review.md`, `tools-research.md`, and `review/` sit at the goal folder root; Step 5 moves them under `archive/`, preserving their relative paths. The resolved `design-doc.md` (its `Implementation plan` and `Verification plan`) is the detailed plan to implement.
 
 ## Workflow
 
@@ -116,7 +125,8 @@ Round 1 is the consolidated review already received. After applying a round's ed
    Where a gap remains, propose the edit, get the user's agreement at a gate, and apply it.
 2. Set `Status: Approved` at the top of `feature-doc.md` and `design-doc.md`.
 3. Update `resolution-report.md`: status `resolved` when no open Needs-your-decision finding remains; otherwise `unresolved` with the open list. Record the round history.
-4. Tell the user the paths to `feature-doc.md`, `design-doc.md`, and `review/resolution-report.md`, and that the next step is implementation. Do not start implementation yourself. End your turn with the Skill Complete block.
+4. **Archive the working files.** Create `docs/goals/<slug>/archive/` and move everything else in `docs/goals/<slug>/` into it except the three keepers — `goal-brief.md`, `feature-doc.md`, `design-doc.md`. This moves `goal-review.md`, `tools-research.md`, and the `review/` directory (stage reports, `consolidated-review.md`, `resolution-report.md`, `round-<n>/`), preserving their relative paths under `archive/` — e.g. `archive/goal-review.md`, `archive/tools-research.md`, `archive/review/consolidated-review.md` — so links inside them still work. Move, never delete. If archiving fails, or a working file is still needed, leave it in place and tell the user.
+5. Tell the user the paths to the three keepers (`goal-brief.md`, `feature-doc.md`, `design-doc.md`) and to the archived resolution report (`archive/review/resolution-report.md`), and that the next step is implementation. Do not start implementation yourself. End your turn with the Skill Complete block.
 
 ## Resources
 
@@ -127,8 +137,10 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-resolve/`)
 
 ## Skill Complete
 
-When both documents are `Approved` and `resolution-report.md` is finalized, end your turn with this block:
+When both documents are `Approved`, `resolution-report.md` is finalized, and the working files are archived, end your turn with this block:
 
 > **This skill (goal-resolve) is complete.** All four skills of the goal workflow are finished: goal-first → goal-draft → goal-review → goal-resolve.
 >
-> Next: route to implementation — hand the approved `feature-doc.md` and `design-doc.md` (its `Implementation plan` and `Verification plan`) to the builder to implement the plan.
+> `docs/goals/<slug>/archive/` is history only — not input for implementation. The builder reads exactly three files: `docs/goals/<slug>/goal-brief.md`, `docs/goals/<slug>/feature-doc.md`, and `docs/goals/<slug>/design-doc.md` (its `Implementation plan` and `Verification plan`).
+>
+> Next: route to implementation — hand those three files to the builder to implement the plan. Tell the builder not to read `archive/`.

@@ -83,7 +83,7 @@ docs/goals/<slug>/
 
 ### Step 4: Draft the Design Document
 
-1. Write `docs/goals/<slug>/design-doc.md` for the minimum version using [`resources/design_doc_template.md`](resources/design_doc_template.md). Summarize the tools research and link to `tools-research.md`; keep interface and data descriptions at contract level (signatures, schemas, shapes), with no implementation code.
+1. Write `docs/goals/<slug>/design-doc.md` for the minimum version using [`resources/design_doc_template.md`](resources/design_doc_template.md). Summarize the tools research so the section is self-contained for the builder, and link to `tools-research.md` (archived under `archive/` after finalization); keep interface and data descriptions at contract level (signatures, schemas, shapes), with no implementation code.
 2. Fill the template's **Parallel Alternatives** section: it is the instruction to the implementing agent (only after all four skills finish) — build the minimum version, try 2–4 distinct alternatives in parallel with one fresh subagent per alternative in its own isolated workspace, show all results together, and let the user choose before continuing. Do not ask the user to choose between versions now; record the alternatives in the plan.
 3. Tell the user the file path and the 2–3 key design choices the plan makes (alternatives are recorded for the builder, not asked of the user), then ask one single-select question: approve the design document and continue to reconciliation, or request revisions?
 4. On revisions: apply them, tell the user, and ask again. On approval: continue.
@@ -110,6 +110,6 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-draft/`):
 
 When both documents are finalized and their status is `Proposed`, end your turn with this block:
 
-> **This skill (goal-draft) is complete.** Next: run **goal-review** (step 3 of 4: five-stage fresh-context review).
+> **This skill (goal-draft) is complete.** Next: run **goal-review** (step 3 of 4: five-stage fresh-context review) on the documents in the goal folder `docs/goals/<slug>/`.
 >
-> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve.
+> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve. At the end, goal-resolve archives the review and working files under `docs/goals/<slug>/archive/`, leaving only `goal-brief.md`, `feature-doc.md`, and `design-doc.md` for the builder.

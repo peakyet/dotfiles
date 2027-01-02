@@ -62,6 +62,8 @@ docs/goals/<slug>/review/
 
 Reports from stages that did not run are not written.
 
+After `goal-resolve` finalizes the workflow, the `review/` folder and the other working files are archived under `docs/goals/<slug>/archive/` (e.g. `archive/review/consolidated-review.md`, `archive/goal-review.md`, `archive/tools-research.md`).
+
 ## Workflow
 
 ### Step 1: Intake & Preflight
@@ -133,6 +135,6 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-review/`):
 
 When `consolidated-review.md` is written, end your turn with this block:
 
-> **This skill (goal-review) is complete.** Next: run **goal-resolve** (step 4 of 4: resolve findings and finalize the plan).
+> **This skill (goal-review) is complete.** Next: run **goal-resolve** (step 4 of 4: resolve findings and finalize the plan) on the review in `docs/goals/<slug>/review/`.
 >
-> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve.
+> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve. At the end, goal-resolve archives the review and working files under `docs/goals/<slug>/archive/`, leaving only `goal-brief.md`, `feature-doc.md`, and `design-doc.md` for the builder.

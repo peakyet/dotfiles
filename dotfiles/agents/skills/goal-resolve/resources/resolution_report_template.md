@@ -1,6 +1,7 @@
 # Resolution Report — <goal title>
 
 - **Goal folder:** `<path>`
+- **Archived at:** `docs/goals/<slug>/archive/review/resolution-report.md` (after finalization; `archive/` is history only, not input for implementation)
 - **Status:** unresolved | resolved
 - **Round:** <n>
 - **Date:** <YYYY-MM-DD>

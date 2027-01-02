@@ -1,6 +1,7 @@
 # Consolidated Review — <goal title>
 
 - **Goal folder:** `<path>`
+- **Archived at:** `docs/goals/<slug>/archive/review/consolidated-review.md` (after goal-resolve finalizes; history only)
 - **Documents reviewed:** `feature-doc.md`, `design-doc.md`
 - **Date:** <YYYY-MM-DD>
 - **Stages run:** <list>

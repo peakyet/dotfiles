@@ -154,6 +154,6 @@ All paths are relative to this skill's folder (`~/.agents/skills/goal-first/`):
 
 When the Goal Brief is confirmed and its review is resolved (or skipped as unreviewed), end your turn with this block:
 
-> **This skill (goal-first) is complete.** Next: run **goal-draft** (step 2 of 4: feature document and design document).
+> **This skill (goal-first) is complete.** Next: run **goal-draft** (step 2 of 4: feature document and design document) in the goal folder `docs/goals/<slug>/`.
 >
-> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve.
+> No implementation happens until all four skills are complete: goal-first → goal-draft → goal-review → goal-resolve. At the end, goal-resolve archives the review and working files under `docs/goals/<slug>/archive/`, leaving only `goal-brief.md`, `feature-doc.md`, and `design-doc.md` for the builder.

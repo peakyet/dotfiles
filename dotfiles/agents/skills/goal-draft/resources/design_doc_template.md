@@ -4,7 +4,7 @@
 - **Date:** <YYYY-MM-DD>
 - **Goal Brief:** `<path to goal-brief.md>`
 - **Feature Document:** `<path to feature-doc.md>`
-- **Tools Research:** `<path to tools-research.md>`
+- **Tools Research:** `<path to tools-research.md>` (after finalization: `archive/tools-research.md`)
 
 ## Context
 
@@ -12,7 +12,7 @@
 
 ## Existing tools and build-versus-reuse decision
 
-<Summary of the tools research and the chosen direction; link to tools-research.md.>
+<Summary of the tools research and the chosen direction; make it self-contained for the builder. The full tools-research.md is archived at archive/tools-research.md after finalization and is history only, not input for implementation.>
 
 ## Architecture
 

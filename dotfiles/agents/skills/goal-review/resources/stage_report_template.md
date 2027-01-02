@@ -1,6 +1,7 @@
 # Stage <N> — <Stage Name> Report
 
 - **Goal folder:** `<path>`
+- **Archived at:** `docs/goals/<slug>/archive/review/<report>.md` (after goal-resolve finalizes; history only)
 - **Scope:** `feature-doc.md`, `design-doc.md`
 - **Date:** <YYYY-MM-DD>
 - **Stage status:** completed | not run
